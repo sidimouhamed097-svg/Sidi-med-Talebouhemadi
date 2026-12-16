@@ -24,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
+      EXTRA_CLIPS: "37.8-39.9,36.7-38.0"
       AUDIO: ${{ inputs.audio || 'public/episodes/ep01/Dt_Sidi_Voice_Clean_Fast.m4a' }}
     steps:
       - uses: actions/checkout@v7
