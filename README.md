@@ -25,11 +25,31 @@ public/fonts/           Playfair Display + Inter (SIL Open Font License)
   render-video.yml      Renders the MP4 and uploads it as an artifact
 ```
 
+## Episodes
+
+### `DentalEp01`: selective caries removal (39.9 s)
+
+A dental educational reel synced to the narration `public/episodes/ep01/Dt_Sidi_Voice_Clean_Fast.m4a`
+(used byte-for-byte; the narration length sets the video length).
+
+| File | Role |
+|---|---|
+| `src/episodes/ep01/transcript.ts` | Reviewed word-level transcript (subtitles + timing) |
+| `src/episodes/ep01/timeline.ts` | Beat sheet, camera keyframes, clinical state over time |
+| `src/episodes/ep01/geometry.ts` | Molar cross-section anatomy (morphable shapes) |
+| `src/episodes/ep01/Tooth.tsx` | 2.5D tooth renderer: enamel, dentin tubules, pulp, lesion, bacteria, restoration |
+| `src/episodes/ep01/Instruments.tsx` | Handpiece, spoon excavator, curing light |
+| `src/episodes/ep01/Hud.tsx` | Brand, kinetic Arabic headlines, labels, karaoke subtitles |
+| `public/sfx/` | Procedural sound effects (`scripts/generate_sfx.py`) |
+
+Tools: `scripts/transcribe.py` (+ the **Transcribe narration** workflow, free faster-whisper) and
+`scripts/qc-stills.mjs` (renders QC frames). Arabic fonts: IBM Plex Sans Arabic and Noto Kufi Arabic (OFL).
+
 ## Rendering in the cloud (GitHub Actions)
 
 The workflow **Render video** runs:
 
-* automatically on every push or pull request that changes `src/`, `public/` or the config, and
+* automatically on every push or pull request that changes `src/`, `public/` or the config (all compositions, in parallel), and
 * manually from **Actions → Render video → Run workflow**, where you can choose the composition and pass JSON props, e.g.
   `{"title":"MY BRAND","subtitle":"Spring collection","tagline":"Shop now"}`
 

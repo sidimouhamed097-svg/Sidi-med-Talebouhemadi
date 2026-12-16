@@ -18,6 +18,8 @@
     "remotion": "4.0.550"
   },
   "devDependencies": {
+    "@remotion/bundler": "4.0.550",
+    "@remotion/renderer": "4.0.550",
     "@types/react": "19.3.4",
     "typescript": "7.0.2"
   }

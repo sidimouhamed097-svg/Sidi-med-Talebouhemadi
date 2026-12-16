@@ -6,3 +6,4 @@ Config.setCodec("h264");
 Config.setPixelFormat("yuv420p"); // maximum compatibility (iPhone Photos / QuickTime)
 Config.setCrf(18);
 Config.setOverwriteOutput(true);
+Config.setAudioBitrate("320k"); // narration is passed through at high AAC quality
