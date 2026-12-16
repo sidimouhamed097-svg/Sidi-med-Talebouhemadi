@@ -27,14 +27,21 @@ public/fonts/           Playfair Display + Inter (SIL Open Font License)
 
 ## Episodes
 
-### `DentalEp01`: selective caries removal (39.9 s)
+### `DentalEp01`: selective caries removal (41.5 s)
 
-A dental educational reel synced to the narration `public/episodes/ep01/Dt_Sidi_Voice_Clean_Fast.m4a`
+A dental educational reel synced to the narration `public/episodes/ep01/Dt_Sidi_New_Voice_Final.m4a`
 (used byte-for-byte; the narration length sets the video length).
+
+The visuals are authored once on a "story clock". Each recording is synchronised by a smooth
+monotone time warp between its words and the story beats (`src/episodes/ep01/narration.ts`), so a
+new voice only changes timing, never the design. **`DentalEp01V1`** is the backup: the first
+version with the first narration (`Dt_Sidi_Voice_Clean_Fast.m4a`, 39.9 s), unchanged.
 
 | File | Role |
 |---|---|
-| `src/episodes/ep01/transcript.ts` | Reviewed word-level transcript (subtitles + timing) |
+| `src/episodes/ep01/transcript.ts` | Reviewed word-level transcript of the first narration (story clock) |
+| `src/episodes/ep01/transcript2.ts` | Reviewed transcript of the new narration + time-warp anchors |
+| `src/episodes/ep01/narration.ts` | Narration versions and the time warp |
 | `src/episodes/ep01/timeline.ts` | Beat sheet, camera keyframes, clinical state over time |
 | `src/episodes/ep01/geometry.ts` | Molar cross-section anatomy (morphable shapes) |
 | `src/episodes/ep01/Tooth.tsx` | 2.5D tooth renderer: enamel, dentin tubules, pulp, lesion, bacteria, restoration |

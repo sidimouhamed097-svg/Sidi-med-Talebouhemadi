@@ -7,8 +7,8 @@ import { ACCENT, Brand, H, Headline, Label, project, Subtitles, W, WORLD_L, WORL
 import { Instruments } from "./Instruments";
 import { camera, FPS, ramp, T, toothState, window01 } from "./timeline";
 import { Tooth } from "./Tooth";
+import { makeClock, NarrationId, NARRATIONS } from "./narration";
 
-const VOICE = "episodes/ep01/Dt_Sidi_Voice_Clean_Fast.m4a";
 
 /* ------------------------------ sound design ------------------------------ */
 // [time (s), file, volume]. All effects sit well under the narration.
@@ -276,9 +276,13 @@ const EndCard: React.FC<{ t: number }> = ({ t }) => {
 
 /* ------------------------------ composition ------------------------------ */
 
-export const DentalEp01: React.FC = () => {
+export const DentalEp01: React.FC<{ narration: NarrationId }> = ({ narration }) => {
   const frame = useCurrentFrame();
-  const t = frame / FPS;
+  const n = NARRATIONS[narration];
+  const clock = React.useMemo(() => makeClock(n), [n]);
+  const tn = frame / FPS; // narration clock
+  const t = clock.toStory(tn); // story clock: all visuals are authored on it
+  const at = (story: number) => Math.round(clock.toNarration(story) * FPS);
   const s = toothState(t);
   const cam = camera(t);
   const clinical = ramp(t, T.therefore, T.someCases) * (1 - ramp(t, T.preserve, T.vitality));
@@ -338,10 +342,10 @@ export const DentalEp01: React.FC = () => {
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.78) 100%)" }} />
       <AbsoluteFill style={{ boxShadow: `inset 0 0 ${160 + 60 * Math.sin(t * 7)}px rgba(255,30,50,${0.55 * s.danger})` }} />
       <AbsoluteFill style={{ background: "#fff", opacity: flash, mixBlendMode: "overlay" }} />
-      <LightSweep start={Math.round(4.5 * FPS)} duration={26} />
-      <LightSweep start={Math.round(11.45 * FPS)} duration={24} />
-      <LightSweep start={Math.round(23.3 * FPS)} duration={26} />
-      <LightSweep start={Math.round(30.7 * FPS)} duration={26} />
+      <LightSweep start={at(4.5)} duration={26} />
+      <LightSweep start={at(11.45)} duration={24} />
+      <LightSweep start={at(23.3)} duration={26} />
+      <LightSweep start={at(30.7)} duration={26} />
 
       {/* ---------- typography ---------- */}
       <Headline t={t} from={-0.3} to={4.95} text="ترك التسوس… عن قصد؟!" chip="Deep caries · Selective removal" accent={ACCENT.red} size={70} />
@@ -357,14 +361,14 @@ export const DentalEp01: React.FC = () => {
       <ActivityMeter t={t} activity={s.activity} />
       <CautionCard t={t} />
       <VerdictCard t={t} />
-      <Subtitles t={t} hide={endHide} />
+      <Subtitles t={tn} lines={n.lines} hide={endHide} />
       <EndCard t={t} />
       <Brand t={t} hide={endHide} />
 
       {/* ---------- audio: narration untouched, effects underneath ---------- */}
-      <Audio src={staticFile(VOICE)} volume={1} />
-      {SFX.map(([at, name, vol], i) => (
-        <Sequence key={i} from={Math.round(at * FPS)} layout="none">
+      <Audio src={staticFile(n.voice)} volume={1} />
+      {SFX.map(([when, name, vol], i) => (
+        <Sequence key={i} from={at(when)} layout="none">
           <Audio src={staticFile(`sfx/${name}.wav`)} volume={vol} />
         </Sequence>
       ))}

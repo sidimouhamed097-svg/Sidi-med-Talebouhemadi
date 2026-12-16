@@ -3,7 +3,7 @@ import { Easing, interpolate } from "remotion";
 import { arabic, arabicDisplay, sans, serif } from "../../fonts";
 import { Pt } from "./geometry";
 import { Cam, ramp, window01 } from "./timeline";
-import { LINES } from "./transcript";
+import { Word } from "./transcript";
 
 export const W = 1080;
 export const H = 1920;
@@ -203,7 +203,7 @@ export const Label: React.FC<LabelProps> = ({ t, cam, from, to, at, dx: dx0, dy:
 
 /* ------------------------------ subtitles ------------------------------ */
 
-export const Subtitles: React.FC<{ t: number; hide: number }> = ({ t, hide }) => {
+export const Subtitles: React.FC<{ t: number; lines: Word[][]; hide: number }> = ({ t, lines: LINES, hide }) => {
   const idx = LINES.findIndex((line, i) => {
     const a = line[0].start - 0.12;
     const next = LINES[i + 1];

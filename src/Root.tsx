@@ -3,7 +3,7 @@ import { Composition } from "remotion";
 import { StudioIntro } from "./StudioIntro";
 import { FPS, HEIGHT, TOTAL_FRAMES, WIDTH } from "./constants";
 import { DentalEp01 } from "./episodes/ep01/DentalEp01";
-import { DURATION as EP01_DURATION } from "./episodes/ep01/timeline";
+import { NARRATIONS } from "./episodes/ep01/narration";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -25,10 +25,21 @@ export const RemotionRoot: React.FC = () => {
     <Composition
       id="DentalEp01"
       component={DentalEp01}
-      durationInFrames={EP01_DURATION}
+      durationInFrames={Math.round(NARRATIONS.v2.seconds * 30)}
       fps={30}
       width={1080}
       height={1920}
+      defaultProps={{ narration: "v2" as const }}
+    />
+    {/* Backup: the first version with the first narration, unchanged */}
+    <Composition
+      id="DentalEp01V1"
+      component={DentalEp01}
+      durationInFrames={Math.round(NARRATIONS.v1.seconds * 30)}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{ narration: "v1" as const }}
     />
     </>
   );
