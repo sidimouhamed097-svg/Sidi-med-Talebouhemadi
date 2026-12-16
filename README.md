@@ -1,6 +1,23 @@
-# 🎬 AI Video Studio
+# 🎬 Dt Sidi Studio
 
-A video production studio you can run entirely from an iPhone. Videos are written in **React + TypeScript** with [Remotion](https://www.remotion.dev) and rendered to MP4 for free by **GitHub Actions**.
+A creative medical-video production studio for **Dt Sidi**: original Arabic dental-education Reels
+synced to Dr. Sidi's own voice. **Workflow:** upload a voice recording and ask for the next
+episode; Claude runs the whole production and delivers the MP4 link.
+
+| Studio file | Purpose |
+|---|---|
+| [`CLAUDE.md`](CLAUDE.md) | Hard rules, commands, sandbox limits |
+| [`.claude/skills/dt-sidi-creative-studio/SKILL.md`](.claude/skills/dt-sidi-creative-studio/SKILL.md) | Step-by-step production pipeline (+ brief / storyboard / QC templates) |
+| [`DESIGN_GUIDELINES.md`](DESIGN_GUIDELINES.md) | Permanent brand identity: type, colour, motion, sound, layout |
+| [`CREATIVE_PLAYBOOK.md`](CREATIVE_PLAYBOOK.md) | How each episode gets an original concept |
+| [`PROJECT_STATUS.md`](PROJECT_STATUS.md) | Compositions, infrastructure, asset library, open items |
+| [`EPISODE_HISTORY.md`](EPISODE_HISTORY.md) | What each episode did, what worked, mistakes and lessons |
+
+Reusable building blocks for new episodes are exported from `src/studio`.
+
+## Technical base
+
+The studio runs entirely from an iPhone. Videos are written in **React + TypeScript** with [Remotion](https://www.remotion.dev) and rendered to MP4 for free by **GitHub Actions**.
 
 | Setting | Value |
 |---|---|
