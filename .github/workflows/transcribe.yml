@@ -29,9 +29,12 @@ jobs:
     timeout-minutes: 30
     env:
       EXTRA_CLIPS: ${{ inputs.extra_clips }}
-      AUDIO: ${{ inputs.audio || 'public/episodes/ep01/Dt_Sidi_Voice_Clean_Fast.m4a' }}
+      AUDIO_INPUT: ${{ inputs.audio }}
+      BEFORE: ${{ github.event.before }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -41,11 +44,28 @@ jobs:
         run: pip install faster-whisper==1.2.1
       - name: Transcribe
         run: |
+          set -euo pipefail
           mkdir -p out
-          echo "=====TRANSCRIPT-BEGIN====="
-          python scripts/transcribe.py "$AUDIO" out/transcript.json
-          echo "=====TRANSCRIPT-END====="
+          # Manual run: the given file. Push: every narration file the push changed.
+          if [ -n "${AUDIO_INPUT}" ]; then
+            FILES="${AUDIO_INPUT}"
+          else
+            FILES=$(git diff --name-only "${BEFORE}" "${GITHUB_SHA}" -- 'public/episodes/**/*.m4a' || true)
+          fi
+          if [ -z "${FILES}" ]; then
+            # e.g. only this workflow changed: use the most recently added narration
+            FILES=$(git log -1 --diff-filter=A --name-only --format= -- 'public/episodes/**/*.m4a')
+          fi
+          if [ -z "${FILES}" ]; then echo "No narration file found"; exit 0; fi
+          for f in ${FILES}; do
+            [ -f "$f" ] || continue
+            name=$(basename "$f" .m4a)
+            echo "=====TRANSCRIPT-BEGIN ${f}====="
+            python scripts/transcribe.py "$f" "out/${name}.transcript.json"
+            echo "=====TRANSCRIPT-END====="
+          done
       - uses: actions/upload-artifact@v7
         with:
-          path: out/transcript.json
-          archive: false
+          name: transcripts
+          path: out/*.transcript.json
+          if-no-files-found: ignore
