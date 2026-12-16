@@ -8,6 +8,7 @@ import { Instruments } from "./Instruments";
 import { camera, FPS, ramp, T, toothState, window01 } from "./timeline";
 import { Tooth } from "./Tooth";
 import { makeClock, NarrationId, NARRATIONS } from "./narration";
+import { DtSidiOutro } from "../../components/brand/DtSidiOutro";
 
 
 /* ------------------------------ sound design ------------------------------ */
@@ -287,11 +288,17 @@ export const DentalEp01: React.FC<{ narration: NarrationId }> = ({ narration }) 
   const cam = camera(t);
   const clinical = ramp(t, T.therefore, T.someCases) * (1 - ramp(t, T.preserve, T.vitality));
   const endHide = ramp(t, T.end, T.end + 0.35);
+  // With the branding outro, the corner brand hands over to it as it enters.
+  const brandHide = n.outro ? ramp(tn, n.outro.start, n.outro.start + 0.35) : endHide;
+  // Once the outro is opaque the episode underneath is hidden: skip drawing it.
+  const covered = n.outro ? tn > n.outro.start + 0.6 : false;
   const worldDim = 1 - 0.55 * window01(t, T.caution + 0.2, T.success, 0.5, 0.5) - 0.35 * ramp(t, T.notAmount - 0.2, T.notAmount + 0.4);
   const flash = Math.max(0, 1 - t / 0.25) * 0.5 + Math.max(0, 1 - Math.abs(t - 10.5) / 0.15) * 0.35;
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#03060b", overflow: "hidden" }}>
+      {covered ? null : (
+      <>
       <AbsoluteFill style={{ transform: `translate(${-cam.tiltY * 9 - (cam.fx - 500) * 0.4}px, ${cam.tiltX * 9 - (cam.fy - 600) * 0.12}px) scale(${1.08 + (cam.z - 1) * 0.03})` }}>
         <Backdrop t={t} danger={s.danger} clinical={clinical} vital={s.vital * (1 - ramp(t, T.caution, T.caution + 0.5))} />
       </AbsoluteFill>
@@ -361,13 +368,21 @@ export const DentalEp01: React.FC<{ narration: NarrationId }> = ({ narration }) 
       <ActivityMeter t={t} activity={s.activity} />
       <CautionCard t={t} />
       <VerdictCard t={t} />
+      </>
+      )}
+      {n.outro ? (
+        <Sequence from={Math.round(n.outro.start * FPS)} durationInFrames={Math.round(n.outro.seconds * FPS)} layout="none">
+          <DtSidiOutro />
+        </Sequence>
+      ) : null}
       <Subtitles t={tn} lines={n.lines} hide={endHide} />
-      <EndCard t={t} />
-      <Brand t={t} hide={endHide} />
+      {n.outro ? null : <EndCard t={t} />}
+      {covered ? null : <Brand t={t} hide={brandHide} />}
 
       {/* ---------- audio: narration untouched, effects underneath ---------- */}
       <Audio src={staticFile(n.voice)} volume={1} />
-      {SFX.map(([when, name, vol], i) => (
+      {/* the end card's cue is replaced by the outro's own sound */}
+      {SFX.filter(([when]) => !(n.outro && when >= T.end)).map(([when, name, vol], i) => (
         <Sequence key={i} from={at(when)} layout="none">
           <Audio src={staticFile(`sfx/${name}.wav`)} volume={vol} />
         </Sequence>

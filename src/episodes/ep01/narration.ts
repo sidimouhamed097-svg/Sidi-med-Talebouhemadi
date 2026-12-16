@@ -1,5 +1,6 @@
 import { LINES, Word } from "./transcript";
 import { LINES_V2, WARP_V2 } from "./transcript2";
+import { OUTRO_SECONDS } from "../../components/brand/DtSidiOutro";
 
 /**
  * Narration versions of DentalEp01. The visuals are authored on the first
@@ -15,7 +16,13 @@ export type Narration = {
   lines: Word[][];
   /** [story time, narration time] anchors (increasing in both). */
   warp: [number, number][];
+  /** Dt Sidi branding outro: starts on the final words (narration seconds), replaces the end card. */
+  outro?: { start: number; seconds: number };
 };
+
+/** Video length: the whole narration, plus the outro's tail if it runs past the voice. */
+export const narrationFrames = (n: Narration, fps = 30) =>
+  Math.round(Math.max(n.seconds, n.outro ? n.outro.start + n.outro.seconds : 0) * fps);
 
 export const NARRATIONS: Record<NarrationId, Narration> = {
   // Backup: first recording, original timing (identity warp).
@@ -34,6 +41,8 @@ export const NARRATIONS: Record<NarrationId, Narration> = {
     seconds: 41.5,
     lines: LINES_V2,
     warp: WARP_V2,
+    // enters on «بأفضل حالة ممكنة» (39.28 s); the voice ends at 41.5 s, the outro at 42.28 s
+    outro: { start: 39.28, seconds: OUTRO_SECONDS },
   },
 };
 

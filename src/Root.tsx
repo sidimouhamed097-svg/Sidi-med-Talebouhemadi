@@ -3,7 +3,8 @@ import { Composition } from "remotion";
 import { StudioIntro } from "./StudioIntro";
 import { FPS, HEIGHT, TOTAL_FRAMES, WIDTH } from "./constants";
 import { DentalEp01 } from "./episodes/ep01/DentalEp01";
-import { NARRATIONS } from "./episodes/ep01/narration";
+import { NARRATIONS, narrationFrames } from "./episodes/ep01/narration";
+import { DtSidiOutro, OUTRO_SECONDS } from "./components/brand/DtSidiOutro";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -21,11 +22,11 @@ export const RemotionRoot: React.FC = () => {
         tagline: "Made on iPhone",
       }}
     />
-    {/* Episode 1: selective caries removal (duration = narration length) */}
+    {/* Episode 1: selective caries removal (duration = narration + branding outro) */}
     <Composition
       id="DentalEp01"
       component={DentalEp01}
-      durationInFrames={Math.round(NARRATIONS.v2.seconds * 30)}
+      durationInFrames={narrationFrames(NARRATIONS.v2)}
       fps={30}
       width={1080}
       height={1920}
@@ -35,11 +36,21 @@ export const RemotionRoot: React.FC = () => {
     <Composition
       id="DentalEp01V1"
       component={DentalEp01}
-      durationInFrames={Math.round(NARRATIONS.v1.seconds * 30)}
+      durationInFrames={narrationFrames(NARRATIONS.v1)}
       fps={30}
       width={1080}
       height={1920}
       defaultProps={{ narration: "v1" as const }}
+    />
+    {/* Reusable Dt Sidi branding outro (preview; episodes embed it directly) */}
+    <Composition
+      id="DtSidiOutro"
+      component={DtSidiOutro}
+      durationInFrames={OUTRO_SECONDS * 30}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{}}
     />
     </>
   );

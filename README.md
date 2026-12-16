@@ -27,10 +27,11 @@ public/fonts/           Playfair Display + Inter (SIL Open Font License)
 
 ## Episodes
 
-### `DentalEp01`: selective caries removal (41.5 s)
+### `DentalEp01`: selective caries removal (42.3 s)
 
 A dental educational reel synced to the narration `public/episodes/ep01/Dt_Sidi_New_Voice_Final.m4a`
-(used byte-for-byte; the narration length sets the video length).
+(used byte-for-byte, 41.5 s). The Dt Sidi branding outro enters on the final words
+(«بأفضل حالة ممكنة», 39.28 s) and runs 3 s, so the video ends 0.8 s after the voice.
 
 The visuals are authored once on a "story clock". Each recording is synchronised by a smooth
 monotone time warp between its words and the story beats (`src/episodes/ep01/narration.ts`), so a
@@ -48,6 +49,24 @@ version with the first narration (`Dt_Sidi_Voice_Clean_Fast.m4a`, 39.9 s), uncha
 | `src/episodes/ep01/Instruments.tsx` | Handpiece, spoon excavator, curing light |
 | `src/episodes/ep01/Hud.tsx` | Brand, kinetic Arabic headlines, labels, karaoke subtitles |
 | `public/sfx/` | Procedural sound effects (`scripts/generate_sfx.py`) |
+
+### Reusable branding outro: `DtSidiOutro`
+
+`src/components/brand/DtSidiOutro.tsx`, about 3 s, with a preview composition `DtSidiOutro`. It shows
+the portrait cut-out on midnight navy with gold and blue light, then "Dt Sidi / Dental Education /
+معلومات ونصائح لصحة الفم والأسنان", then the احفظ — شارك — تابع icons, plus its own sound
+(`public/sfx/outro.wav`). To use it in a new episode:
+
+```tsx
+<Sequence from={Math.round(lastWordsStart * fps)} durationInFrames={OUTRO_SECONDS * fps}>
+  <DtSidiOutro />
+</Sequence>
+```
+
+- **Portrait:** `public/brand/dt-sidi-portrait.png`, made by `scripts/prepare_portrait.py`. Background
+  removal uses the free BiRefNet-portrait model via rembg, plus a gentle natural clean-up; the face
+  is never altered.
+- **Sound:** `scripts/generate_outro_sfx.py`.
 
 Tools: `scripts/transcribe.py` (+ the **Transcribe narration** workflow, free faster-whisper) and
 `scripts/qc-stills.mjs` (renders QC frames). Arabic fonts: IBM Plex Sans Arabic and Noto Kufi Arabic (OFL).
