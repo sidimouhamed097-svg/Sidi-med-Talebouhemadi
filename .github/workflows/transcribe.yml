@@ -1,0 +1,44 @@
+name: Transcribe narration
+
+# Free speech-to-text (faster-whisper, open-source) for episode voice tracks.
+# The transcript is printed in the log and uploaded as an artifact; it is
+# reviewed by hand before it drives subtitles and animation timing.
+on:
+  workflow_dispatch:
+    inputs:
+      audio:
+        description: "Audio file path in the repo"
+        required: true
+        default: "public/episodes/ep01/Dt_Sidi_Voice_Clean_Fast.m4a"
+  push:
+    paths:
+      - "public/episodes/**/*.m4a"
+      - "scripts/transcribe.py"
+      - ".github/workflows/transcribe.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      AUDIO: ${{ inputs.audio || 'public/episodes/ep01/Dt_Sidi_Voice_Clean_Fast.m4a' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install faster-whisper
+        run: pip install faster-whisper==1.2.1
+      - name: Transcribe
+        run: |
+          mkdir -p out
+          echo "=====TRANSCRIPT-BEGIN====="
+          python scripts/transcribe.py "$AUDIO" out/transcript.json
+          echo "=====TRANSCRIPT-END====="
+      - uses: actions/upload-artifact@v7
+        with:
+          path: out/transcript.json
+          archive: false
