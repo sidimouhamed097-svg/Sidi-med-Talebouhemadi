@@ -1,0 +1,116 @@
+name: Render video
+
+on:
+  # Run manually from the GitHub app / website ("Run workflow" button)
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Composition ID to render"
+        required: true
+        default: "StudioIntro"
+      props:
+        description: 'Optional JSON props, e.g. {"title":"MY BRAND","tagline":"Hello"}'
+        required: false
+        default: ""
+  # Re-render automatically when the video source changes
+  push:
+    branches: ["**"]
+    paths:
+      - "src/**"
+      - "public/**"
+      - "package.json"
+      - "package-lock.json"
+      - "remotion.config.ts"
+      - ".github/workflows/render-video.yml"
+  pull_request:
+    paths:
+      - "src/**"
+      - "public/**"
+      - "package.json"
+      - "package-lock.json"
+      - "remotion.config.ts"
+      - ".github/workflows/render-video.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      COMPOSITION: ${{ inputs.composition || 'StudioIntro' }}
+      PROPS: ${{ inputs.props }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Download headless browser for Remotion
+        run: npx remotion browser ensure
+
+      - name: Render MP4
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          FILE="out/${COMPOSITION}-run${{ github.run_number }}.mp4"
+          echo "FILE=$FILE" >> "$GITHUB_ENV"
+          ARGS=()
+          if [ -n "${PROPS}" ]; then ARGS+=(--props="${PROPS}"); fi
+          npx remotion render src/index.ts "$COMPOSITION" "$FILE" "${ARGS[@]}"
+
+      - name: Render thumbnail
+        run: |
+          THUMB="out/${COMPOSITION}-run${{ github.run_number }}-thumbnail.png"
+          echo "THUMB=$THUMB" >> "$GITHUB_ENV"
+          ARGS=()
+          if [ -n "${PROPS}" ]; then ARGS+=(--props="${PROPS}"); fi
+          npx remotion still src/index.ts "$COMPOSITION" "$THUMB" --frame=150 "${ARGS[@]}"
+
+      - name: Verify output
+        run: |
+          set -euo pipefail
+          npx remotion ffprobe -v error \
+            -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames \
+            -show_entries format=duration,size -of default=nw=1 "$FILE" | tee probe.txt
+          {
+            echo "## 🎬 Video rendered"
+            echo ""
+            echo "| Property | Value |"
+            echo "|---|---|"
+            sed 's/=/ | /; s/^/| /; s/$/ |/' probe.txt
+            echo ""
+            echo "Download the MP4 from the **Artifacts** section below (kept 30 days)."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # archive: false uploads the MP4 itself (no ZIP), so it downloads and
+      # plays directly on iPhone. The artifact is named after the file.
+      - name: Upload MP4 artifact
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ env.FILE }}
+          archive: false
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Upload thumbnail artifact
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ env.THUMB }}
+          archive: false
+          retention-days: 30

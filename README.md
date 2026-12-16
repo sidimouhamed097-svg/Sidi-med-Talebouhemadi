@@ -1,3 +1,66 @@
-# Sidi-med-Talebouhemadi
+# 🎬 AI Video Studio
 
-AI video production studio (Remotion + GitHub Actions).
+A video production studio you can run entirely from an iPhone. Videos are written in **React + TypeScript** with [Remotion](https://www.remotion.dev) and rendered to MP4 for free by **GitHub Actions**.
+
+| Setting | Value |
+|---|---|
+| Resolution | 1080 × 1920 (vertical, 9:16) |
+| Frame rate | 30 fps |
+| Test video | `StudioIntro`, 10 s (300 frames) |
+| Output | H.264 MP4 + PNG thumbnail |
+
+## Project layout
+
+```
+src/
+  index.ts              Remotion entry point
+  Root.tsx              Registers compositions (size, fps, duration, default props)
+  StudioIntro.tsx       10-second test video: timeline of the three scenes
+  constants.ts          Resolution, fps, colour palette
+  fonts.ts              Loads the bundled fonts
+  components/           Background, film overlay, light sweep, cinematic transition
+  scenes/               TitleScene, PillarsScene, FinaleScene
+public/fonts/           Playfair Display + Inter (SIL Open Font License)
+.github/workflows/
+  render-video.yml      Renders the MP4 and uploads it as an artifact
+```
+
+## Rendering in the cloud (GitHub Actions)
+
+The workflow **Render video** runs:
+
+* automatically on every push or pull request that changes `src/`, `public/` or the config, and
+* manually from **Actions → Render video → Run workflow**, where you can choose the composition and pass JSON props, e.g.
+  `{"title":"MY BRAND","subtitle":"Spring collection","tagline":"Shop now"}`
+
+Each run uploads the **MP4 file itself** (not a ZIP) and a thumbnail as artifacts, kept for 30 days. A summary table of the video's properties appears on the run page.
+
+GitHub Actions is free for public repositories. Private repositories get a free monthly minute allowance. One render takes about 2–3 minutes.
+
+## Running locally (optional, needs a computer)
+
+```bash
+npm install
+npm run dev        # Remotion Studio preview in the browser
+npm run render     # -> out/studio-intro.mp4
+npm run still      # -> out/thumbnail.png (frame 150)
+npm run typecheck
+```
+
+---
+
+<div dir="rtl">
+
+## 📱 الاستخدام من الآيفون
+
+### تشغيل الريندر
+1. افتح تطبيق **GitHub** أو موقع github.com في Safari.
+2. ادخل إلى المستودع ثم **Actions** ثم **Render video**.
+3. اضغط **Run workflow** واختر الفرع، ويمكنك تغيير النصوص عبر حقل `props`، ثم اضغط **Run workflow**.
+
+### تنزيل الفيديو
+1. بعد اكتمال التشغيل (علامة ✅ خضراء)، افتح صفحة التشغيل في **Safari** وأنت مسجّل الدخول إلى حسابك، لأن تنزيل الـ Artifacts غير متاح عادةً من داخل تطبيق GitHub.
+2. انزل إلى قسم **Artifacts** واضغط على اسم ملف ‎.mp4‎.
+3. يُحفظ الملف في تطبيق **الملفات (Files)** داخل مجلد التنزيلات. افتحه للمشاهدة، ثم اضغط زر المشاركة ثم **حفظ الفيديو** لإضافته إلى الصور.
+
+</div>
