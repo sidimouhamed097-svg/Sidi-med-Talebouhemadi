@@ -7,6 +7,7 @@ import { NARRATIONS, narrationFrames } from "./episodes/ep01/narration";
 import { DentalEp02, EP02_FRAMES } from "./episodes/ep02/DentalEp02";
 import { DtSidiOutro, OUTRO_SECONDS } from "./components/brand/DtSidiOutro";
 import { CHARACTER_SHEET_FRAMES, DtSidiCharacterSheet } from "./characters/dtsidi";
+import { CONCEPT_BOARD_FRAMES, ConceptBoard, ConceptHero } from "./characters/concepts";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -64,7 +65,12 @@ export const RemotionRoot: React.FC = () => {
       defaultProps={{ cast: "generic" as const }}
     />
     {/* Reusable animated Dt Sidi character: model sheet / preview */}
-    <Composition
+    {/* Character redesign, round 2: three art directions side by side (preview only). */}
+      <Composition id="DtSidiConcepts" component={ConceptBoard} durationInFrames={CONCEPT_BOARD_FRAMES} fps={30} width={1920} height={1080} />
+      {(["A", "B", "C"] as const).map((k) => (
+        <Composition key={k} id={`DtSidiConcept${k}`} component={ConceptHero} defaultProps={{ which: k }} durationInFrames={CONCEPT_BOARD_FRAMES} fps={30} width={1080} height={1350} />
+      ))}
+      <Composition
       id="DtSidiCharacter"
       component={DtSidiCharacterSheet}
       durationInFrames={CHARACTER_SHEET_FRAMES}
