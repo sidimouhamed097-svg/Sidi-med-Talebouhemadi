@@ -4,6 +4,9 @@ import { ACCENT, arabic, arabicDisplay, Brand, DtSidiOutro, kf, OUTRO_SECONDS, r
 import type { Pt } from "../../studio";
 import { APEX_M } from "./anatomy";
 import { MorningRoom, MorningState, NightBed, NightState, PhoneCard } from "./Bedroom";
+import { CastCtx } from "./cast";
+import type { CastKind } from "./cast";
+import { blinkAt } from "../../characters/dtsidi";
 import { Cam, H, toScreen, W } from "./kit";
 import { Monitor, SignalFn } from "./Monitor";
 import { MolarBlock, ToothState } from "./MolarBlock";
@@ -186,7 +189,11 @@ const SFX: [number, string, number, number?][] = [
 ];
 
 /* ------------------------------ composition ------------------------------ */
-export const DentalEp02: React.FC = () => {
+/**
+ * `cast`: "dtsidi" = Dr. Sidi's personalised animated character (current);
+ * "generic" = the first version's generic man (backup composition DentalEp02V1).
+ */
+export const DentalEp02: React.FC<{ cast?: CastKind }> = ({ cast = "dtsidi" }) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
 
@@ -212,7 +219,15 @@ export const DentalEp02: React.FC = () => {
       surprise: 0.75 * surprise,
       gazeY: t > 2.2 ? -0.5 : 0,
       mouthOpen: 0.25 * surprise,
+      blink: t > 2.4 ? blinkAt(t, 2) * (1 - surprise) : 0,
     },
+    // restless head: rolls toward the aching side on every throb, then lifts in surprise
+    pose: {
+      tilt: (4 * throb + 2.2 * Math.sin(t * 0.9)) * painAmp - 3 * surprise,
+      yaw: (0.12 * Math.sin(t * 0.7) + 0.1 * throb) * painAmp - 0.1 * surprise,
+      nod: 0.25 * throb * painAmp - 0.5 * surprise,
+    },
+    rub: t > 2.4 && t < B.suddenly ? 7 * Math.sin((t - 2.4) * 4.2) : 0,
     throb,
     hand: 1 - ramp(t, 5.7, 6.05),
     dawn: ramp(t, 5.75, 6.4),
@@ -231,6 +246,13 @@ export const DentalEp02: React.FC = () => {
       smile: 0.7 * ramp(tm, 6.5, B.thanks) + 0.3 * ramp(tm, B.thanks, 7.7),
       open: tm < B.thanks ? 0.9 : tm < 8.3 ? 0.9 - 0.75 * ramp(tm, B.thanks, 7.6) : 0.15 + 0.7 * ramp(tm, 8.3, 8.6),
       mouthOpen: 0.15 * Math.sin(Math.PI * ramp(tm, 6.5, 7.2)),
+      blink: tm > B.thanks && tm < 8.6 ? 0 : blinkAt(tm, 5),
+    },
+    // relief: a slow, contented head tilt and a stretch; frozen at «بس»
+    pose: {
+      tilt: -5 * ramp(tm, 6.6, B.thanks) + 1.2 * Math.sin(tm * 1.1),
+      yaw: -0.18 * ramp(tm, 6.5, 7.4) + 0.12 * ramp(tm, 8.0, 8.8) + 0.04 * Math.sin(tm * 0.8),
+      nod: -0.3 * ramp(tm, B.thanks, 7.8) + 0.3 * ramp(tm, 8.2, 8.9),
     },
     heart: 0,
     phone: 0,
@@ -276,7 +298,8 @@ export const DentalEp02: React.FC = () => {
 
   /* ---------- phone ---------- */
   const phone: MorningState = {
-    expr: { concern: 0.75 * (1 - 0.6 * ramp(t, 38.9, 39.4)), gazeY: 0.85, open: 0.75, smile: 0.25 * ramp(t, 39.0, 39.4) },
+    expr: { concern: 0.75 * (1 - 0.6 * ramp(t, 38.9, 39.4)), gazeY: 0.85, open: 0.75, smile: 0.25 * ramp(t, 39.0, 39.4), blink: blinkAt(t, 9) },
+    pose: { nod: 0.55 - 0.3 * ramp(t, 39.0, 39.4), yaw: 0.08 * Math.sin(t * 0.9), tilt: 2 + 1.5 * Math.sin(t * 1.3) },
     heart: 0,
     phone: 1,
     breathe: t,
@@ -289,6 +312,7 @@ export const DentalEp02: React.FC = () => {
   const subsHide = Math.max(window01(t, 35.35, 37.5, 0.2, 0.2), ramp(t, OUTRO_START, OUTRO_START + 0.4));
 
   return (
+    <CastCtx.Provider value={cast}>
     <AbsoluteFill style={{ backgroundColor: "#04070d", overflow: "hidden" }}>
       {/* ================= NIGHT ================= */}
       {nightV > 0.001 ? (
@@ -463,5 +487,6 @@ export const DentalEp02: React.FC = () => {
         </Sequence>
       ))}
     </AbsoluteFill>
+    </CastCtx.Provider>
   );
 };

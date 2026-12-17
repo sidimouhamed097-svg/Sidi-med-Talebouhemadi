@@ -1,6 +1,8 @@
 import React from "react";
 import { arabic, sans, smoothPath } from "../../studio";
-import { Expr, Hand, Head, Sleeve, Torso } from "./Character";
+import { Expr } from "./Character";
+import { CastHand, CastHead, CastSleeve, CastTorso } from "./cast";
+import type { Pose } from "../../characters/dtsidi";
 import { Cam, H, mix, viewBox, W } from "./kit";
 
 /* ---------------------------------------------------------------------------------------
@@ -16,6 +18,8 @@ export type NightState = {
   clock: string;
   sweat: number;
   breathe: number; // seconds, for idle motion
+  pose?: Pose;
+  rub?: number; // hand massaging the jaw (px offset along the jaw)
 };
 
 export const NightBed: React.FC<{ s: NightState; cam: Cam }> = ({ s, cam }) => {
@@ -80,11 +84,11 @@ export const NightBed: React.FC<{ s: NightState; cam: Cam }> = ({ s, cam }) => {
 
       {/* shoulders under the duvet */}
       <g transform={`translate(${hx} ${hy + 280}) scale(1.25)`}>
-        <Torso night={1 - d} id="nbT" />
+        <CastTorso night={1 - d} id="nbT" scene="night" />
       </g>
       {/* head */}
       <g transform={`translate(${hx} ${hy}) rotate(-6) scale(1.25)`}>
-        <Head expr={s.expr} light={{ night: 1 - 0.85 * d, sweat: s.sweat }} id="nbH" />
+        <CastHead expr={s.expr} light={{ night: 1 - 0.85 * d, sweat: s.sweat }} pose={s.pose} id="nbH" scene="night" />
       </g>
       {/* duvet with a turned-down sheet that wraps the shoulders */}
       <path
@@ -105,9 +109,9 @@ export const NightBed: React.FC<{ s: NightState; cam: Cam }> = ({ s, cam }) => {
       ))}
       {/* sleeve + hand on the jaw */}
       <g opacity={s.hand}>
-        <Sleeve from={[850, 1150 + chest]} to={[742, 936]} w0={64} w1={44} color={mix("#26304a", "#55657e", d)} />
-        <g transform={`translate(728 ${930 - 6 * s.throb}) rotate(-30) scale(1.08)`}>
-          <Hand night={1 - d} press={s.throb} />
+        <CastSleeve from={[850, 1150 + chest]} to={[742 + (s.rub ?? 0) * 0.6, 936 - (s.rub ?? 0) * 0.4]} w0={64} w1={44} color={mix("#26304a", "#55657e", d)} scene="night" />
+        <g transform={`translate(${728 + (s.rub ?? 0) * 0.6} ${930 - 6 * s.throb - (s.rub ?? 0) * 0.4}) rotate(-30) scale(1.08)`}>
+          <CastHand night={1 - d} press={s.throb} id="nbHand" />
         </g>
       </g>
       {/* the pain lives here: a pulse in the right jaw, glowing through the hand */}
@@ -142,6 +146,7 @@ export type MorningState = {
   breathe: number;
   cold: number; // 0 warm … 1 drained, cold (the twist)
   lean: number; // body lean (stretch / settle), degrees
+  pose?: Pose;
 };
 
 export const MorningRoom: React.FC<{ s: MorningState; cam: Cam; id?: string }> = ({ s, cam, id = "mr" }) => {
@@ -198,17 +203,17 @@ export const MorningRoom: React.FC<{ s: MorningState; cam: Cam; id?: string }> =
       {/* character */}
       <g transform={`rotate(${s.lean} 540 1500)`}>
         <g transform={`translate(540 ${hy + 300}) scale(1.15)`}>
-          <Torso night={0} id={`${id}T`} />
+          <CastTorso night={0} id={`${id}T`} scene="morning" />
         </g>
         <g transform={`translate(540 ${hy}) scale(1.15)`}>
-          <Head expr={s.expr} light={{ night: 0.08 + 0.45 * s.cold, phone: s.phone * 0.8 }} id={`${id}H`} />
+          <CastHead expr={s.expr} light={{ night: 0.08 + 0.45 * s.cold, phone: s.phone * 0.8 }} pose={s.pose} id={`${id}H`} scene="morning" />
         </g>
         {/* hand on the heart: his right arm crosses to the chest */}
         <g opacity={s.heart}>
-          <Sleeve from={[300, 1210]} to={[350, 1520]} w0={58} w1={52} color="#3a4658" />
-          <Sleeve from={[350, 1520]} to={[lerpN(420, 520, s.heart), lerpN(1500, 1372, s.heart)]} w0={50} w1={40} color="#36414f" />
+          <CastSleeve from={[300, 1210]} to={[350, 1520]} w0={58} w1={52} color="#3a4658" scene="morning" />
+          <CastSleeve scene="morning" from={[350, 1520]} to={[lerpN(420, 520, s.heart), lerpN(1500, 1372, s.heart)]} w0={50} w1={40} color="#36414f" />
           <g transform={`translate(${lerpN(420, 528, s.heart)} ${lerpN(1500, 1366, s.heart)}) rotate(${lerpN(20, 62, s.heart)}) scale(0.95)`}>
-            <Hand night={0} />
+            <CastHand night={0} id={`${id}Hand`} />
           </g>
         </g>
       </g>

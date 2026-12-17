@@ -19,6 +19,7 @@ export type Expr = {
   mouthOpen?: number;
   gazeX?: number;
   gazeY?: number;
+  blink?: number; // used by the Dt Sidi rig; the generic head ignores it
 };
 
 export type Light = {
@@ -170,6 +171,7 @@ export const Head: React.FC<{ expr: Expr; light: Light; id?: string }> = ({ expr
     mouthOpen: 0,
     gazeX: 0,
     gazeY: 0,
+    blink: 0,
     ...expr,
   };
   const n = light.night;

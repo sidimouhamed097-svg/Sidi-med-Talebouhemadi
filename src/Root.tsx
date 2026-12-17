@@ -6,6 +6,7 @@ import { DentalEp01 } from "./episodes/ep01/DentalEp01";
 import { NARRATIONS, narrationFrames } from "./episodes/ep01/narration";
 import { DentalEp02, EP02_FRAMES } from "./episodes/ep02/DentalEp02";
 import { DtSidiOutro, OUTRO_SECONDS } from "./components/brand/DtSidiOutro";
+import { CHARACTER_SHEET_FRAMES, DtSidiCharacterSheet } from "./characters/dtsidi";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -48,6 +49,25 @@ export const RemotionRoot: React.FC = () => {
       id="DentalEp02"
       component={DentalEp02}
       durationInFrames={EP02_FRAMES}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    {/* Ep02 backup: the first version with the generic character (before the Dt Sidi cast) */}
+    <Composition
+      id="DentalEp02V1"
+      component={DentalEp02}
+      durationInFrames={EP02_FRAMES}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{ cast: "generic" as const }}
+    />
+    {/* Reusable animated Dt Sidi character: model sheet / preview */}
+    <Composition
+      id="DtSidiCharacter"
+      component={DtSidiCharacterSheet}
+      durationInFrames={CHARACTER_SHEET_FRAMES}
       fps={30}
       width={1080}
       height={1920}
