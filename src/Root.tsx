@@ -4,6 +4,7 @@ import { StudioIntro } from "./StudioIntro";
 import { FPS, HEIGHT, TOTAL_FRAMES, WIDTH } from "./constants";
 import { DentalEp01 } from "./episodes/ep01/DentalEp01";
 import { NARRATIONS, narrationFrames } from "./episodes/ep01/narration";
+import { DentalEp02, EP02_FRAMES } from "./episodes/ep02/DentalEp02";
 import { DtSidiOutro, OUTRO_SECONDS } from "./components/brand/DtSidiOutro";
 
 export const RemotionRoot: React.FC = () => {
@@ -41,6 +42,15 @@ export const RemotionRoot: React.FC = () => {
       width={1080}
       height={1920}
       defaultProps={{ narration: "v1" as const }}
+    />
+    {/* Episode 2: «اختفاء الألم لا يعني الشفاء» (voice + outro tail) */}
+    <Composition
+      id="DentalEp02"
+      component={DentalEp02}
+      durationInFrames={EP02_FRAMES}
+      fps={30}
+      width={1080}
+      height={1920}
     />
     {/* Reusable Dt Sidi branding outro (preview; episodes embed it directly) */}
     <Composition

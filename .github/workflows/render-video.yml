@@ -47,7 +47,7 @@ jobs:
       # Automatic runs render every composition in parallel; a manual run
       # renders the one chosen (or all of them).
       matrix:
-        composition: ${{ fromJSON((inputs.composition && inputs.composition != 'all') && format('["{0}"]', inputs.composition) || '["StudioIntro","DentalEp01"]') }}
+        composition: ${{ fromJSON((inputs.composition && inputs.composition != 'all') && format('["{0}"]', inputs.composition) || '["StudioIntro","DentalEp01","DentalEp02"]') }}
     env:
       COMPOSITION: ${{ matrix.composition }}
       PROPS: ${{ inputs.props }}

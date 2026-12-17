@@ -90,3 +90,80 @@ so you don't repeat a concept or a mistake.
   Education / معلومات ونصائح لصحة الفم والأسنان», احفظ — شارك — تابع. Built as `DtSidiOutro` and
   now part of the identity.
 - Wants a permanent studio with original concepts per episode (this documentation system).
+
+---
+
+## Ep02 · `DentalEp02` · «اختفاء الألم لا يعني الشفاء» (Pain gone ≠ healed)
+
+- **Voice:** `public/episodes/ep02/Dt_Sidi_Episode02_Voice_Pro.m4a`, byte-identical, 41.1 s.
+- **Length:** 42.43 s / 1273 f; the outro starts on «مرّة ثانية» (39.44 s).
+- **Concept:** «الإشارة الصامتة» (The Silent Signal), chosen over "Case File" and "House and
+  Alarm" (see `docs/episodes/ep02/brief.md`). Pain is shown as a **signal** on a monitor.
+  The signal falling silent is the twist, not good news.
+
+### Structure
+1. **Hook (frame 0):**
+   - A cartoon-cinematic man at night, awake in bed, hand pressed on his jaw.
+   - The eyes are squeezed, sweat beads, and a red throb glows over the hand with an inset red
+     vignette pulse.
+   - Moonlight comes from the window, the bedside clock shows 3:00, and the "Pain signal"
+     monitor spikes.
+2. **Night → morning:** sunrise flare at «اختفى»; the room turns warm and he smiles («الحمد لله»).
+3. **Twist at «بس»:**
+   - The frame freezes with a cold grade and heartbeat.
+   - An **X-ray lens opens on his jaw** and shows the periapical radiolucency.
+   - The lens grows to full screen; «≠ الشفاء».
+4. **Into the tooth:**
+   - A 2.5D anatomical block (lower first molar in bone, gum, IAN), «⟲ قبل أسابيع…».
+   - Caries deepens → pulpitis (red pulp, fast nerve impulses, fast heartbeat).
+   - Necrosis front travels down → the nerve stops and the monitor goes **flat**, with an irony
+     inset «الحمد لله… راحت».
+   - UV reveals bacteria filling the canals and leaving the apices → apical periodontitis →
+     abscess.
+   - A monitor second trace, "Infection", climbs while pain is flat.
+5. **Nuance chip:** «موت العصب أحد الأسباب المحتملة لاختفاء الألم — وليس كلّها».
+6. **Message:** a flatline broken by a gold/red ≠: «اختفاء الألم ≠ الشفاء».
+7. **Action:** in the morning room he books a dental check (phone card ✓ تم الحجز) → `DtSidiOutro`.
+
+### New techniques (reusable; see PROJECT_STATUS library)
+- An SVG **viewBox camera** (`kit.ts`): sharp zooms and `toScreen()` for screen-space callouts.
+- A **character rig** driven by expression parameters (pain, squeeze, smile, surprise,
+  concern…). It has blurred facial modelling and light grades for moon, sun, phone and cold.
+- **X-ray mode on the same anatomical model**, so the lens transition is seamless.
+- A necrosis front built from a userSpaceOnUse gradient plus a clip, with sampled polylines for
+  blood cells, impulses and bacteria.
+- A pain/infection **Monitor** with an integrated-phase ECG trace.
+
+### Mistakes found in QC (don't repeat)
+- First character pass:
+  - rectangular window light;
+  - a glove-like hand;
+  - visible shading circles on the cheeks;
+  - a floating hand-on-chest;
+  - an ugly phone in hand.
+  Fixes: blurred modelling, a smooth hand outline plus a sleeve, the phone off-screen with only
+  its glow.
+- First tooth pass:
+  - the pulp chamber was too wide and boxy;
+  - the bone looked like leopard spots;
+  - the UV was muddy;
+  - the abscess looked like a cartoon;
+  - the premolar had two roots.
+  Fixes: narrower pulp with horns, blob trabeculae, UV drawn before the bacteria, an organic
+  abscess, a single-root premolar.
+- The hook pain was weak at first: the throb glow sat under the hand. It now draws over the hand,
+  with a red vignette and a squeezed grimace.
+- Callouts collided or clipped (the X-ray lesion label vs the thesis, apical periodontitis at the
+  left edge). Always check callouts at their screen position.
+- Effects over speech: the impacts at «بس», the abscess and «مو دليل» were trimmed. The final mix
+  has the voice ×1.000 per channel, lag 0, effects −22.9 dB overall.
+
+### Transcript corrections (whisper → spoken)
+يجعك→يوجعك · للوب→للبّ · الالتهاب شديد→التهاب شديد · يختفى→يختفي · للأنسج→للأنسجة ·
+مدلل→مو دليل · الصرخ→يصرّخ · تعجه→تعالجه · أن→إنّ. Word starts were snapped to silence
+ends (whisper attaches pauses to the next word).
+
+### Accuracy notes
+- Necrosis is presented as **one possible** reason pain disappears.
+- Apical periodontitis and abscess are shown as possible consequences.
+- The call to action is a dental examination, not self-diagnosis.

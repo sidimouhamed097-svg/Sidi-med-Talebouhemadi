@@ -1,6 +1,6 @@
 # Project Status: Dt Sidi Studio
 
-_Last updated: 2026-12-16 (studio system established)._
+_Last updated: 2026-12-17 (Ep02 built)._
 
 > **Summary in Arabic:**
 > - The studio is ready to make new episodes: the owner uploads a voice recording and asks for
@@ -13,6 +13,7 @@ _Last updated: 2026-12-16 (studio system established)._
 
 | Id | Status | Length | Notes |
 |---|---|---|---|
+| `DentalEp02` | ✅ delivered (awaiting owner review) | 42.43 s / 1273 f | Ep02 «اختفاء الألم لا يعني الشفاء», ends in `DtSidiOutro` |
 | `DentalEp01` | ✅ delivered (awaiting merge) | 42.27 s / 1268 f | Ep01, new voice + `DtSidiOutro` |
 | `DentalEp01V1` | 🔒 backup | 39.9 s / 1197 f | Ep01 first voice, original timing, old end card. Pixel-identical to the first delivery |
 | `DtSidiOutro` | ✅ approved identity | 3 s / 90 f | Preview of the reusable outro |
@@ -24,7 +25,7 @@ _Last updated: 2026-12-16 (studio system established)._
 - **Triggers:**
   - push / PR on `src/**`, `public/**`, package or config files;
   - manual dispatch with `composition` (default `DentalEp01`, or `all`) and `props`.
-- **Matrix:** for automatic runs it is `["StudioIntro","DentalEp01"]`. **Add each new episode
+- **Matrix:** for automatic runs it is `["StudioIntro","DentalEp01","DentalEp02"]`. **Add each new episode
   id here.**
 - **Steps:**
   1. `npm ci`
@@ -44,7 +45,7 @@ _Last updated: 2026-12-16 (studio system established)._
 ### Scripts
 - `scripts/transcribe.py`: transcription, run by the workflow.
 - `scripts/qc-stills.mjs`: QC stills.
-- `scripts/generate_sfx.py`, `scripts/generate_outro_sfx.py`: procedural SFX.
+- `scripts/generate_sfx.py`, `scripts/generate_outro_sfx.py`, `scripts/generate_sfx_ep02.py`: procedural SFX.
 - `scripts/prepare_portrait.py`: portrait background removal plus a gentle clean-up.
 
 ### Render settings (`remotion.config.ts`)
@@ -87,18 +88,30 @@ use it).
   - `ep01/Instruments.tsx`: handpiece, excavator, curing light.
   - `ep01/DentalEp01.tsx`: `ActivityMeter`, `CautionCard`, `VerdictCard`, `Backdrop`.
 
+- `ep02/` (episode-specific; promote when reused):
+  - `kit.ts`: viewBox camera (`Cam`, `viewBox`, `toScreen`), `mix`, seeded `rng`, polyline `sampler`.
+  - `Character.tsx`: frontal character rig (`Head` with expression params and light grades,
+    `Hand`, `Sleeve`, `Torso`).
+  - `Bedroom.tsx`: `NightBed` (overhead bed, moonlight, clock) and `MorningRoom`
+    (sunlit room), plus `PhoneCard` (booking UI).
+  - `anatomy.ts` + `MolarBlock.tsx`: 2.5D lower first molar in a bone block (gum, IAN,
+    trabeculae, PDL, lamina dura). Its states run from caries, pulpitis and necrosis through
+    bacteria, apical lesion and abscess; it has UV and **x-ray** modes with neighbouring teeth.
+  - `Monitor.tsx`: pain/infection signal monitor (ECG trace, flatline).
+
 ### Light and transitions
 `LightSweep`, `CinematicTransition`, `FilmOverlay`.
 
 ### Sound (`public/sfx/`)
 whoosh, drill, tick, impact, scrape, rewind, cure, fill, chime, warning, outro.
+`ep02/`: heartbeat, throb, release, timelapse, birds, scan, beep, zap, flatline, uv, ooze,
+rumble, message, tap, confirm.
 
 ### Wishlist (build when a story needs it, then promote to the library)
 - Incisor and premolar cross-sections.
 - Gingiva and periodontium detail.
 - Biofilm micro-scene.
 - Enamel crystal (de)mineralisation.
-- Patient character bust.
 - Before/after split component.
 - Myth ✕ stamp.
 - Step-diagram card.
@@ -108,8 +121,9 @@ whoosh, drill, tick, impact, scrape, rewind, cure, fill, chime, warning, outro.
 | # | Composition | Topic | Status |
 |---|---|---|---|
 | 01 | `DentalEp01` | Selective caries removal | Delivered; PR #2 open (draft), not merged |
+| 02 | `DentalEp02` | Pain gone ≠ healed (necrosis, apical periodontitis) | Delivered; PR #2 |
 
-**Next episode:** `ep02`. Follow the skill `dt-sidi-creative-studio` when the owner uploads a
+**Next episode:** `ep03`. Follow the skill `dt-sidi-creative-studio` when the owner uploads a
 voice.
 
 ## Open items
