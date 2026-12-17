@@ -197,3 +197,7 @@ ends (whisper attaches pauses to the next word).
 - **Owner feedback:** approved character and animation; wants personal images kept off the public
   repo, and the MP4 delivered as a file.
 
+- **Speed request (owner, after delivery):** «زيد سرعته اشوي». Delivered a 1.1× copy made from the
+  final MP4 with ffmpeg (`setpts=PTS/1.1`, `atempo=1.1`: voice pitch preserved): 1157 f, 38.59 s.
+  The normal-speed master stays. This is an owner-requested exception to the «never change the
+  voice speed» rule. For future episodes, ask whether he wants a faster final pace.
