@@ -6,7 +6,7 @@ export const DTSIDI = {
   HAIR: "#15100e",
   HAIR_HI: "#3f312b",
   LIP_UP: "#a15e5a",
-  LIP_LO: "#c27279",
+  LIP_LO: "#d27f88",
 } as const;
 
 export const clamp01 = (v: number) => Math.min(1, Math.max(0, v));

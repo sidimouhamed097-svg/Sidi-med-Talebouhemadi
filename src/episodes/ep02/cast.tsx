@@ -16,13 +16,27 @@ type HeadProps = { expr: Expr & { blink?: number }; light: Light; pose?: Pose; i
 export const CastHead: React.FC<HeadProps> = ({ expr, light, pose, id, scene }) => {
   const cast = useContext(CastCtx);
   if (cast === "generic") return <Head expr={expr} light={light} id={id} />;
-  return <DtSidiHead expr={expr} light={light} pose={pose} id={id} key={scene} />;
+  // the shirt starts higher on this rig: trim the neck just under the collar line
+  return (
+    <g>
+      <clipPath id={`${id}neckcut`}>
+        <rect x={-400} y={-500} width={800} height={772} />
+      </clipPath>
+      <g clipPath={`url(#${id}neckcut)`}>
+        <DtSidiHead expr={expr} light={light} pose={pose} id={id} key={scene} />
+      </g>
+    </g>
+  );
 };
 
 export const CastTorso: React.FC<{ night: number; id: string; scene: "night" | "morning" }> = ({ night, id, scene }) => {
   const cast = useContext(CastCtx);
   if (cast === "generic") return <Torso night={night} id={id} />;
-  return <DtSidiTorso outfit={scene === "night" ? OUTFITS.sleep : OUTFITS.home} night={night} id={id} />;
+  return (
+    <g transform="translate(0 -36)">
+      <DtSidiTorso outfit={scene === "night" ? OUTFITS.sleep : OUTFITS.home} night={night} id={id} />
+    </g>
+  );
 };
 
 export const CastHand: React.FC<{ night: number; press?: number; id: string }> = ({ night, press, id }) => {

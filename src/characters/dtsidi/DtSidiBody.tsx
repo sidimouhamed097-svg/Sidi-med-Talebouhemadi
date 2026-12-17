@@ -2,9 +2,10 @@ import React from "react";
 import { smoothPath } from "../../episodes/ep01/geometry";
 import type { Pt } from "../../episodes/ep01/geometry";
 import { DTSIDI, mix } from "./palette";
-import type { Outfit } from "./types";
+import type { Light, Outfit } from "./types";
+import { SkinFilter, lightRig } from "./DtSidiHead";
 
-const { SKIN, SKIN_HI, SKIN_LO } = DTSIDI;
+const { SKIN_HI } = DTSIDI;
 
 /** His right hand from the back, fingers together, slightly curved. Origin at the wrist. */
 const HAND_PTS: Pt[] = [
@@ -14,36 +15,51 @@ const HAND_PTS: Pt[] = [
 ];
 
 /**
- * `press` (0..1) squeezes the hand against the face; `curl` (0..1) bends the fingers
- * (a relaxed or holding hand).
+ * His right hand from the back, sculpted with the same lighting as the face (height map → lit).
+ * `press` (0..1) squeezes it against the face; `curl` (0..1) bends the fingers (relaxed/holding).
  */
-export const DtSidiHand: React.FC<{ night: number; press?: number; curl?: number; id?: string }> = ({ night, press = 0, curl = 0, id = "dsh" }) => {
-  const c = mix(SKIN, "#5b6b8f", night * 0.45);
-  const lo = mix(SKIN_LO, "#2a3450", night * 0.5);
-  const hi = mix(SKIN_HI, "#8ea6d6", night * 0.4);
+export const DtSidiHand: React.FC<{ night: number; press?: number; curl?: number; id?: string; light?: Light }> = ({ night, press = 0, curl = 0, id = "dsh", light }) => {
+  const rig = lightRig(light ?? { night });
   const pts = HAND_PTS.map(([x, y]) => [x, y < -110 ? -110 + (y + 110) * (1 - 0.35 * curl) : y] as Pt);
+  const fy = (y: number) => -110 + (y + 110) * (1 - 0.35 * curl);
   return (
     <g transform={`scale(${1 - 0.03 * press} ${1 - 0.05 * press})`}>
       <defs>
-        <linearGradient id={`${id}g`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor={hi} />
-          <stop offset="55%" stopColor={c} />
-          <stop offset="100%" stopColor={lo} />
-        </linearGradient>
+        <SkinFilter id={`${id}lit`} rig={rig} albedo={mix("#b47a63", SKIN_HI, 0.22)} surface={14} />
+        <radialGradient id={`${id}hm`} cx="0.45" cy="0.55" r="0.6">
+          <stop offset="0%" stopColor="#e0e0e0" />
+          <stop offset="80%" stopColor="#8a8a8a" />
+          <stop offset="100%" stopColor="#555" />
+        </radialGradient>
+        <filter id={`${id}b`} x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation={3} />
+        </filter>
       </defs>
-      <path d={smoothPath(pts)} fill={`url(#${id}g)`} />
-      {[[-14, -112, -16, -186], [10, -114, 10, -196], [32, -112, 34, -180]].map(([x1, y1, x2, y2], i) => (
-        <path key={i} d={`M${x1} ${y1} Q${x1 + 2} ${(y1 + y2) / 2} ${x2} ${-110 + (y2 + 110) * (1 - 0.35 * curl)}`} fill="none" stroke={lo} strokeWidth={2.4} opacity={0.6} strokeLinecap="round" />
-      ))}
-      <path d="M-32 -112 Q4 -122 44 -112" fill="none" stroke={lo} strokeWidth={2} opacity={0.35} />
-      {[[-26, -114], [-2, -118], [22, -116], [40, -110]].map(([x, y], i) => (
-        <ellipse key={i} cx={x} cy={y} rx={7} ry={4} fill={hi} opacity={0.35} />
-      ))}
-      <path d="M-20 -20 L-24 -100 M2 -20 L0 -104 M22 -20 L26 -100" stroke={hi} strokeWidth={3} opacity={0.22} />
-      <path d="M-42 -60 C-56 -84 -70 -104 -74 -120" fill="none" stroke={lo} strokeWidth={3} opacity={0.45} />
-      <path d="M38 0 C44 -70 46 -120 50 -156 L40 -160 C36 -120 32 -60 26 0 Z" fill={lo} opacity={0.35} />
+      <g filter={`url(#${id}lit)`}>
+        <path d={smoothPath(pts)} fill={`url(#${id}hm)`} />
+        {/* finger grooves, knuckles, tendons, thumb pad */}
+        {[[-14, -112, -16, -186], [10, -114, 10, -196], [32, -112, 34, -180]].map(([x1, y1, x2, y2], i) => (
+          <path key={i} d={`M${x1} ${y1} Q${x1 + 2} ${(y1 + y2) / 2} ${x2} ${fy(y2)}`} fill="none" stroke="#202020" strokeWidth={5} filter={`url(#${id}b)`} />
+        ))}
+        {[[-26, -114], [-2, -118], [22, -116], [40, -110]].map(([x, y], i) => (
+          <ellipse key={i} cx={x} cy={y} rx={9} ry={6} fill="#fff" filter={`url(#${id}b)`} />
+        ))}
+        {[[-24, -186], [0, -202], [21, -192], [40, -164]].map(([x, y], i) => (
+          <ellipse key={`f${i}`} cx={x} cy={fy(y + 20)} rx={9} ry={22} fill="#e8e8e8" filter={`url(#${id}b)`} />
+        ))}
+        <path d="M-20 -20 L-24 -100 M2 -20 L0 -104 M22 -20 L26 -100" stroke="#fff" strokeWidth={5} opacity={0.5} filter={`url(#${id}b)`} />
+        <ellipse cx={-56} cy={-92} rx={12} ry={22} transform="rotate(-35 -56 -92)" fill="#fff" opacity={0.7} filter={`url(#${id}b)`} />
+      </g>
+      {/* nails and a little warmth at the fingertips */}
       {[[-24, -186], [0, -202], [21, -192], [40, -164]].map(([x, y], i) => (
-        <ellipse key={i} cx={x} cy={-110 + (y + 6 + 110) * (1 - 0.35 * curl)} rx={6} ry={8} fill="#e7b8a4" opacity={0.5} />
+        <g key={i}>
+          <ellipse cx={x} cy={fy(y + 8)} rx={6.5} ry={8} fill="#e9c1b0" opacity={0.55} />
+          <ellipse cx={x - 1.5} cy={fy(y + 5)} rx={2.4} ry={3} fill="#fff" opacity={0.35} />
+        </g>
+      ))}
+      {/* fine knuckle creases */}
+      {[[-26, -140], [-2, -146], [22, -142]].map(([x, y], i) => (
+        <path key={`c${i}`} d={`M${x - 5} ${fy(y)} q5 -2 10 0`} fill="none" stroke="#5a3324" strokeWidth={1} opacity={0.5} />
       ))}
     </g>
   );
