@@ -7,7 +7,7 @@ import type { Expr, Light, Pose } from "./types";
 /**
  * Dt Sidi: personalised, semi-realistic animated head (vector, drawn in code).
  *
- * Likeness notes, from the owner's portrait. Keep them identical in every episode.
+ * Likeness notes, from the owner's two portraits (the later one is the reference: dark frames, braces). Keep them identical in every episode.
  * - Face: a long oval with a high forehead and a narrower chin.
  * - Skin: warm light-medium brown.
  * - Hair: short, dense, coily black hair with a natural rounded volume and a straight hairline
@@ -38,9 +38,9 @@ const EAR = (s: number): Pt[] => [
 // that follows the upper lip and joins the chin at the mouth corners. Cheeks stay clean.
 const BEARD: Pt[] = [
   [-132, -30], [-132, 16], [-129, 62], [-119, 112], [-99, 158], [-68, 197], [-33, 223], [0, 232], [33, 223], [68, 197],
-  [99, 158], [119, 112], [129, 62], [132, 16], [132, -30], [125, -30], [122, 14], [115, 56], [100, 92], [78, 114], [62, 122], [56, 136],
-  [44, 142], [22, 139], [0, 141], [-22, 139], [-44, 142], [-56, 136], [-62, 122], [-78, 114], [-100, 92], [-115, 56],
-  [-122, 14], [-125, -30],
+  [99, 158], [119, 112], [129, 62], [132, 16], [132, -30], [123, -30], [118, 12], [108, 50], [92, 84], [74, 108], [62, 122], [56, 136],
+  [44, 142], [22, 139], [0, 141], [-22, 139], [-44, 142], [-56, 136], [-62, 122], [-74, 108], [-92, 84], [-108, 50],
+  [-118, 12], [-123, -30],
 ];
 const MOUSTACHE: Pt[] = [
   [-64, 124], [-52, 106], [-36, 99], [-16, 96], [0, 99], [16, 96], [36, 99], [52, 106], [64, 124], [55, 126],
@@ -56,7 +56,7 @@ const HAIR_PTS: Pt[] = (() => {
   for (let i = 0; i <= n; i++) {
     const a = Math.PI * (1.04 + (0.92 * i) / n);
     const bump = 1 + 0.018 * Math.sin(i * 2.7) + 0.012 * (r() - 0.5);
-    out.push([Math.cos(a) * 152 * bump, -104 + Math.sin(a) * 176 * bump]);
+    out.push([Math.cos(a) * 144 * bump, -96 + Math.sin(a) * 156 * bump]);
   }
   out.push([136, -36], [125, -44], [124, -100], [114, -140], [86, -164], [42, -174], [0, -176], [-42, -174], [-86, -164],
     [-114, -140], [-124, -100], [-125, -44]);
@@ -68,7 +68,7 @@ const CURLS = (() => {
   return Array.from({ length: 1500 }, () => {
     const x = (r() - 0.5) * 320;
     const y = -285 + r() * 250;
-    return { x, y, rad: 1.2 + r() * 1.6, a: r() * 360, o: 0.15 + r() * 0.3, hi: r() < 0.3 };
+    return { x, y, rad: 1.2 + r() * 1.6, a: r() * 360, o: 0.15 + r() * 0.3, hi: r() < 0.15 };
   });
 })();
 // little coils breaking up the silhouette (outer edge + hairline) so it reads as soft coily hair
@@ -214,19 +214,19 @@ const lensPts = (cx: number, cy: number): Pt[] => {
     const a = (i / 40) * Math.PI * 2;
     const c = Math.cos(a);
     const sn = Math.sin(a);
-    const n = sn < 0 ? 3.4 : 2.3;
-    const x = Math.sign(c) * Math.abs(c) ** (2 / (sn < 0 ? 3.0 : 2.4)) * 51;
+    const n = sn < 0 ? 2.9 : 2.05;
+    const x = Math.sign(c) * Math.abs(c) ** (2 / (sn < 0 ? 2.7 : 2.1)) * 52;
     const y = Math.sign(sn) * Math.abs(sn) ** (2 / n) * (sn < 0 ? 37 : 41);
     pts.push([cx + x, cy + y]);
   }
   return pts;
 };
-const Glasses: React.FC<{ dx: number; night: number; pid: string; nod: number }> = ({ dx, night, pid, nod }) => {
+const Glasses: React.FC<{ dx: number; night: number; pid: string; nod: number; frame: "dark" | "silver" }> = ({ dx, night, pid, nod, frame }) => {
   const cy = -10 + nod * 2;
   const L = lensPts(-61 + dx, cy);
   const R = lensPts(61 + dx, cy);
-  const metal = mix("#d9cdb8", "#9fb3d6", night * 0.7);
-  const metalLo = mix("#8b7f6c", "#46516e", night * 0.7);
+  const metal = frame === "dark" ? mix("#3a3436", "#56627e", night * 0.6) : mix("#d9cdb8", "#9fb3d6", night * 0.7);
+  const metalLo = frame === "dark" ? mix("#0d0b0c", "#10141f", night * 0.6) : mix("#8b7f6c", "#46516e", night * 0.7);
   return (
     <g>
       <defs>
@@ -278,11 +278,11 @@ const Glasses: React.FC<{ dx: number; night: number; pid: string; nod: number }>
 };
 
 /* ---------------------------------------------------------------- mouth */
-const Mouth: React.FC<{ e: E; pid: string; dx: number }> = ({ e, pid, dx }) => {
-  const cx = 40 + 10 * e.smile + 10 * e.pain - 4 * e.mouthOpen;
+const Mouth: React.FC<{ e: E; pid: string; dx: number; braces: boolean }> = ({ e, pid, dx, braces }) => {
+  const cx = 40 + 16 * e.smile + 10 * e.pain - 4 * e.mouthOpen;
   const cy = 122 - 13 * e.smile + 5 * e.concern + 4 * e.pain;
   const up = 116 - 2 * e.smile + 1 * e.pain;
-  const gap = 1.5 + 7 * e.pain + 20 * e.mouthOpen + 5 * e.smile;
+  const gap = 1.5 + 7 * e.pain + 20 * e.mouthOpen + 11 * e.smile;
   const lo = up + gap;
   const X = (x: number) => x + dx;
   const opening = `M${X(-cx)} ${cy} C${X(-cx * 0.5)} ${up + 1} ${X(cx * 0.5)} ${up + 1} ${X(cx)} ${cy} C${X(cx * 0.5)} ${lo + 3} ${X(-cx * 0.5)} ${lo + 3} ${X(-cx)} ${cy} Z`;
@@ -295,11 +295,23 @@ const Mouth: React.FC<{ e: E; pid: string; dx: number }> = ({ e, pid, dx }) => {
       </clipPath>
       <path d={opening} fill="#2f100d" />
       <g clipPath={`url(#${pid}mouth)`}>
-        <rect x={X(-cx)} y={up - 2} width={cx * 2} height={9 + 3 * e.smile} rx={3} fill="#f3ede4" opacity={clamp01((gap - 3) / 4)} />
+        <rect x={X(-cx)} y={up - 2} width={cx * 2} height={9 + 5 * e.smile} rx={3} fill="#f3ede4" opacity={clamp01((gap - 3) / 4)} />
         <rect x={X(-cx)} y={lo - 8} width={cx * 2} height={8} rx={3} fill="#e4ddd2" opacity={clamp01(e.pain * 1.5)} />
         {[-22, -7, 7, 22].map((x) => (
           <line key={x} x1={X(x)} y1={up - 2} x2={X(x)} y2={up + 8} stroke="#cfc6b8" strokeWidth={1} />
         ))}
+        {/* braces: a bracket on each tooth + the archwire */}
+        {braces ? (
+          <g opacity={clamp01((gap - 3) / 4)}>
+            <line x1={X(-cx)} y1={up + 3.5} x2={X(cx)} y2={up + 3.5} stroke="#c9ced6" strokeWidth={1.3} />
+            {[-30, -14.5, 0, 14.5, 30].map((x) => (
+              <g key={x}>
+                <rect x={X(x) - 3.2} y={up + 1} width={6.4} height={5.4} rx={1.2} fill="#aeb5bf" />
+                <rect x={X(x) - 2} y={up + 1.6} width={2.2} height={1.6} fill="#fff" opacity={0.8} />
+              </g>
+            ))}
+          </g>
+        ) : null}
       </g>
       <path d={upperLip} fill={DTSIDI.LIP_UP} />
       <path d={lowerLip} fill={DTSIDI.LIP_LO} />
@@ -320,7 +332,11 @@ export const DtSidiHead: React.FC<{
   id?: string;
   /** Draw a turtleneck collar around the neck in this colour. */
   collar?: string;
-}> = ({ expr, light, pose = {}, id = "ds", collar }) => {
+  /** Glasses frame: thin dark metal (default, latest portrait) or silver-gold. */
+  frame?: "dark" | "silver";
+  /** Orthodontic brackets on the visible teeth (as in his portrait). */
+  braces?: boolean;
+}> = ({ expr, light, pose = {}, id = "ds", collar, frame = "dark", braces = true }) => {
   const e: E = { pain: 0, squeeze: 0, open: 0.74, blink: 0, smile: 0, surprise: 0, concern: 0, mouthOpen: 0, gazeX: 0, gazeY: 0, ...expr };
   const yaw = pose.yaw ?? 0;
   const tilt = pose.tilt ?? 0;
@@ -360,7 +376,7 @@ export const DtSidiHead: React.FC<{
           <stop offset="100%" stopColor="#bfe0ff" stopOpacity={0} />
         </radialGradient>
         <linearGradient id={`${id}hair`} x1="0.3" y1="0" x2="0.6" y2="1">
-          <stop offset="0%" stopColor="#2a201c" />
+          <stop offset="0%" stopColor="#1e1714" />
           <stop offset="55%" stopColor={HAIR} />
           <stop offset="100%" stopColor="#0f0a09" />
         </linearGradient>
@@ -436,8 +452,8 @@ export const DtSidiHead: React.FC<{
       {/* beard: soft dense base, a darker chin core, then individual hairs */}
       <g clipPath={`url(#${id}beardClip)`}>
         <g filter={`url(#${id}soft)`}>
-          <path d={beardD} fill={HAIR} opacity={0.84} />
-          <path d={mousD} fill={HAIR} opacity={0.85} />
+          <path d={beardD} fill={HAIR} opacity={0.92} />
+          <path d={mousD} fill={HAIR} opacity={0.92} />
           <path d={smoothPath(CHIN_CORE.map(([x, y]) => [x + dxM, y + e.mouthOpen * 14 * (y / 230)] as Pt))} fill="#0b0706" opacity={0.5} />
         </g>
         {BEARD_HAIRS.map((h, i) => (
@@ -471,10 +487,10 @@ export const DtSidiHead: React.FC<{
       {[-1, 1].map((s) => (
         <path key={s} d={`M${s * 30 + dxM} 58 C${s * 44 + dxM} 76 ${s * 50 + dxM} 94 ${s * (49 + 6 * e.smile) + dxM} ${114 - 8 * e.smile}`} fill="none" stroke={SKIN_LO} strokeWidth={2.2} opacity={fold * 0.32} strokeLinecap="round" />
       ))}
-      <Mouth e={e} pid={id} dx={dxM} />
+      <Mouth e={e} pid={id} dx={dxM} braces={braces} />
 
       {/* glasses */}
-      <Glasses dx={dxE} night={n} pid={id} nod={nod} />
+      <Glasses dx={dxE} night={n} pid={id} nod={nod} frame={frame} />
 
       {/* hair: coily mass with curl texture, sheen on the key side, dark hairline edge */}
       <g transform={`translate(${yaw * 8} 0)`}>

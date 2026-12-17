@@ -1,8 +1,8 @@
 /** Dt Sidi likeness palette (sampled from the owner's portrait, then balanced for animation). */
 export const DTSIDI = {
-  SKIN: "#c4876c",
-  SKIN_HI: "#e2b095",
-  SKIN_LO: "#8e5b45",
+  SKIN: "#bb7c5f",
+  SKIN_HI: "#dca486",
+  SKIN_LO: "#87523c",
   HAIR: "#15100e",
   HAIR_HI: "#3f312b",
   LIP_UP: "#a15e5a",
