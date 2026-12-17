@@ -8,6 +8,7 @@ import { CastCtx } from "./cast";
 import type { CastKind } from "./cast";
 import { blinkAt } from "../../characters/dtsidi";
 import { Cam, H, toScreen, W } from "./kit";
+import { BedScene, BedShot, PhoneScene, PresenterPlate, ReliefInset, platePt } from "./ImageCast";
 import { Monitor, SignalFn } from "./Monitor";
 import { MolarBlock, ToothState } from "./MolarBlock";
 import { B, LINES, OUTRO_START, VOICE } from "./transcript";
@@ -24,6 +25,8 @@ const camAt = (t: number, keys: CK[]): Cam => ({
   z: Math.exp(kf(t, keys.map((k) => [k[0], Math.log(k[3])] as [number, number]), io)),
 });
 const BEAT = 0.75;
+/** A single natural blink starting at `at` (0.16 s). */
+const blinkOnce = (t: number, at: number) => (t >= at && t < at + 0.16 ? Math.sin(((t - at) / 0.16) * Math.PI) ** 0.7 : 0);
 const pulseAt = (t: number, period: number) => {
   const ph = ((t % period) + period) % period / period;
   return Math.exp(-(((ph - 0.22) / 0.09) ** 2));
@@ -83,6 +86,15 @@ const BLOCK_CAM: CK[] = [
   [14.5, 560, 900, 0.9], [15.36, 548, 720, 1.2], [16.2, 525, 610, 1.75], [17.64, 545, 650, 1.6], [18.75, 545, 760, 1.25],
   [21.4, 545, 850, 1.08], [23.7, 545, 870, 1.02], [25.8, 545, 660, 1.6], [27.78, 545, 760, 1.42], [28.86, 545, 980, 1.35],
   [29.7, 480, 1120, 1.6], [31.0, 490, 1150, 1.72], [31.74, 500, 1160, 1.55], [33.0, 505, 1150, 1.62], [33.68, 540, 900, 0.82], [37.9, 540, 900, 0.78],
+];
+/* image cast (approved 3D renders): one camera over the bed plates, frame units, z = rest framing */
+const IMG_CAM: CK[] = [
+  [0, 492, 900, 1.6], [2.2, 494, 905, 1.72], [3.3, 520, 1000, 1.0], [B.suddenly, 515, 960, 1.1], [B.vanished, 530, 905, 1.3],
+  [6.4, 535, 960, 1.08], [7.29, 535, 900, 1.28], [7.3, 542, 940, 1.0], [9.03, 542, 900, 1.1],
+  [9.04, 545, 920, 1.15], [9.32, 545, 920, 1.08], [11.7, 600, 1060, 1.22], [12.5, 610, 1080, 1.26],
+];
+const IMG_PHONE_CAM: CK[] = [
+  [37.6, 560, 985, 1.04], [39.6, 600, 1005, 1.16],
 ];
 const PHONE_CAM: CK[] = [
   [37.6, 540, 1010, 1.38], [39.6, 540, 990, 1.5],
@@ -193,7 +205,8 @@ const SFX: [number, string, number, number?][] = [
  * `cast`: "dtsidi" = Dr. Sidi's personalised animated character (current);
  * "generic" = the first version's generic man (backup composition DentalEp02V1).
  */
-export const DentalEp02: React.FC<{ cast?: CastKind }> = ({ cast = "dtsidi" }) => {
+export const DentalEp02: React.FC<{ cast?: CastKind }> = ({ cast = "image" }) => {
+  const img = cast === "image";
   const frame = useCurrentFrame();
   const t = frame / FPS;
 
@@ -263,9 +276,30 @@ export const DentalEp02: React.FC<{ cast?: CastKind }> = ({ cast = "dtsidi" }) =
   const mCam = camAt(t, MORNING_CAM);
   if (t > B.but && t < 9.32) mCam.z *= 1 + 0.05 * Math.sin(Math.PI * ramp(t, B.but, 9.32));
 
+  /* ---------- image cast: one continuous bed shot ---------- */
+  const imgCam = camAt(t, IMG_CAM);
+  imgCam.y += throb * 4 * painAmp;
+  if (t > B.but && t < 9.32) imgCam.z *= 1 + 0.04 * Math.sin(Math.PI * ramp(t, B.but, 9.32));
+  const bedShot: BedShot = {
+    t,
+    cam: imgCam,
+    dawn: ramp(t, 5.75, 6.4),
+    cold: ramp(t, B.but, 9.45),
+    clock,
+    clockV: 1,
+    backBlur: t < B.thanks ? 7 : 14,
+    dust: ramp(t, 6.0, 6.8),
+    plates: [
+      { id: "night_pain", v: 1 - ramp(t, 5.15, 5.6), kick: throb, sway: (0.9 * throb + 0.5 * Math.sin(t * 0.9)) * painAmp, breathe: 1.4 },
+      { id: "bed_smile", v: t < B.thanks ? ramp(t, 5.15, 5.6) : 0, blink: t > 5.7 ? Math.max(blinkAt(t, 3), blinkOnce(t, 6.82)) : 0, sway: -0.6 * ramp(t, 6.4, 7.2) + 0.3 * Math.sin(t * 1.1) },
+      { id: "close_relief", v: t >= B.thanks && t < B.but ? 1 : 0, sway: -0.5 + 0.35 * Math.sin(t * 0.8), breathe: 1.3 },
+      { id: "close_neutral", v: t >= B.but ? 1 : 0, blink: t > 9.6 ? blinkAt(t, 7) : 0, sway: 0.25 * Math.sin(t * 0.7) },
+    ],
+  };
+
   /* ---------- x-ray lens ---------- */
   const jawWorld: Pt = [655, 958];
-  const lensC = toScreen(jawWorld, mCam);
+  const lensC = img ? toScreen(platePt("close_neutral", [790, 660]), imgCam) : toScreen(jawWorld, mCam);
   const lensR = 280 * ramp(t, 9.3, 9.9, Easing.out(Easing.back(1.2))) + 1500 * ramp(t, 11.9, 12.45, Easing.inOut(Easing.cubic));
   const xCam = camAt(t, XRAY_CAM);
   // inside the lens the x-ray is centred on the lens
@@ -314,10 +348,12 @@ export const DentalEp02: React.FC<{ cast?: CastKind }> = ({ cast = "dtsidi" }) =
   return (
     <CastCtx.Provider value={cast}>
     <AbsoluteFill style={{ backgroundColor: "#04070d", overflow: "hidden" }}>
+      {/* ================= IMAGE CAST: night → morning → twist, one continuous shot ================= */}
+      {img && t < 12.5 ? <BedScene s={bedShot} /> : null}
       {/* ================= NIGHT ================= */}
       {nightV > 0.001 ? (
         <AbsoluteFill style={{ opacity: nightV }}>
-          <NightBed s={night} cam={nightCam} />
+          {img ? null : <NightBed s={night} cam={nightCam} />}
           <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0,0,8,0.75) 100%)" }} />
           <AbsoluteFill style={{ boxShadow: `inset 0 0 ${180 + 80 * throb}px rgba(255,30,40,${0.5 * throb})` }} />
         </AbsoluteFill>
@@ -328,7 +364,7 @@ export const DentalEp02: React.FC<{ cast?: CastKind }> = ({ cast = "dtsidi" }) =
       {/* ================= MORNING + X-RAY LENS ================= */}
       {morningV > 0.001 && t < 12.5 ? (
         <AbsoluteFill style={{ opacity: morningV }}>
-          <MorningRoom s={morning} cam={mCam} />
+          {img ? null : <MorningRoom s={morning} cam={mCam} />}
           <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(20,8,0,0.45) 100%)" }} />
         </AbsoluteFill>
       ) : null}
@@ -419,8 +455,9 @@ export const DentalEp02: React.FC<{ cast?: CastKind }> = ({ cast = "dtsidi" }) =
           }}
         >
           <div style={{ position: "absolute", left: -360, top: -630, width: W, height: H, transform: "scale(0.55)", transformOrigin: "540px 820px" }}>
-            <MorningRoom s={{ ...morning, expr: { smile: 1, open: 0.2 }, cold: 0, breathe: t }} cam={{ x: 540, y: 900, z: 1.15 }} id="ins" />
+            {img ? null : <MorningRoom s={{ ...morning, expr: { smile: 1, open: 0.2 }, cold: 0, breathe: t }} cam={{ x: 540, y: 900, z: 1.15 }} id="ins" />}
           </div>
+          {img ? <ReliefInset t={t} /> : null}
           <div style={{ position: "absolute", bottom: 0, width: "100%", padding: "14px 0 18px", background: "linear-gradient(transparent, rgba(0,0,0,0.75))", textAlign: "center", fontFamily: arabic, fontWeight: 700, fontSize: 28, color: "#fff", direction: "rtl" }}>
             «الحمد لله… راحت»
           </div>
@@ -454,6 +491,7 @@ export const DentalEp02: React.FC<{ cast?: CastKind }> = ({ cast = "dtsidi" }) =
           <div style={{ position: "absolute", top: 1060, width: W, textAlign: "center", direction: "rtl", fontFamily: arabicDisplay, fontWeight: 800, fontSize: 112, color: ACCENT.gold, opacity: msg2, transform: `translateY(${(1 - msg2) * -30}px)`, filter: `blur(${(1 - msg2) * 8}px)`, textShadow: `0 0 40px ${ACCENT.gold}55` }}>
             الشفاء
           </div>
+          {img ? <PresenterPlate t={t} v={ramp(t, B.therefore + 0.15, 34.5, Easing.out(Easing.cubic))} /> : null}
           <div style={{ position: "absolute", top: 1280, width: W, textAlign: "center", fontFamily: serif, fontSize: 34, color: "rgba(255,255,255,0.6)", opacity: msg2, letterSpacing: 2 }}>
             No pain ≠ healed
           </div>
@@ -463,9 +501,11 @@ export const DentalEp02: React.FC<{ cast?: CastKind }> = ({ cast = "dtsidi" }) =
       {/* ================= ACTION: book a check-up ================= */}
       {phoneV > 0.001 && t < OUTRO_START + 0.6 ? (
         <AbsoluteFill style={{ opacity: phoneV }}>
-          <MorningRoom s={phone} cam={camAt(t, PHONE_CAM)} id="ph" />
+          {img ? <PhoneScene t={t} cam={camAt(t, IMG_PHONE_CAM)} /> : <MorningRoom s={phone} cam={camAt(t, PHONE_CAM)} id="ph" />}
           <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(10,6,0,0.5) 100%)" }} />
-          <PhoneCard v={ramp(t, 38.0, 38.4, Easing.out(Easing.cubic))} tick={ramp(t, 38.5, 39.15)} />
+          <AbsoluteFill style={{ transform: img ? "translateY(-790px)" : undefined }}>
+            <PhoneCard v={ramp(t, 38.0, 38.4, Easing.out(Easing.cubic))} tick={ramp(t, 38.5, 39.15)} />
+          </AbsoluteFill>
         </AbsoluteFill>
       ) : null}
 
