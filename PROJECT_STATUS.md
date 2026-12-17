@@ -1,6 +1,6 @@
 # Project Status: Dt Sidi Studio
 
-_Last updated: 2026-12-17 (Ep02 built)._
+_Last updated: 2026-12-17 (Ep02 recast with the owner's approved 3D character; final rendered locally)._
 
 > **Summary in Arabic:**
 > - The studio is ready to make new episodes: the owner uploads a voice recording and asks for
@@ -13,7 +13,9 @@ _Last updated: 2026-12-17 (Ep02 built)._
 
 | Id | Status | Length | Notes |
 |---|---|---|---|
-| `DentalEp02` | ✅ delivered (awaiting owner review) | 42.43 s / 1273 f | Ep02 «اختفاء الألم لا يعني الشفاء», ends in `DtSidiOutro` |
+| `DentalEp02` | ✅ approved + delivered (local render) | 42.45 s / 1273 f | Ep02 with `cast="image"`: the owner's approved 3D character renders as 2.5D plates (`src/episodes/ep02/ImageCast.tsx`). **Needs `public/episodes/ep02/cast/*.webp`, which are NOT in git** (owner's choice: private). Render it in the session, not on GitHub |
+| `DentalEp02V1` | 🔒 backup | 42.45 s / 1273 f | Ep02 with the first generic character (`cast="generic"`); the first delivery. Cloud-renderable |
+| `DtSidiCharacter` / `DtSidiConcepts` / `DtSidiConceptA/B/C` | ❌ rejected studies | — | Code-drawn Dt Sidi characters (sculpted-light rig, then 3 concepts). The owner rejected code-drawn faces; kept only as reference, don't reuse |
 | `DentalEp01` | ✅ delivered (awaiting merge) | 42.27 s / 1268 f | Ep01, new voice + `DtSidiOutro` |
 | `DentalEp01V1` | 🔒 backup | 39.9 s / 1197 f | Ep01 first voice, original timing, old end card. Pixel-identical to the first delivery |
 | `DtSidiOutro` | ✅ approved identity | 3 s / 90 f | Preview of the reusable outro |
@@ -25,8 +27,8 @@ _Last updated: 2026-12-17 (Ep02 built)._
 - **Triggers:**
   - push / PR on `src/**`, `public/**`, package or config files;
   - manual dispatch with `composition` (default `DentalEp01`, or `all`) and `props`.
-- **Matrix:** for automatic runs it is `["StudioIntro","DentalEp01","DentalEp02"]`. **Add each new episode
-  id here.**
+- **Matrix:** for automatic runs it is `["StudioIntro","DentalEp01","DentalEp02V1"]`. **Add each new episode
+  id here** — unless it uses the owner's private character images (not in git), like `DentalEp02`.
 - **Steps:**
   1. `npm ci`
   2. typecheck
@@ -121,7 +123,7 @@ rumble, message, tap, confirm.
 | # | Composition | Topic | Status |
 |---|---|---|---|
 | 01 | `DentalEp01` | Selective caries removal | Delivered; PR #2 open (draft), not merged |
-| 02 | `DentalEp02` | Pain gone ≠ healed (necrosis, apical periodontitis) | Delivered; PR #2 |
+| 02 | `DentalEp02` | Pain gone ≠ healed (necrosis, apical periodontitis) | Approved; final MP4 rendered locally and sent as a file (approved character) |
 
 **Next episode:** `ep03`. Follow the skill `dt-sidi-creative-studio` when the owner uploads a
 voice.
@@ -131,6 +133,12 @@ voice.
 - PR #2 (Ep01 + outro + studio system) is waiting for the owner's decision to merge.
 - The repo is public, so the voice files and portrait are publicly downloadable. The owner may
   choose to make it private.
-- The Ep02 MP4 is from run 50073853981 (artifact 17124719616), and expires around 2027-01-16.
+- The first Ep02 MP4 (generic character, = `DentalEp02V1`) is from run 50073853981 (artifact
+  17124719616), and expires around 2027-01-16. The final Ep02 (approved character) was rendered in
+  the session and sent to the owner directly.
+- **Character images are private.** The owner's 3D character renders live only in the session
+  (`public/episodes/ep02/cast/`, listed in `.git/info/exclude`). A new session doesn't have them: ask
+  the owner to re-upload them (or to allow committing them) before re-rendering `DentalEp02` or
+  using the character in a new episode. Processing recipe: EPISODE_HISTORY Ep02 «Character v3».
 - Artifacts expire after 30 days. The last Ep01 MP4 (run 49885866430) expires around
   2027-01-15.

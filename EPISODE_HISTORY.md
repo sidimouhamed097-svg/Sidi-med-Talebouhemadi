@@ -169,3 +169,31 @@ ends (whisper attaches pauses to the next word).
 - Necrosis is presented as **one possible** reason pain disappears.
 - Apical periodontitis and abscess are shown as possible consequences.
 - The call to action is a dental examination, not self-diagnosis.
+
+### Character v3: the owner's approved 3D renders (final)
+- **History:** the generic man (v1) was delivered first. The owner asked for a personal character.
+  A code-drawn SVG rig (v2: "sculpted light" height map, then 3 stylised concepts) was **rejected**
+  as unnatural, exaggerated and flat. **Rule: never draw the owner's face in code/SVG again.**
+- The owner then generated his own Pixar-style 3D character images (turnaround + 6 shots: night
+  toothache in bed, smiling in bed, neutral close-up, eyes-closed relief close-up, phone in bed,
+  presenting gesture) and approved using them directly.
+- **Pipeline (all free, local):**
+  1. rembg `birefnet-general`, one image per process (one model load per process; two in a row
+     ran out of memory).
+  2. Bed shots: rembg removes pillows/blanket, so the wall was flood-filled instead (OpenCV,
+     tolerance 1–3, seeded from the top and sides) and merged with the person mask. Where a pillow
+     matches the wall colour, restore it with a hand polygon.
+  3. Blink frames: transplant the closed eyelids from the eyes-closed render onto the open-eye plate
+     (per-eye similarity from the eye corners, `cv2.seamlessClone`, ellipse ≈ 0.64 × 0.33 of the eye
+     width). Shown for blink frames only (`blinkAt`/`blinkOnce`).
+  4. Export WebP q92 with alpha; keep out of git (`.git/info/exclude`).
+- **Animation (`ImageCast.tsx`):** plates with breathing (scale at the hips), sway, throb kick;
+  one camera over all bed plates with a blurred bedroom backdrop at 0.45 depth and dust at 1.4
+  depth; grade by CSS filter + multiply/screen overlays (moonlit night → sunrise time-lapse → warm
+  morning → cold twist). **Bug met:** CSS transforms scale about the element centre; camera layers
+  need `transformOrigin: "0 0"`.
+- **Final:** rendered locally (1273 f, h264 1080×1920 30/1, aac 48 kHz stereo, 42.45 s). Null test:
+  voice gain 0.998 (AAC), lag 0, effects −22.8 dB.
+- **Owner feedback:** approved character and animation; wants personal images kept off the public
+  repo, and the MP4 delivered as a file.
+
