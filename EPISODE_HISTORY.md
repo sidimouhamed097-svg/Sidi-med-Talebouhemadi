@@ -96,6 +96,8 @@ so you don't repeat a concept or a mistake.
 ## Ep02 · `DentalEp02` · «اختفاء الألم لا يعني الشفاء» (Pain gone ≠ healed)
 
 - **Voice:** `public/episodes/ep02/Dt_Sidi_Episode02_Voice_Pro.m4a`, byte-identical, 41.1 s.
+- **Render:** run 50073853981, artifact 17124719616 (`DentalEp02-run13.mp4`).
+  ffprobe: h264 1080×1920 at 30/1, 1273 frames; aac 48 kHz stereo.
 - **Length:** 42.43 s / 1273 f; the outro starts on «مرّة ثانية» (39.44 s).
 - **Concept:** «الإشارة الصامتة» (The Silent Signal), chosen over "Case File" and "House and
   Alarm" (see `docs/episodes/ep02/brief.md`). Pain is shown as a **signal** on a monitor.

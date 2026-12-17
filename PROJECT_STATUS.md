@@ -131,5 +131,6 @@ voice.
 - PR #2 (Ep01 + outro + studio system) is waiting for the owner's decision to merge.
 - The repo is public, so the voice files and portrait are publicly downloadable. The owner may
   choose to make it private.
+- The Ep02 MP4 is from run 50073853981 (artifact 17124719616), and expires around 2027-01-16.
 - Artifacts expire after 30 days. The last Ep01 MP4 (run 49885866430) expires around
   2027-01-15.
