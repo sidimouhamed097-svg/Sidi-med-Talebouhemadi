@@ -6,7 +6,10 @@ import { B, LINES, OUTRO_START, VOICE } from "./transcript";
 import { Cam3, CeramicMat, Geo, GhostMat, lerpCam, project3, Stage3D, TissueMat } from "./Stage3D";
 import { CUT_Z, G } from "./tooth3d";
 import { Section2D, SECTION_ANCHORS as SA } from "./Section2D";
-import { Brand03, Callout, Chapter, Heading, Pill } from "./Hud03";
+import { Brand03, Callout, Chapter, Heading, LangCtx, Pill, SubtitlesLine } from "./Hud03";
+import { Lang, STR, TR_LINES } from "./strings";
+
+type Str = (typeof STR)[Lang];
 
 /**
  * Ep03 «ليش التلبيسة بعد علاج العصب؟» — premium scientific documentary.
@@ -199,20 +202,20 @@ const Backdrop: React.FC<{ t: number }> = ({ t }) => (
 );
 
 /* ---------------------------------------------------------------- stiffness chart (Reeh et al. 1989) */
-const StiffnessChart: React.FC<{ t: number }> = ({ t }) => {
+const StiffnessChart: React.FC<{ t: number; L: Str; tr: boolean }> = ({ t, L, tr }) => {
   const from = 10.9;
   const to = 12.55;
   if (t < from || t > to) return null;
   const v = window01(t, from, to, 0.35, 0.3);
   const rows: [string, number][] = [
-    ["فتحة علاج العصب فقط", 5],
-    ["حفرة إطباقية", 20],
-    ["تجويف واسع يشمل الحافّتين (MOD)", 63],
+    [L.chartRows[0], 5],
+    [L.chartRows[1], 20],
+    [L.chartRows[2], 63],
   ];
   return (
-    <div style={{ position: "absolute", top: 250, left: 90, width: 900, opacity: v, direction: "rtl" }}>
-      <div style={{ fontFamily: arabic, fontWeight: 600, fontSize: 34, color: C.ivory }}>انخفاض صلابة السن</div>
-      <div style={{ fontFamily: sans, fontSize: 16, letterSpacing: 3, color: C.teal, marginTop: 4, direction: "ltr", textAlign: "right" }}>
+    <div style={{ position: "absolute", top: 250, left: 90, width: 900, opacity: v, direction: tr ? "ltr" : "rtl" }}>
+      <div style={{ fontFamily: tr ? sans : arabic, fontWeight: 600, fontSize: tr ? 32 : 34, color: C.ivory }}>{L.chartTitle}</div>
+      <div style={{ fontFamily: sans, fontSize: 16, letterSpacing: 3, color: C.teal, marginTop: 4, direction: "ltr", textAlign: tr ? "left" : "right" }}>
         RELATIVE STIFFNESS LOSS · IN VITRO · REEH ET AL., J ENDOD 1989
       </div>
       {rows.map(([lab, val], i) => {
@@ -220,11 +223,11 @@ const StiffnessChart: React.FC<{ t: number }> = ({ t }) => {
         const hot = i === 2;
         return (
           <div key={i} style={{ marginTop: i ? 16 : 24, display: "flex", alignItems: "center", gap: 18 }}>
-            <div style={{ width: 380, fontFamily: arabic, fontSize: 26, color: hot ? C.ivory : C.ivoryDim, fontWeight: hot ? 600 : 400 }}>{lab}</div>
+            <div style={{ width: 380, fontFamily: tr ? sans : arabic, fontSize: tr ? 23 : 26, color: hot ? C.ivory : C.ivoryDim, fontWeight: hot ? 600 : 400 }}>{lab}</div>
             <div style={{ flex: 1, height: 16, borderRadius: 8, background: "rgba(243,236,223,0.08)", position: "relative", direction: "rtl" }}>
-              <div style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: `${val * k}%`, borderRadius: 8, background: hot ? C.amber : C.teal }} />
+              <div style={{ position: "absolute", [tr ? "left" : "right"]: 0, top: 0, bottom: 0, width: `${val * k}%`, borderRadius: 8, background: hot ? C.amber : C.teal }} />
             </div>
-            <div style={{ width: 80, fontFamily: sans, fontWeight: 600, fontSize: 28, color: hot ? C.amber : C.ivory, direction: "ltr", textAlign: "left" }}>
+            <div style={{ width: 80, fontFamily: sans, fontWeight: 600, fontSize: 28, color: hot ? C.amber : C.ivory, direction: "ltr", textAlign: tr ? "right" : "left" }}>
               {Math.round(val * k)}%
             </div>
           </div>
@@ -235,7 +238,7 @@ const StiffnessChart: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /* ---------------------------------------------------------------- the question (S7) */
-const Question: React.FC<{ t: number }> = ({ t }) => {
+const Question: React.FC<{ t: number; L: Str; tr: boolean }> = ({ t, L, tr }) => {
   if (t < 26.8 || t > 31.7) return null;
   const v = window01(t, 26.85, 31.65, 0.4, 0.35);
   const l1 = ramp(t, B.but, B.but + 0.5, out);
@@ -244,19 +247,19 @@ const Question: React.FC<{ t: number }> = ({ t }) => {
   const no = ramp(t, B.no, B.no + 0.35, Easing.out(Easing.back(1.6)));
   return (
     <AbsoluteFill style={{ opacity: v }}>
-      <div style={{ position: "absolute", top: 560, width: 1080, textAlign: "center", direction: "rtl", opacity: dim }}>
+      <div style={{ position: "absolute", top: 560, width: 1080, textAlign: "center", direction: tr ? "ltr" : "rtl", opacity: dim }}>
         <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 19, letterSpacing: 6, color: C.teal, opacity: l1 }}>THE CLINICAL QUESTION</div>
-        <div style={{ marginTop: 26, fontFamily: arabicDisplay, fontWeight: 700, fontSize: 64, lineHeight: 1.45, color: C.ivory, opacity: l1, transform: `translateY(${(1 - l1) * 20}px)` }}>
-          هل كلّ سنّ انسحب عصبه
+        <div style={{ marginTop: 26, fontFamily: tr ? sans : arabicDisplay, fontWeight: 700, fontSize: tr ? 58 : 64, lineHeight: 1.45, color: C.ivory, opacity: l1, transform: `translateY(${(1 - l1) * 20}px)` }}>
+          {L.q1}
         </div>
-        <div style={{ fontFamily: arabicDisplay, fontWeight: 700, fontSize: 64, lineHeight: 1.45, color: C.ivory, opacity: l2, transform: `translateY(${(1 - l2) * 20}px)` }}>
-          بحاجة لتلبيسة<span style={{ color: C.teal }}>؟</span>
+        <div style={{ fontFamily: tr ? sans : arabicDisplay, fontWeight: 700, fontSize: tr ? 58 : 64, lineHeight: 1.45, color: C.ivory, opacity: l2, transform: `translateY(${(1 - l2) * 20}px)` }}>
+          {L.q2}<span style={{ color: C.teal }}>{tr ? "?" : "؟"}</span>
         </div>
       </div>
       {no > 0.001 ? (
         <div style={{ position: "absolute", top: 930, width: 1080, textAlign: "center", opacity: Math.min(1, no) }}>
-          <div style={{ fontFamily: arabicDisplay, fontWeight: 800, fontSize: 220, lineHeight: 1.1, color: C.teal, transform: `scale(${0.85 + 0.15 * no})` }}>لا</div>
-          <div style={{ fontFamily: arabic, fontWeight: 500, fontSize: 40, color: C.ivory, marginTop: 6, direction: "rtl" }}>ليس دائماً</div>
+          <div style={{ fontFamily: tr ? sans : arabicDisplay, fontWeight: tr ? 700 : 800, fontSize: tr ? 170 : 220, lineHeight: 1.1, color: C.teal, transform: `scale(${0.85 + 0.15 * no})` }}>{L.no}</div>
+          <div style={{ fontFamily: tr ? sans : arabic, fontWeight: 500, fontSize: 40, color: C.ivory, marginTop: 6, direction: tr ? "ltr" : "rtl" }}>{L.notAlways}</div>
         </div>
       ) : null}
     </AbsoluteFill>
@@ -264,17 +267,17 @@ const Question: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /* ---------------------------------------------------------------- decision factors (S8) */
-const Factors: React.FC<{ t: number }> = ({ t }) => {
+const Factors: React.FC<{ t: number; L: Str; tr: boolean }> = ({ t, L, tr }) => {
   if (t < 31.4 || t > B.follow + 0.4) return null;
   const v = window01(t, 31.45, B.follow + 0.35, 0.35, 0.35);
   const chips: [number, string, number][] = [
-    [B.location, "مكان السن", B.amount],
-    [B.amount, "كمية الأنسجة السليمة المتبقية", B.condition],
-    [B.condition, "حالته", 99],
+    [B.location, L.chips[0], B.amount],
+    [B.amount, L.chips[1], B.condition],
+    [B.condition, L.chips[2], 99],
   ];
   return (
     <AbsoluteFill style={{ opacity: v }}>
-      <div style={{ position: "absolute", top: 430, width: 1080, display: "flex", justifyContent: "center", gap: 16, direction: "rtl", flexWrap: "wrap", padding: "0 50px", boxSizing: "border-box" }}>
+      <div style={{ position: "absolute", top: 430, width: 1080, display: "flex", justifyContent: "center", gap: 16, direction: tr ? "ltr" : "rtl", flexWrap: "wrap", padding: "0 50px", boxSizing: "border-box" }}>
         {chips.map(([at, text, until], i) => {
           const k = ramp(t, at, at + 0.35, out);
           const active = t >= at && t < until ? 1 : 0;
@@ -284,9 +287,9 @@ const Factors: React.FC<{ t: number }> = ({ t }) => {
               style={{
                 opacity: k,
                 transform: `translateY(${(1 - k) * 14}px)`,
-                fontFamily: arabic,
+                fontFamily: tr ? sans : arabic,
                 fontWeight: 600,
-                fontSize: 30,
+                fontSize: tr ? 27 : 30,
                 color: active ? C.navy : C.ivory,
                 background: active ? C.teal : "rgba(243,236,223,0.06)",
                 border: `1.5px solid ${active ? C.teal : "rgba(243,236,223,0.25)"}`,
@@ -294,7 +297,7 @@ const Factors: React.FC<{ t: number }> = ({ t }) => {
                 padding: "8px 26px 12px",
               }}
             >
-              <span style={{ fontFamily: sans, fontWeight: 500, fontSize: 22, marginLeft: 12, opacity: 0.8 }}>{i + 1}</span>
+              <span style={{ fontFamily: sans, fontWeight: 500, fontSize: 22, [tr ? "marginRight" : "marginLeft"]: 12, opacity: 0.8 }}>{i + 1}</span>
               {text}
             </div>
           );
@@ -325,7 +328,9 @@ const SFX: [number, string, number, number?][] = [
   [B.condition, "tick", 0.06],
 ];
 
-export const DentalEp03: React.FC = () => {
+export const DentalEp03: React.FC<{ lang?: Lang }> = ({ lang = "ar" }) => {
+  const L = STR[lang];
+  const tr = lang !== "ar";
   const frame = useCurrentFrame();
   const t = frame / FPS;
   const v3 = view3D(t);
@@ -349,6 +354,7 @@ export const DentalEp03: React.FC = () => {
   const seatK = window01(t, 23.92, 24.7, 0.08, 0.55);
 
   return (
+    <LangCtx.Provider value={lang}>
     <AbsoluteFill style={{ background: C.navy }}>
       <Backdrop t={t} />
 
@@ -384,49 +390,56 @@ export const DentalEp03: React.FC = () => {
       ) : null}
 
       {/* ================= S1 hook ================= */}
-      <Heading t={t} from={-1} to={5.15} kicker="AFTER ROOT CANAL TREATMENT" title={"لماذا يحتاج السنّ «تلبيسة»\nبعد علاج العصب؟"} size={56} />
+      <Heading t={t} from={-1} to={5.15} kicker="AFTER ROOT CANAL TREATMENT" title={L.hookTitle} size={56} />
       {v3 && t > B.crownWord && t < 4.6 ? (
-        <Callout t={t} from={B.crownWord + 0.15} to={4.5} at={P([0.38, 0.8, 0.2], [0, 0.16, 0])} to2={[800, 560]} ar="تاج (تلبيسة)" en="Crown" />
+        <Callout t={t} from={B.crownWord + 0.15} to={4.5} at={P([0.38, 0.8, 0.2], [0, 0.16, 0])} to2={[800, 560]} ar={L.crown} en="Crown" />
       ) : null}
 
       {/* ================= S2 structure ================= */}
       {v3 && t > 6.4 && t < 7.8 ? (
         <>
-          <Callout t={t} from={B.see} to={7.75} at={P([-0.56, 0.42, CUT_Z])} to2={[300, 560]} ar="المينا" en="Enamel" align="left" />
-          <Callout t={t} from={B.see + 0.3} to={7.75} at={P([0.44, 0.12, CUT_Z])} to2={[760, 700]} ar="العاج" en="Dentin" />
-          <Callout t={t} from={B.see + 0.6} to={7.75} at={P([0.0, 0.2, CUT_Z])} to2={[640, 1180]} ar="اللبّ (العصب)" en="Pulp" />
+          <Callout t={t} from={B.see} to={7.75} at={P([-0.56, 0.42, CUT_Z])} to2={[300, 560]} ar={L.enamel} en="Enamel" align="left" />
+          <Callout t={t} from={B.see + 0.3} to={7.75} at={P([0.44, 0.12, CUT_Z])} to2={[760, 700]} ar={L.dentin} en="Dentin" />
+          <Callout t={t} from={B.see + 0.6} to={7.75} at={P([0.0, 0.2, CUT_Z])} to2={[640, 1180]} ar={L.pulp} en="Pulp" />
         </>
       ) : null}
-      <Pill t={t} from={B.before} to={B.lost - 0.1} text="قبل علاج العصب" x={-1} y={250} />
+      <Pill t={t} from={B.before} to={B.lost - 0.1} text={L.beforeRct} x={-1} y={250} />
       {v3 && t > 8.0 && t < B.lost ? (
-        <Callout t={t} from={8.35} to={B.lost - 0.08} at={P([-0.5, 0.48, CUT_Z])} to2={[300, 760]} ar="تسوّس" en="Caries" color={C.amber} align="left" />
+        <Callout t={t} from={8.35} to={B.lost - 0.08} at={P([-0.5, 0.48, CUT_Z])} to2={[300, 760]} ar={L.caries} en="Caries" color={C.amber} align="left" />
       ) : null}
 
       {/* ================= S3 lost structure ================= */}
       {v3 && t > B.lost && t < 12.6 ? (
         <>
-          <Callout t={t} from={B.big} to={12.45} at={P([0.42, 0.66, 0.0])} to2={[860, 1360]} align="left" ar="البنية المفقودة" en="Lost tooth structure" color={C.teal} />
+          <Callout t={t} from={B.big} to={12.45} at={P([0.42, 0.66, 0.0])} to2={[860, 1360]} align="left" ar={L.lost} en="Lost tooth structure" color={C.teal} />
         </>
       ) : null}
-      <StiffnessChart t={t} />
+      <StiffnessChart t={t} L={L} tr={tr} />
 
       {/* ================= S4–S5 biomechanics (illustrative) ================= */}
-      <Heading t={t} from={12.5} to={15.75} kicker="BIOMECHANICS · CHEWING LOAD" title="الضغط المتكرّر أثناء المضغ" size={50} top={178} />
-      <Callout t={t} from={B.repeated} to={15.4} at={SA.cuspBaseL} to2={[790, 1010]} ar="تركّز الإجهاد" en="Stress at the cusp base" color={C.amber} align="right" size={34} />
-      <Pill t={t} from={14.35} to={15.75} text="الحدبات الرقيقة تتباعد مع كل مضغة" x={-1} y={1395} size={26} color={C.amber} />
-      <Callout t={t} from={B.fracture + 0.05} to={17.95} at={[668, 760]} to2={[820, 600]} ar="بداية شقّ" en="Crack initiation" color={C.hot} align="right" size={34} />
-      <Heading t={t} from={B.problem} to={19.2} kicker="FRACTURE PROPAGATION" title="إذا امتدّ الكسر للجذر…" size={50} top={178} />
-      <Callout t={t} from={16.9} to={18.1} at={SA.bone} to2={[880, 1300]} ar="العظم" en="Alveolar bone" color={C.ivoryDim} align="left" size={32} />
-      <Callout t={t} from={B.root + 0.1} to={20.7} at={SA.crackRoot} to2={[800, 1290]} ar="يمتدّ للجذر" en="Root extension" color={C.hot} align="right" size={34} />
-      <Heading t={t} from={B.loseTooth} to={20.75} kicker="OFTEN NON-RESTORABLE" title="قد نخسر السنّ بالكامل" size={50} top={178} />
-      <Heading t={t} from={B.despite} to={22.55} kicker="EVEN WITH SUCCESSFUL ENDODONTICS" title="رغم نجاح علاج العصب" size={50} top={178} />
-      <Callout t={t} from={B.success + 0.1} to={22.5} at={SA.canal} to2={[330, 1230]} ar="حشوة القنوات" en="Root filling ✓" color={C.teal} align="left" size={34} />
-      <Pill t={t} from={12.7} to={22.5} text="ILLUSTRATIVE SIMULATION · محاكاة توضيحية" x={-1} y={1418} size={18} color={C.ivoryDim} dir="ltr" />
+      <Heading t={t} from={12.5} to={15.75} kicker="BIOMECHANICS · CHEWING LOAD" title={L.pressure} size={50} top={178} />
+      <Callout t={t} from={B.repeated} to={15.4} at={SA.cuspBaseL} to2={[790, 1010]} ar={L.stress} en="Stress at the cusp base" color={C.amber} align="right" size={34} />
+      <Pill t={t} from={14.35} to={15.75} text={L.cuspsSpread} x={-1} y={1395} size={26} color={C.amber} />
+      <Callout t={t} from={B.fracture + 0.05} to={17.95} at={[668, 760]} to2={[820, 600]} ar={L.crackStart} en="Crack initiation" color={C.hot} align="right" size={34} />
+      <Heading t={t} from={B.problem} to={19.2} kicker="FRACTURE PROPAGATION" title={L.ifExtends} size={50} top={178} />
+      <Callout t={t} from={16.9} to={18.1} at={SA.bone} to2={[880, 1300]} ar={L.bone} en="Alveolar bone" color={C.ivoryDim} align="left" size={32} />
+      <Callout t={t} from={B.root + 0.1} to={20.7} at={SA.crackRoot} to2={[800, 1290]} ar={L.toRoot} en="Root extension" color={C.hot} align="right" size={34} />
+      <Heading t={t} from={B.loseTooth} to={20.75} kicker="OFTEN NON-RESTORABLE" title={L.loseTooth} size={50} top={178} />
+      <Heading t={t} from={B.despite} to={22.55} kicker="EVEN WITH SUCCESSFUL ENDODONTICS" title={L.despite} size={50} top={178} />
+      <Callout t={t} from={B.success + 0.1} to={22.5} at={SA.canal} to2={[330, 1230]} ar={L.canalFill} en="Root filling ✓" color={C.teal} align="left" size={34} />
+      {tr ? (
+        <>
+          <Pill t={t} from={12.7} to={14.35} text={L.illustrative} x={-1} y={1418} size={18} color={C.ivoryDim} dir="ltr" />
+          <Pill t={t} from={15.75} to={22.5} text={L.illustrative} x={-1} y={1418} size={18} color={C.ivoryDim} dir="ltr" />
+        </>
+      ) : (
+        <Pill t={t} from={12.7} to={22.5} text={L.illustrative} x={-1} y={1418} size={18} color={C.ivoryDim} dir="ltr" />
+      )}
 
       {/* ================= S6 crown ================= */}
-      <Heading t={t} from={22.45} to={25.0} kicker="FULL-COVERAGE CERAMIC CROWN" title="هون بيجي دور التلبيسة" size={50} top={178} />
+      <Heading t={t} from={22.45} to={25.0} kicker="FULL-COVERAGE CERAMIC CROWN" title={L.crownRole} size={50} top={178} />
       {v3 && t > 24.2 && t < 25.4 ? (
-        <Callout t={t} from={B.protect} to={25.3} at={P([-0.3, 0.62, 0.32])} to2={[300, 600]} size={34} ar="تغطية الحدبات" en="Cuspal coverage" align="left" />
+        <Callout t={t} from={B.protect} to={25.3} at={P([-0.3, 0.62, 0.32])} to2={[300, 600]} size={34} ar={L.cuspCover} en="Cuspal coverage" align="left" />
       ) : null}
       {v3 && seatK > 0.001
         ? (() => {
@@ -448,29 +461,29 @@ export const DentalEp03: React.FC = () => {
             );
           })()
         : null}
-      <Heading t={t} from={B.distribute} to={26.95} kicker="LOAD DISTRIBUTION" title="وتوزيع قوى المضغ" size={50} top={178} />
-      <Pill t={t} from={25.75} to={26.95} text="الطوق: ≥ 2 مم من العاج السليم حول السن · AAE" x={-1} y={1395} size={26} />
+      <Heading t={t} from={B.distribute} to={26.95} kicker="LOAD DISTRIBUTION" title={L.distribute} size={50} top={178} />
+      <Pill t={t} from={25.75} to={26.95} text={L.ferrule} x={-1} y={1395} size={26} />
       {crownOn ? (
         <div style={{ position: "absolute", left: 196, top: 690, fontFamily: sans, fontWeight: 600, fontSize: 24, color: C.teal, opacity: crownV * ramp(t, 25.8, 26.1) }}>2 mm</div>
       ) : null}
 
       {/* ================= S7 question ================= */}
-      <Question t={t} />
+      <Question t={t} L={L} tr={tr} />
 
       {/* ================= S8 decision ================= */}
-      <Heading t={t} from={B.decision} to={B.follow + 0.2} kicker="CLINICAL DECISION" title="القرار بيعتمد على" size={50} top={190} />
-      <Factors t={t} />
-      <Pill t={t} from={B.location + 0.2} to={B.amount - 0.05} text="الأضراس الخلفية: يُنصح غالباً بتغطية الحدبات · AAE" x={-1} y={560} size={25} />
-      <Pill t={t} from={B.condition + 0.15} to={B.follow + 0.1} text="تشقّقات · قوى إطباق عالية · دعم العظم واللثة" x={-1} y={560} size={25} />
+      <Heading t={t} from={B.decision} to={B.follow + 0.2} kicker="CLINICAL DECISION" title={L.decision} size={50} top={190} />
+      <Factors t={t} L={L} tr={tr} />
+      <Pill t={t} from={B.location + 0.2} to={B.amount - 0.05} text={L.posterior} x={-1} y={560} size={25} />
+      <Pill t={t} from={B.condition + 0.15} to={B.follow + 0.1} text={L.condition} x={-1} y={560} size={25} />
       {v3 && t > 33.2 && t < B.follow + 0.4
-        ? (["حشوة مباشرة", "تغطية جزئية (Onlay)", "تاج كامل"] as const).map((name, i) => {
+        ? L.options.map((name, i) => {
             const k = ramp(t, 33.6 + i * 0.3, 34.1 + i * 0.3, out) * (1 - ramp(t, B.follow, B.follow + 0.4));
             const [x, y] = project3(v3.cam, [CMP_X[i], -1.5, 0]);
-            const sub = ["فقد بسيط في البنية", "فقد متوسط", "فقد واسع"][i];
+            const sub = L.optionSubs[i];
             return (
-              <div key={i} style={{ position: "absolute", left: x - 170, top: y + 26, width: 340, textAlign: "center", opacity: k, direction: "rtl" }}>
-                <div style={{ fontFamily: arabic, fontWeight: 700, fontSize: 29, color: C.ivory }}>{name}</div>
-                <div style={{ fontFamily: arabic, fontWeight: 400, fontSize: 23, color: C.teal, marginTop: 2 }}>{sub}</div>
+              <div key={i} style={{ position: "absolute", left: x - 170, top: y + 26, width: 340, textAlign: "center", opacity: k, direction: tr ? "ltr" : "rtl" }}>
+                <div style={{ fontFamily: tr ? sans : arabic, fontWeight: 700, fontSize: tr ? 26 : 29, color: C.ivory }}>{name}</div>
+                <div style={{ fontFamily: tr ? sans : arabic, fontWeight: tr ? 500 : 400, fontSize: tr ? 21 : 23, color: C.teal, marginTop: 2 }}>{sub}</div>
                 <div style={{ margin: "10px auto 0", width: 180, height: 6, borderRadius: 3, background: "rgba(243,236,223,0.12)", direction: "rtl" }}>
                   <div style={{ width: `${[85, 58, 30][i]}%`, height: 6, borderRadius: 3, background: C.ivory, opacity: 0.8 }} />
                 </div>
@@ -478,27 +491,31 @@ export const DentalEp03: React.FC = () => {
             );
           })
         : null}
-      <div style={{ position: "absolute", top: 1440, width: 1080, textAlign: "center", fontFamily: arabic, fontSize: 22, color: C.ivoryDim, direction: "rtl", opacity: window01(t, 34.4, B.follow + 0.1, 0.4, 0.3) }}>
-        الشريط = نسبة البنية السليمة المتبقية (توضيحي) · القرار سريري لكل حالة
+      <div style={{ position: "absolute", top: 1440, width: 1080, textAlign: "center", fontFamily: tr ? sans : arabic, fontSize: tr ? 20 : 22, color: C.ivoryDim, direction: tr ? "ltr" : "rtl", opacity: window01(t, 34.4, B.follow + 0.1, 0.4, 0.3) }}>
+        {L.footnote}
       </div>
 
       {/* ================= HUD ================= */}
       <Chapter
         t={t * (1 - outroHide) + 0 * outroHide}
         chapters={[
-          [0, 5.25, "00", "السؤال"],
-          [5.25, 12.3, "01", "البنية"],
-          [12.3, 22.45, "02", "القوى"],
-          [22.45, 26.9, "03", "الحماية"],
-          [26.9, OUTRO_START, "04", "القرار"],
+          [0, 5.25, "00", L.chapters[0]],
+          [5.25, 12.3, "01", L.chapters[1]],
+          [12.3, 22.45, "02", L.chapters[2]],
+          [22.45, 26.9, "03", L.chapters[3]],
+          [26.9, OUTRO_START, "04", L.chapters[4]],
         ]}
       />
-      <Subtitles t={t} lines={LINES} hide={subsHide} />
+      {tr ? (
+        <SubtitlesLine t={t} times={LINES.map((l) => [l[0].start, l[l.length - 1].end] as [number, number])} lines={TR_LINES} hide={subsHide} />
+      ) : (
+        <Subtitles t={t} lines={LINES} hide={subsHide} />
+      )}
       <Brand03 hide={outroHide} />
 
       {/* ================= OUTRO ================= */}
       <Sequence from={Math.round(OUTRO_START * FPS)} durationInFrames={EP03_FRAMES - Math.round(OUTRO_START * FPS)} layout="none">
-        <DtSidiOutro tagline="لأنو من حقك تفهم علاجك" subtitle="Dental Education" sfxVolume={0.2} />
+        <DtSidiOutro tagline={L.tagline} subtitle="Dental Education" sfxVolume={0.2} {...(tr ? { latin: true, labels: ["Kaydet", "Paylaş", "Takip et"] as [string, string, string] } : {})} />
       </Sequence>
       <div
         style={{
@@ -517,7 +534,7 @@ export const DentalEp03: React.FC = () => {
         }}
       >
         References: AAE, Endodontics: Colleagues for Excellence (2004) · Reeh, Messer &amp; Douglas, J Endod 1989 · Aquilino &amp; Caplan, J Prosthet Dent 2002 · Juloski et al., J Endod 2012
-        <div style={{ fontFamily: arabic, fontSize: 19, direction: "rtl", marginTop: 4 }}>المراجع كاملة في الوصف</div>
+        <div style={{ fontFamily: arabic, fontSize: 19, direction: tr ? "ltr" : "rtl", marginTop: 4 }}>{L.refsNote}</div>
       </div>
 
       {/* ================= AUDIO: voice untouched, effects well underneath ================= */}
@@ -528,5 +545,6 @@ export const DentalEp03: React.FC = () => {
         </Sequence>
       ))}
     </AbsoluteFill>
+    </LangCtx.Provider>
   );
 };

@@ -13,6 +13,7 @@ _Last updated: 2026-12-18 (Ep03 «ليش التلبيسة بعد علاج الع
 
 | Id | Status | Length | Notes |
 |---|---|---|---|
+| `DentalEp03TR` | ✅ delivered (local render) | 41.0 s / 1230 f | Ep03 with Turkish subtitles + on-screen text (`lang="tr"`, `src/episodes/ep03/strings.ts`); Arabic voice unchanged. Arabic `DentalEp03` verified pixel-identical after the refactor |
 | `Cover03` | ✅ delivered | still | Ep03 Instagram cover (3D crown above the prepared tooth); render with `npx remotion still Cover03 out/Cover03.png --gl=swangle` |
 | `DentalEp03` | ✅ owner liked it; delivered (local render) | 41.0 s / 1230 f | Premium scientific documentary: procedural 3D molar (three.js via `@remotion/three`) + 2D clinical sections. **Needs WebGL**: render with `--gl=swangle` (sandbox) or `angle`. No private assets |
 | `DentalEp02` | ✅ approved + delivered (local render) | 42.45 s / 1273 f | Ep02 with `cast="image"`: the owner's approved 3D character renders as 2.5D plates (`src/episodes/ep02/ImageCast.tsx`). **Needs `public/episodes/ep02/cast/*.webp`, which are NOT in git** (owner's choice: private). Render it in the session, not on GitHub |

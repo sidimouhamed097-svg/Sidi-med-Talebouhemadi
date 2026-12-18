@@ -58,6 +58,8 @@ export const RemotionRoot: React.FC = () => {
     />
     {/* Ep03 «ليش التلبيسة بعد علاج العصب؟»: premium scientific documentary (3D needs --gl=swangle/angle) */}
     <Composition id="DentalEp03" component={DentalEp03} durationInFrames={EP03_FRAMES} fps={30} width={1080} height={1920} />
+    {/* Ep03 with Turkish subtitles and on-screen text (Arabic voice unchanged) */}
+    <Composition id="DentalEp03TR" component={DentalEp03} durationInFrames={EP03_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ lang: "tr" as const }} />
     {/* Ep03 Instagram cover (still) */}
     <Still id="Cover03" component={Cover03} width={1080} height={1920} />
     {/* Ep02 backup: the first version with the generic character (before the Dt Sidi cast) */}

@@ -271,5 +271,15 @@ ends (whisper attaches pauses to the next word).
 
 ### Owner feedback
 - The owner liked the video («الفيديو حلو») and asked for an Instagram cover: `Cover03` (a still, 1080×1920, with the key content inside the 3:4 grid crop).
+- **Turkish version** (owner's request «اريدك تسوي الفيديو مترجم للتركي»): `DentalEp03TR`.
+  - Same Arabic voice and timing.
+  - Turkish line subtitles (`SubtitlesLine`; key words in gold) and every on-screen label
+    translated (`strings.ts`).
+  - Inter Latin-Extended fonts were added for ğ, ş and İ.
+  - The outro takes the optional props `latin` and `labels`; its defaults are unchanged.
+  - Turkish caption in `docs/episodes/ep03/caption_tr.md`.
+  - **Lessons:**
+    - Turkish labels are longer, so `Callout` wraps within the frame in LTR mode.
+    - A translated pill may collide with others; give translations their own timing when needed.
 - **New permanent direction (owner, Ep03):** premium scientific medical documentary is the default
   style for future episodes (see DESIGN_GUIDELINES §0 and CREATIVE_PLAYBOOK §1).

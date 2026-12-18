@@ -20,6 +20,10 @@ export type DtSidiOutroProps = {
   /** Play the outro sound (public/sfx/outro.wav). */
   sfx?: boolean;
   sfxVolume?: number;
+  /** Translated versions only: labels for احفظ / شارك / تابع, in that order. */
+  labels?: [string, string, string];
+  /** Translated versions only: set the tagline and labels in the Latin face, left-to-right. */
+  latin?: boolean;
 };
 
 const NAVY_DEEP = "#03081a";
@@ -54,6 +58,8 @@ export const DtSidiOutro: React.FC<DtSidiOutroProps> = ({
   tagline = "معلومات ونصائح لصحة الفم والأسنان",
   sfx = true,
   sfxVolume = 0.32,
+  labels,
+  latin = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width: W } = useVideoConfig();
@@ -227,12 +233,12 @@ export const DtSidiOutro: React.FC<DtSidiOutroProps> = ({
           <div
             style={{
               marginTop: 22,
-              fontFamily: arabic,
+              fontFamily: latin ? sans : arabic,
               fontWeight: 500,
-              fontSize: 42,
+              fontSize: latin ? 38 : 42,
               lineHeight: 1.5,
               color: "rgba(255,255,255,0.86)",
-              direction: "rtl",
+              direction: latin ? "ltr" : "rtl",
               opacity: tagIn,
               transform: `translateY(${(1 - tagIn) * 18}px)`,
             }}
@@ -268,7 +274,7 @@ export const DtSidiOutro: React.FC<DtSidiOutroProps> = ({
                       </g>
                     </svg>
                   </div>
-                  <div style={{ fontFamily: arabicDisplay, fontWeight: 800, fontSize: 44, color: "#fff", lineHeight: 1.5 }}>{it.ar}</div>
+                  <div style={{ fontFamily: latin ? sans : arabicDisplay, fontWeight: latin ? 700 : 800, fontSize: latin ? 34 : 44, color: "#fff", lineHeight: 1.5 }}>{labels ? labels[i] : it.ar}</div>
                 </div>
                 {i < ICONS.length - 1 ? (
                   <div style={{ fontFamily: sans, fontSize: 40, color: GOLD, opacity: 0.6 * k, marginTop: 30, transform: `scaleX(${k})` }}>—</div>
