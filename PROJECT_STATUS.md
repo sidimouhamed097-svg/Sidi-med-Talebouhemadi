@@ -1,6 +1,6 @@
 # Project Status: Dt Sidi Studio
 
-_Last updated: 2026-12-17 (Ep02 recast with the owner's approved 3D character; final rendered locally)._
+_Last updated: 2026-12-18 (Ep03 «ليش التلبيسة بعد علاج العصب؟», 3D documentary style; new default direction)._
 
 > **Summary in Arabic:**
 > - The studio is ready to make new episodes: the owner uploads a voice recording and asks for
@@ -13,6 +13,7 @@ _Last updated: 2026-12-17 (Ep02 recast with the owner's approved 3D character; f
 
 | Id | Status | Length | Notes |
 |---|---|---|---|
+| `DentalEp03` | 🆕 delivered (local render), awaiting feedback | 41.0 s / 1230 f | Premium scientific documentary: procedural 3D molar (three.js via `@remotion/three`) + 2D clinical sections. **Needs WebGL**: render with `--gl=swangle` (sandbox) or `angle`. No private assets |
 | `DentalEp02` | ✅ approved + delivered (local render) | 42.45 s / 1273 f | Ep02 with `cast="image"`: the owner's approved 3D character renders as 2.5D plates (`src/episodes/ep02/ImageCast.tsx`). **Needs `public/episodes/ep02/cast/*.webp`, which are NOT in git** (owner's choice: private). Render it in the session, not on GitHub |
 | `DentalEp02V1` | 🔒 backup | 42.45 s / 1273 f | Ep02 with the first generic character (`cast="generic"`); the first delivery. Cloud-renderable |
 | `DtSidiCharacter` / `DtSidiConcepts` / `DtSidiConceptA/B/C` | ❌ rejected studies | — | Code-drawn Dt Sidi characters (sculpted-light rig, then 3 concepts). The owner rejected code-drawn faces; kept only as reference, don't reuse |
@@ -109,6 +110,20 @@ whoosh, drill, tick, impact, scrape, rewind, cure, fill, chime, warning, outro.
 `ep02/`: heartbeat, throb, release, timelapse, birds, scan, beep, zap, flatline, uv, ooze,
 rumble, message, tap, confirm.
 
+### 3D (Ep03, `src/episodes/ep03/`)
+- `tooth3d.ts`:
+  - procedural molar SDF meshed with marching cubes;
+  - states: intact, section, caries, MOD + access, gutta-percha, crown prep, crown, onlay,
+    direct filling;
+  - soft vertex-colour tissues.
+- `Stage3D.tsx`: lit 3D stage with transparent background, tissue, ceramic and ghost materials,
+  `project3` for labels, `lerpCam`.
+- `Section2D.tsx`: bucco-lingual clinical section with cusp flexure, stress map, crack and fragment
+  split, bone and gingiva, crowned mode with the ferrule.
+- `Hud03.tsx`: documentary HUD (`Callout`, `Heading`, `Pill`, `Chapter`, `Brand03`).
+- Dependencies: `@remotion/three`, `three`, `@react-three/fiber`. Render with `--gl=swangle`
+  locally; `qc-stills.mjs` reads `REMOTION_GL`.
+
 ### Wishlist (build when a story needs it, then promote to the library)
 - Incisor and premolar cross-sections.
 - Gingiva and periodontium detail.
@@ -124,8 +139,9 @@ rumble, message, tap, confirm.
 |---|---|---|---|
 | 01 | `DentalEp01` | Selective caries removal | Delivered; PR #2 open (draft), not merged |
 | 02 | `DentalEp02` | Pain gone ≠ healed (necrosis, apical periodontitis) | Approved; final MP4 rendered locally and sent as a file (approved character) |
+| 03 | `DentalEp03` | Why a crown after root canal treatment (structure loss, cusp fracture, ferrule, options) | Rendered locally and sent as a file; awaiting feedback |
 
-**Next episode:** `ep03`. Follow the skill `dt-sidi-creative-studio` when the owner uploads a
+**Next episode:** `ep04` (default style: premium scientific documentary, DESIGN_GUIDELINES §0). Follow the skill `dt-sidi-creative-studio` when the owner uploads a
 voice.
 
 ## Open items

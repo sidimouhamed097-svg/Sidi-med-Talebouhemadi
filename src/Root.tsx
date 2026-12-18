@@ -5,6 +5,7 @@ import { FPS, HEIGHT, TOTAL_FRAMES, WIDTH } from "./constants";
 import { DentalEp01 } from "./episodes/ep01/DentalEp01";
 import { NARRATIONS, narrationFrames } from "./episodes/ep01/narration";
 import { DentalEp02, EP02_FRAMES } from "./episodes/ep02/DentalEp02";
+import { DentalEp03, EP03_FRAMES } from "./episodes/ep03/DentalEp03";
 import { DtSidiOutro, OUTRO_SECONDS } from "./components/brand/DtSidiOutro";
 import { CHARACTER_SHEET_FRAMES, DtSidiCharacterSheet } from "./characters/dtsidi";
 import { CONCEPT_BOARD_FRAMES, ConceptBoard, ConceptHero } from "./characters/concepts";
@@ -54,6 +55,8 @@ export const RemotionRoot: React.FC = () => {
       width={1080}
       height={1920}
     />
+    {/* Ep03 «ليش التلبيسة بعد علاج العصب؟»: premium scientific documentary (3D needs --gl=swangle/angle) */}
+    <Composition id="DentalEp03" component={DentalEp03} durationInFrames={EP03_FRAMES} fps={30} width={1080} height={1920} />
     {/* Ep02 backup: the first version with the generic character (before the Dt Sidi cast) */}
     <Composition
       id="DentalEp02V1"
@@ -65,7 +68,7 @@ export const RemotionRoot: React.FC = () => {
       defaultProps={{ cast: "generic" as const }}
     />
     {/* Reusable animated Dt Sidi character: model sheet / preview */}
-    {/* Character redesign, round 2: three art directions side by side (preview only). */}
+      {/* Character redesign, round 2: three art directions side by side (preview only). */}
       <Composition id="DtSidiConcepts" component={ConceptBoard} durationInFrames={CONCEPT_BOARD_FRAMES} fps={30} width={1920} height={1080} />
       {(["A", "B", "C"] as const).map((k) => (
         <Composition key={k} id={`DtSidiConcept${k}`} component={ConceptHero} defaultProps={{ which: k }} durationInFrames={CONCEPT_BOARD_FRAMES} fps={30} width={1080} height={1350} />

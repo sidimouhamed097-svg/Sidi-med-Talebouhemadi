@@ -201,3 +201,75 @@ ends (whisper attaches pauses to the next word).
   final MP4 with ffmpeg (`setpts=PTS/1.1`, `atempo=1.1`: voice pitch preserved): 1157 f, 38.59 s.
   The normal-speed master stays. This is an owner-requested exception to the «never change the
   voice speed» rule. For future episodes, ask whether he wants a faster final pace.
+
+## Ep03 · `DentalEp03` · «ليش التلبيسة بعد علاج العصب؟» (Why a crown after root canal treatment)
+
+- **Voice:** `public/episodes/ep03/Dt_Sidi_Episode03_Voice_Pro.m4a`, 40.6 s, mono, unchanged.
+- **Composition:** 41.0 s / 1230 f. The outro starts at «تابعني» 37.05 and holds to the end, so the
+  voice is never cut.
+- **Owner's brief:** premium scientific medical documentary.
+  - No cartoon characters, avatars or fictional patients.
+  - Photorealistic 3D where possible, navy / ivory / teal.
+  - References verified (AAE), shown discreetly at the end and listed in full in the caption.
+- **Docs:** brief, storyboard and the caption with references are in `docs/episodes/ep03/`.
+
+### Concept: The Anatomy Lab
+- **One procedural 3D lower molar,** a specimen on a dark navy set with a teal rim light. It is
+  sectioned, shows decay, loses structure, is prepared and crowned.
+- **Clinical 2D sections, bucco-lingual,** carry the biomechanics:
+  - cyclic load from the opposing cusp, cusp wedging and the stress map;
+  - the crack starts, runs down the root and the fragment separates;
+  - after the crown, the load spreads through the tooth.
+- **A typographic question and a firm «لا»,** then the decision factors with a 3D trio: direct
+  filling, onlay, full crown.
+- **Hook:** the specimen turns under the title «لماذا يحتاج السنّ تلبيسة بعد علاج العصب؟». It is
+  visible on frame 0 and works muted.
+
+### New techniques (reusable)
+- **Procedural 3D teeth** (`src/episodes/ep03/tooth3d.ts`):
+  - signed distance fields (smooth min/max, tapered roots, cusps, grooves, pulp with horns, canals)
+    meshed with three's `MarchingCubes` over non-uniform bounds;
+  - per-vertex tissue colours, anti-aliased with soft SDF coverage;
+  - clinical states as SDF booleans: section, caries, MOD + access, gutta-percha, crown preparation
+    with a 2 mm ferrule, ceramic crown shell, onlay, direct filling. Geometry is cached per state.
+- **`Stage3D`** (`Stage3D.tsx`):
+  - studio lighting: RoomEnvironment through PMREM, warm key, teal rim, cool fill;
+  - transparent canvas over an HTML backdrop; tissue, ceramic and ghost materials;
+  - `project3` pins HTML labels to 3D points; `lerpCam`.
+- **`Section2D`:** a morphable clinical section, with cusp flexure, a crack path that splits the
+  fragment through clip paths, bone and gingiva faded with a mask, a PDL line, and the crowned mode
+  with the ferrule.
+- **`Hud03`:** atlas-style `Callout` (dot, hairline leader, Arabic term with a Latin caption),
+  documentary `Heading`, `Pill`, `Chapter` index, `Brand03` ("Dt Sidi — DENTAL EDUCATION").
+- **WebGL rendering:** works locally with `--gl=swangle`. `scripts/qc-stills.mjs` reads
+  `REMOTION_GL=swangle`. A full render takes about 10 min at concurrency 4.
+
+### Accuracy notes
+- **The only statistic** is Reeh et al. 1989 (in vitro relative stiffness loss: access 5 %, occlusal
+  20 %, MOD 63 %), shown with its citation.
+- **No radiographs, cases or invented numbers.** The 2D biomechanics are labelled «محاكاة توضيحية».
+- **Ferrule** ≥ 2 mm (AAE 2004; Juloski 2012). **Cuspal coverage for posterior teeth** (AAE 2004).
+- **Aquilino & Caplan 2002** is cited without effect sizes, because the study is retrospective.
+
+### Transcript corrections
+التسوز→التسوّس, دورة→دور, عد→عاد. Words after pauses were snapped to the end of the silence.
+
+### Mistakes found in QC (don't repeat)
+- **Frame 0:** the hook heading faded in from 0, so frame 0 had no title. Start hook text at
+  `from = -1`.
+- **3D framing:** the first framing was too close. The tooth filled the frame and covered the
+  headings. At fov 20 use a camera distance of about 13–15; keep the tooth between y ≈ 450 and
+  1400.
+- **Crown shell:** the SDF crown shell (tooth − prep) left a 0.006 skin over the whole root, which
+  showed as striped z-fighting. Cap it at the finish line (`0.058 − y`).
+- **Vertex colours:** hard thresholds stair-step on the section face. Use soft coverage
+  (`cover(d)`).
+- **Callouts:** right-aligned callouts need about 250–400 px left of the leader end, or the text
+  leaves the frame.
+- **2D crowned section:** a teal "calm stress" glow over the crown made the ceramic read as teal.
+  Keep the stress glow on the root.
+
+### Owner feedback
+- Waiting for feedback.
+- **New permanent direction (owner, Ep03):** premium scientific medical documentary is the default
+  style for future episodes (see DESIGN_GUIDELINES §0 and CREATIVE_PLAYBOOK §1).

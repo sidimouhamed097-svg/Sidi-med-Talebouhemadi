@@ -9,10 +9,12 @@ const [id, outDir, scale, ...times] = process.argv.slice(2);
 fs.mkdirSync(outDir, { recursive: true });
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), publicDir: path.resolve("public") });
 const browserExecutable = process.env.REMOTION_BROWSER || null;
-const composition = await selectComposition({ serveUrl, id, browserExecutable });
+// 3D episodes (WebGL): REMOTION_GL=swangle in the sandbox (no GPU)
+const chromiumOptions = process.env.REMOTION_GL ? { gl: process.env.REMOTION_GL } : {};
+const composition = await selectComposition({ serveUrl, id, browserExecutable, chromiumOptions });
 for (const t of times) {
   const frame = Math.min(composition.durationInFrames - 1, Math.round(Number(t) * composition.fps));
   const output = path.join(outDir, `f${String(frame).padStart(4, "0")}.png`);
-  await renderStill({ serveUrl, composition, frame, output, scale: Number(scale), browserExecutable });
+  await renderStill({ serveUrl, composition, frame, output, scale: Number(scale), browserExecutable, chromiumOptions, timeoutInMilliseconds: 120000 });
   console.log("rendered", t, "->", output);
 }

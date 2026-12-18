@@ -3,6 +3,31 @@
 Permanent identity rules for every Dt Sidi episode. The **concept** of each episode changes; the
 **identity** below does not, unless the owner approves a change, and then this file is updated.
 
+## 0. Default direction (owner, Ep03): premium scientific medical documentary
+
+From Ep03 on, every episode defaults to this style unless the owner asks otherwise.
+
+- **No cartoon characters,** animated avatars, fictional animated patients or childish
+  illustration. No exaggerated effects.
+- **Professional clinical and anatomical visualisation:**
+  - photorealistic or procedural 3D teeth where possible (`src/episodes/ep03/tooth3d.ts`,
+    `Stage3D`);
+  - anatomically accurate sections;
+  - macro camera moves.
+- **Palette:** dark navy (#07111f / #0d1d36), ivory (#f3ecdf) and a subtle teal (#5fc9bc).
+  - Amber and a muted red appear only for stress and fracture.
+- **Typography:** minimal and sophisticated.
+  - Atlas-style callouts: an Arabic term with a small Latin caption.
+  - Small teal kickers over Arabic headings.
+- **Illustrative content is labelled** as illustrative («محاكاة توضيحية»).
+  - Radiograph-style images only if they are clearly labelled illustrative.
+  - Never invented cases, radiographs or statistics.
+- **Credibility:** every claim is checked against reliable literature (AAE, peer-reviewed).
+  - A discreet reference line before the end.
+  - Full references in the caption (`docs/episodes/epNN/caption.md`).
+- **Brand:** "Dt Sidi — DENTAL EDUCATION" (`Brand03`). The owner's real portrait appears **only**
+  in the outro, with the signature «لأنو من حقك تفهم علاجك».
+
 ## 1. Format
 
 - 1080×1920 portrait, 30 fps, H.264 (yuv420p, CRF 18) + AAC 320 kbps, 48 kHz stereo.

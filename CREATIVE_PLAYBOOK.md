@@ -12,6 +12,12 @@ like; this file says how to **think** so that every episode feels new.
 - **Science first.** A beautiful but inaccurate shot is a failure. When unsure, simplify, but
   never falsify.
 - **Restraint is premium.** One strong idea per scene beats five effects.
+- **Default direction (from Ep03, owner's choice): premium scientific medical documentary.**
+  - Invent each episode's concept inside that frame: clinical 3D, sections, biomechanics,
+    restorative materials.
+  - No cartoon characters or avatars. See DESIGN_GUIDELINES §0.
+  - "Three directions" still applies. Directions differ in visual idea and storytelling, not in
+    switching to cartoons.
 - **The voice leads.** Find the emotion and rhythm in the recording; the picture breathes with
   it.
 
