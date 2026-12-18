@@ -1,11 +1,12 @@
 import React from "react";
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
 import { StudioIntro } from "./StudioIntro";
 import { FPS, HEIGHT, TOTAL_FRAMES, WIDTH } from "./constants";
 import { DentalEp01 } from "./episodes/ep01/DentalEp01";
 import { NARRATIONS, narrationFrames } from "./episodes/ep01/narration";
 import { DentalEp02, EP02_FRAMES } from "./episodes/ep02/DentalEp02";
 import { DentalEp03, EP03_FRAMES } from "./episodes/ep03/DentalEp03";
+import { Cover03 } from "./episodes/ep03/Cover03";
 import { DtSidiOutro, OUTRO_SECONDS } from "./components/brand/DtSidiOutro";
 import { CHARACTER_SHEET_FRAMES, DtSidiCharacterSheet } from "./characters/dtsidi";
 import { CONCEPT_BOARD_FRAMES, ConceptBoard, ConceptHero } from "./characters/concepts";
@@ -57,6 +58,8 @@ export const RemotionRoot: React.FC = () => {
     />
     {/* Ep03 «ليش التلبيسة بعد علاج العصب؟»: premium scientific documentary (3D needs --gl=swangle/angle) */}
     <Composition id="DentalEp03" component={DentalEp03} durationInFrames={EP03_FRAMES} fps={30} width={1080} height={1920} />
+    {/* Ep03 Instagram cover (still) */}
+    <Still id="Cover03" component={Cover03} width={1080} height={1920} />
     {/* Ep02 backup: the first version with the generic character (before the Dt Sidi cast) */}
     <Composition
       id="DentalEp02V1"

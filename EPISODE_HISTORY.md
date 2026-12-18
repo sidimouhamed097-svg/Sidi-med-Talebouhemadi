@@ -270,6 +270,6 @@ ends (whisper attaches pauses to the next word).
   Keep the stress glow on the root.
 
 ### Owner feedback
-- Waiting for feedback.
+- The owner liked the video («الفيديو حلو») and asked for an Instagram cover: `Cover03` (a still, 1080×1920, with the key content inside the 3:4 grid crop).
 - **New permanent direction (owner, Ep03):** premium scientific medical documentary is the default
   style for future episodes (see DESIGN_GUIDELINES §0 and CREATIVE_PLAYBOOK §1).
