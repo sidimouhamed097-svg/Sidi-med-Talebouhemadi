@@ -22,6 +22,8 @@ const LATIN_EXT_RANGE =
 const faces: { family: string; file: string; weight: string; unicodeRange?: string }[] = [
   { family: serif, file: "playfair-display-latin-400-normal.woff2", weight: "400" },
   { family: serif, file: "playfair-display-latin-700-normal.woff2", weight: "700" },
+  { family: serif, file: "playfair-display-latin-ext-400-normal.woff2", weight: "400", unicodeRange: LATIN_EXT_RANGE },
+  { family: serif, file: "playfair-display-latin-ext-700-normal.woff2", weight: "700", unicodeRange: LATIN_EXT_RANGE },
   { family: sans, file: "inter-latin-300-normal.woff2", weight: "300" },
   { family: sans, file: "inter-latin-500-normal.woff2", weight: "500" },
   { family: sans, file: "inter-latin-700-normal.woff2", weight: "700" },

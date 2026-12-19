@@ -13,6 +13,7 @@ _Last updated: 2026-12-18 (Ep03 «ليش التلبيسة بعد علاج الع
 
 | Id | Status | Length | Notes |
 |---|---|---|---|
+| `DentalEp04` | ✅ delivered (local render) | 46.06 s / 1382 f | Turkish episode «Röntgen Temiz, Peki Neden Ağrıyor?»: illustrative radiograph computed from the 3D molar (aligned overlay), radiograph→3D split, inflamed pulp, macro crack, clinical tests with SVG instruments, diagnosis synthesis. **Needs WebGL** (`--gl=swangle`) |
 | `DentalEp03TR` | ✅ delivered (local render) | 41.0 s / 1230 f | Ep03 with Turkish subtitles + on-screen text (`lang="tr"`, `src/episodes/ep03/strings.ts`); Arabic voice unchanged. Arabic `DentalEp03` verified pixel-identical after the refactor |
 | `Cover03` | ✅ delivered | still | Ep03 Instagram cover (3D crown above the prepared tooth); render with `npx remotion still Cover03 out/Cover03.png --gl=swangle` |
 | `DentalEp03` | ✅ owner liked it; delivered (local render) | 41.0 s / 1230 f | Premium scientific documentary: procedural 3D molar (three.js via `@remotion/three`) + 2D clinical sections. **Needs WebGL**: render with `--gl=swangle` (sandbox) or `angle`. No private assets |
@@ -45,12 +46,15 @@ _Last updated: 2026-12-18 (Ep03 «ليش التلبيسة بعد علاج الع
 - Free faster-whisper large-v3 run on GitHub Actions.
 - It transcribes the `.m4a` files changed by a push; there is also a manual dispatch with
   `audio` and `extra_clips`.
+- Dispatch input `language` (default `ar`; `tr` for Turkish voices) → `TRANSCRIBE_LANG`.
 - It prints the transcript JSON in the log and uploads the "transcripts" artifact.
 
 ### Scripts
 - `scripts/transcribe.py`: transcription, run by the workflow.
 - `scripts/qc-stills.mjs`: QC stills.
 - `scripts/generate_sfx.py`, `scripts/generate_outro_sfx.py`, `scripts/generate_sfx_ep02.py`: procedural SFX.
+- `scripts/generate_sfx_ep04.py`: lightbox, scan, spray, tap, pulse (`public/sfx/ep04/`).
+- `scripts/ep04/radiograph-density.ts` + `radiograph.py`: computes an ILLUSTRATIVE periapical radiograph from the procedural molar SDF (aligned to the 3D camera `CAM_ALIGN`, 380 px/unit). Reusable for any radiograph↔3D story.
 - `scripts/prepare_portrait.py`: portrait background removal plus a gentle clean-up.
 
 ### Render settings (`remotion.config.ts`)
@@ -126,6 +130,12 @@ rumble, message, tap, confirm.
 - Dependencies: `@remotion/three`, `three`, `@react-three/fiber`. Render with `--gl=swangle`
   locally; `qc-stills.mjs` reads `REMOTION_GL`.
 
+### Ep04 additions (`src/episodes/ep04/`)
+- `tooth04.ts`: `inflamedSection()`, `hitSurface()`, `snap()`, `crackPath()` (mesio-distal crack on the molar).
+- `Instruments.tsx`: SVG mouth mirror, cotton pliers (frosted pellet), bite stick.
+- `SubtitlesTR.tsx`: LTR karaoke subtitles (Inter latin-ext).
+- Fonts: Playfair Display latin-ext 400/700 (Turkish ğ, ı, ş in the serif).
+
 ### Wishlist (build when a story needs it, then promote to the library)
 - Incisor and premolar cross-sections.
 - Gingiva and periodontium detail.
@@ -141,9 +151,10 @@ rumble, message, tap, confirm.
 |---|---|---|---|
 | 01 | `DentalEp01` | Selective caries removal | Delivered; PR #2 open (draft), not merged |
 | 02 | `DentalEp02` | Pain gone ≠ healed (necrosis, apical periodontitis) | Approved; final MP4 rendered locally and sent as a file (approved character) |
-| 03 | `DentalEp03` | Why a crown after root canal treatment (structure loss, cusp fracture, ferrule, options) | Rendered locally and sent as a file; awaiting feedback |
+| 03 | `DentalEp03` | Why a crown after root canal treatment (structure loss, cusp fracture, ferrule, options) | Owner liked it; + Cover03 + Turkish `DentalEp03TR` delivered |
+| 04 | `DentalEp04` | Clean radiograph, but why does it hurt? (pulpitis, cracks, clinical tests) — Turkish voice | Rendered locally and sent as a file; awaiting feedback |
 
-**Next episode:** `ep04` (default style: premium scientific documentary, DESIGN_GUIDELINES §0). Follow the skill `dt-sidi-creative-studio` when the owner uploads a
+**Next episode:** `ep05` (default style: premium scientific documentary, DESIGN_GUIDELINES §0). Follow the skill `dt-sidi-creative-studio` when the owner uploads a
 voice.
 
 ## Open items

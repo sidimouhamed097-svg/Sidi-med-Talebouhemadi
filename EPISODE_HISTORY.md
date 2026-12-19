@@ -283,3 +283,30 @@ ends (whisper attaches pauses to the next word).
     - A translated pill may collide with others; give translations their own timing when needed.
 - **New permanent direction (owner, Ep03):** premium scientific medical documentary is the default
   style for future episodes (see DESIGN_GUIDELINES §0 and CREATIVE_PLAYBOOK §1).
+
+## Ep04 · `DentalEp04` · «Röntgen Temiz, Peki Neden Ağrıyor?» (Turkish voice)
+
+- **Voice:** `public/episodes/ep04/Voice_Clean_Fast.m4a` (44.4 s, Turkish), transcribed with
+  `transcribe.yml` `language=tr`. Corrections: perkisyon → perküsyon, ipuçlar → ipuçları, hikayeyi → hikâyeyi.
+- **Concept:** "the image vs the story". An illustrative radiograph is computed from the same
+  procedural molar used in 3D, so the film and the 3D cross-section line up pixel for pixel; a scan
+  line dissolves one into the other, then a split view shows "outside: normal film / inside: pulpitis".
+- **Hook (frame 0):** film on a lightbox + title «Röntgen temiz, peki neden ağrıyor?»; a red pain
+  pulse on «ağrıyor» and a teal analysis scan that finds nothing.
+- **Scenes:** radiograph → 3D reveal · split view · push into the pulp, inflamed pulp + glow ·
+  split again ("Belirgin değişiklik yok", Bender & Seltzer 1961) · macro crack drawn on the 3D
+  enamel + bite load (AAE) · clinical examination: duration graph, cold pellet (cotton pliers),
+  percussion with the mirror handle, bite stick on one cusp, all clues glow · synthesis diagram
+  (radiograph = one node; history, thermal, percussion, bite → "Doğru tanı") · Playfair statement
+  «Doğru tedavi, doğru tanıyla başlar.» · Turkish outro (labels Kaydet / Paylaş / Takip et).
+- **Honesty:** the film carries "TEMSİLİ GÖRÜNTÜ · ILLUSTRATIVE — gerçek hasta röntgeni değildir".
+- **QC fixes:** test camera pulled back so the duration graph clears the crown; instruments now
+  appear only for their own test (they looked like clutter in standby); the crack polyline was
+  smoothed in screen space (snapping made it zig-zag); closing tooth moved under the statement;
+  crack callout removed (low contrast on white enamel); long pills shortened to one line.
+- **Audio:** null test gain 0.999, lag 0, worst window −19.3 dB (first pass −13.4 dB from a whoosh
+  in a voice pause and the outro SFX → whoosh 0.035, outro `sfxVolume` 0.13).
+- **Note:** the brief said "use the attached cover" but no cover was attached; the Ep03/Cover03
+  direction was used.
+- **Lessons:** Turkish needs latin-ext for the serif too; judge SFX in pauses, not only over speech;
+  a computed radiograph from the 3D model is a strong, honest alternative to real patient films.
