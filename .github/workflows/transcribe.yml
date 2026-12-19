@@ -14,6 +14,10 @@ on:
         description: 'Optional focused passes, e.g. "37.8-39.9" (seconds)'
         required: false
         default: ""
+      language:
+        description: 'Spoken language code (default "ar"; "tr" for Turkish)'
+        required: false
+        default: "ar"
   push:
     paths:
       - "public/episodes/**/*.m4a"
@@ -30,6 +34,7 @@ jobs:
     env:
       EXTRA_CLIPS: ${{ inputs.extra_clips }}
       AUDIO_INPUT: ${{ inputs.audio }}
+      TRANSCRIBE_LANG: ${{ inputs.language }}
       BEFORE: ${{ github.event.before }}
     steps:
       - uses: actions/checkout@v7
