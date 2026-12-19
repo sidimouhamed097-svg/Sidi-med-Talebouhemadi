@@ -26,6 +26,6 @@ Röntgen bize dişin görüntüsünü sunar, ancak tek başına tüm hikâyeyi a
 - Bender IB, Seltzer S. Roentgenographic and direct observation of experimental lesions in bone: I & II. *J Am Dent Assoc.* 1961;62:152–160, 708–716.
 
 Çünkü tedavini anlamak senin hakkın. 💙
-Kaydet · Paylaş · Takip et → @DtSidi
+Kaydet · Paylaş · Takip et
 
 #dişhekimi #diş #dişağrısı #endodonti #kanaltedavisi #pulpitis #çatlakdiş #röntgen #ağızvedişsağlığı #dentaleducation #dentist #DtSidi
