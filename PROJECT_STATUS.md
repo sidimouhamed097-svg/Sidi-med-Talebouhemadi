@@ -1,6 +1,6 @@
 # Project Status: Dt Sidi Studio
 
-_Last updated: 2026-12-18 (Ep03 «ليش التلبيسة بعد علاج العصب؟», 3D documentary style; new default direction)._
+_Last updated: 2026-12-20 (Ep05 «الضرس الدائم الأول بعمر ٦ سنين»: hybrid Blender/Cycles + Remotion pipeline, licensed models, `studio3d` library = permanent standard)._
 
 > **Summary in Arabic:**
 > - The studio is ready to make new episodes: the owner uploads a voice recording and asks for
@@ -13,6 +13,8 @@ _Last updated: 2026-12-18 (Ep03 «ليش التلبيسة بعد علاج الع
 
 | Id | Status | Length | Notes |
 |---|---|---|---|
+| `DentalEp05` | ⏳ final render running (CI `ep05-blender.yml`) | 42.7 s / 1281 f | Arabic; first permanent molar at age six. Hybrid: Blender/Cycles plates (licensed Dundee teeth, realistic jaw section) + Remotion HUD. Plates are built in CI, so the composition needs `public/episodes/ep05/frames/` (git-ignored) to render locally |
+| `DentalEp05Preview` | ✅ approved direction | 5 s / 150 f | First 150 frames of Ep05; the approval preview (`docs/episodes/ep05/preview/`) |
 | `DentalEp04` | ✅ delivered (local render) | 46.06 s / 1382 f | Turkish episode «Röntgen Temiz, Peki Neden Ağrıyor?»: illustrative radiograph computed from the 3D molar (aligned overlay), radiograph→3D split, inflamed pulp, macro crack, clinical tests with SVG instruments, diagnosis synthesis. **Needs WebGL** (`--gl=swangle`) |
 | `DentalEp03TR` | ✅ delivered (local render) | 41.0 s / 1230 f | Ep03 with Turkish subtitles + on-screen text (`lang="tr"`, `src/episodes/ep03/strings.ts`); Arabic voice unchanged. Arabic `DentalEp03` verified pixel-identical after the refactor |
 | `Cover03` | ✅ delivered | still | Ep03 Instagram cover (3D crown above the prepared tooth); render with `npx remotion still Cover03 out/Cover03.png --gl=swangle` |
@@ -130,6 +132,30 @@ rumble, message, tap, confirm.
 - Dependencies: `@remotion/three`, `three`, `@react-three/fiber`. Render with `--gl=swangle`
   locally; `qc-stills.mjs` reads `REMOTION_GL`.
 
+### Cinematic 3D library (permanent standard since Ep05): `studio3d/` + `src/studio`
+
+Read `studio3d/README.md` first. **Reuse; don't rebuild.**
+
+| Piece | What it gives |
+|---|---|
+| `studio3d/models/dundee/` | Licensed Dundee tooth scans (CC BY 4.0): primary 71–75, permanent 34, 35, 36. Also `orient.json` and `ATTRIBUTION.md` (with the caption credit). |
+| `studio3d/blender/look.py` | Cycles/AgX render settings, the soft studio light rig, the DOF camera, `aim_camera`, `render_shots`. |
+| `studio3d/blender/materials.py` | Enamel, gum, bone, section, plaque, sealant and glow materials. |
+| `studio3d/blender/meshlib.py` | `MeshLib`: cached PLY imports and placement. |
+| `studio3d/blender/teeth.py` | GLB → oriented, scaled, coloured tooth. Root stages, layered sections (`cap`/`layers`), groove maps, heightfield layers. |
+| `src/studio/cinema3d.ts` | `Cam`, `orbit`, `blendCam`, `project`. Exported as `Cinema3D`. |
+| `src/studio/hud3d.tsx` | Palette `C`, `Kicker`, `Title`, `Pin`, `Note`, `AR`. Exported as `Hud3D`. |
+| `SubtitlesAR` | Exported from `src/studio`. |
+
+Reference episode scripts to copy and adapt:
+- `scripts/ep05/prep_dundee.py`, `prep_section.py` (realistic jaw section), `render.py`, `make-shots.ts`;
+- the workflow `.github/workflows/ep05-blender.yml`. It runs on a push of `scripts/ep05/request.json`, because
+  `workflow_dispatch` returns 404 off the default branch.
+- Timing: 6 frames per job ≈ 20 min; the full episode ≈ 200 jobs, ≈ 3–4 h.
+
+**Environment:** the session environment allows `api.sketchfab.com`, `sketchfab.com` and
+`media.sketchfab.com`. The Sketchfab API token is a network secret, injected by the proxy, so it is never in chat or git.
+
 ### Ep04 additions (`src/episodes/ep04/`)
 - `tooth04.ts`: `inflamedSection()`, `hitSurface()`, `snap()`, `crackPath()` (mesio-distal crack on the molar).
 - `Instruments.tsx`: SVG mouth mirror, cotton pliers (frosted pellet), bite stick.
@@ -153,8 +179,9 @@ rumble, message, tap, confirm.
 | 02 | `DentalEp02` | Pain gone ≠ healed (necrosis, apical periodontitis) | Approved; final MP4 rendered locally and sent as a file (approved character) |
 | 03 | `DentalEp03` | Why a crown after root canal treatment (structure loss, cusp fracture, ferrule, options) | Owner liked it; + Cover03 + Turkish `DentalEp03TR` delivered |
 | 04 | `DentalEp04` | Clean radiograph, but why does it hurt? (pulpitis, cracks, clinical tests) — Turkish voice | Rendered locally and sent as a file; awaiting feedback |
+| 05 | `DentalEp05` | The first permanent molar at age six (eruption without a predecessor, grooves, sealant) | Direction approved (stills + 5 s preview); final render in CI |
 
-**Next episode:** `ep05` (default style: premium scientific documentary, DESIGN_GUIDELINES §0). Follow the skill `dt-sidi-creative-studio` when the owner uploads a
+**Next episode:** `ep06`. Use the default style (DESIGN_GUIDELINES §0) at the permanent 3D standard (§0b, `studio3d/`). Follow the skill `dt-sidi-creative-studio` when the owner uploads a
 voice.
 
 ## Open items

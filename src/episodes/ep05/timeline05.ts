@@ -4,30 +4,17 @@
  * (b) the Remotion composition, which projects the same cameras to pin its typography onto anatomy.
  * Coordinates: three.js frame (y up); the Blender script converts.
  */
+import { Cam, lerp, lerp3, orbit, ss } from "../../studio/cinema3d";
 import { B, OUTRO_START } from "./transcript";
 
-export type Cam = { pos: [number, number, number]; look: [number, number, number]; fov: number; fstop: number; focus?: number };
+export type { Cam };
+export { ss };
+
 export type State =
   | { scene: "arch"; age: number; glow6: number; cam: Cam }
   | { scene: "section"; age: number; open: number; glow6: number; glowGerms: number; cam: Cam }
   | { scene: "molar"; rotY: number; plaque: number; flow: number; cure: number; blue: number; glow: number; cam: Cam; blueAt?: [number, number, number] }
   | { scene: "caries"; caries: number; rotY: number; cam: Cam };
-
-const clamp = (x: number) => Math.min(1, Math.max(0, x));
-export const ss = (a: number, b: number, x: number) => {
-  const t = clamp((x - a) / (b - a));
-  return t * t * (3 - 2 * t);
-};
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const lerp3 = (a: number[], b: number[], t: number) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)] as [number, number, number];
-const dist = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-/** orbit camera around a target: azimuth (deg, in the xz plane), elevation (deg), distance */
-const orbit = (tg: [number, number, number], az: number, el: number, d: number, fov: number, fstop: number, focusAt?: number[]): Cam => {
-  const a = (az * Math.PI) / 180;
-  const e = (el * Math.PI) / 180;
-  const pos: [number, number, number] = [tg[0] + d * Math.cos(e) * Math.cos(a), tg[1] + d * Math.sin(e), tg[2] + d * Math.cos(e) * Math.sin(a)];
-  return { pos, look: tg, fov, fstop, focus: dist(pos, focusAt ?? tg) };
-};
 
 // anatomy anchors (three.js frame; see arch3d.ts PLACES)
 export const P6: [number, number, number] = [1.96, 0.15, -1.56];

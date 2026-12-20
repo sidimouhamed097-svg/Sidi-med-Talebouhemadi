@@ -310,3 +310,53 @@ ends (whisper attaches pauses to the next word).
   direction was used.
 - **Lessons:** Turkish needs latin-ext for the serif too; judge SFX in pauses, not only over speech;
   a computed radiograph from the 3D model is a strong, honest alternative to real patient films.
+
+## Ep05 · `DentalEp05` · «الضرس الدائم الأول بعمر ٦ سنين» (the first permanent molar at age six)
+
+**Voice and transcript**
+- Voice: `public/episodes/ep05/Voice_Clean_Fast_3.m4a`. Correction: «الدرس» → «الضرس».
+
+**Concept**
+- A premium realistic 3D documentary.
+- The six-year molar erupts behind the primary teeth with no predecessor, so parents mistake it for a baby tooth.
+- An age ruler and lifeline show development. A jaw section shows the premolar germs and the 6 rising.
+- The occlusal grooves are traced, then plaque, sealant flow and curing light, then the ١–٥ + gold ٦ count.
+
+**Pipeline evolution (the main lesson)**
+1. Procedural three.js teeth: the owner said they "look artificial".
+2. Blender/Cycles plates of the same procedural meshes: better light, still artificial.
+3. **Licensed sculpted models** (University of Dundee, CC BY 4.0, via the Sketchfab API) + Cycles + Remotion HUD. **Approved.**
+
+The owner then made this the **permanent standard** for all episodes and asked for a reusable library, so
+nothing is rebuilt per episode. That library is `studio3d/` (README there; DESIGN_GUIDELINES §0b).
+
+**Approval gate that worked**
+- 3 full-res composited stills, then a 5-second motion preview at final quality, built in CI.
+- Only then the full render.
+
+**Jaw section realism**
+- Dense vertex-coloured section sheets (`scripts/ep05/prep_section.py`):
+  - bone: trabecular Voronoi struts, cortex graded thicker at the inferior border, lamina dura, PDL;
+  - follicles in the crypts;
+  - the neurovascular canal, with soft fascicles and the artery and vein;
+  - gum: epithelium and connective tissue, papillae.
+
+**Mistakes (don't repeat)**
+- Glow shell and tooth shared mesh data, so the glow repainted the tooth. Use `MeshLib.place(separate=True)`.
+- A broad fresnel rim made the tooth look ghostly. Use Facing³.
+- The closing camera was on the unlit lingual side. Keep hero shots lit from the buccal side.
+- Model orientation: PCA long axis plus per-model fixes (`orient.json`).
+  - Primary molars came in flipped; the incisors were turned 180°.
+  - Premolars: the major axis was buccolingual.
+- Section: `find_nearest` with a radius limit let sheets cover teeth. Use bbox-limited ray parity.
+- The "smooth max" in Python was really a smooth *min* (wrong sign of `h`). The bone outline then spilled to the grid edge.
+  Port SDF helpers exactly (`smax = -smin(-a, -b)`) and check the outline on a still.
+- Dark gum colours plus dense vessels read as a maroon band. Use lighter CT/epithelium and sparse vessels.
+- Pulp too large in cuts. Use stricter thresholds; root canals use a row-wise horizontal maximum.
+
+**Infrastructure**
+- `workflow_dispatch` returns 404 for workflows that are not on the default branch. Trigger with a push of `scripts/ep05/request.json`.
+- Code commits use `[skip ci]`; the request is its own commit.
+- Cancel the PR "Render video" runs that the push also triggers.
+
+**Credit (caption):** «نماذج الأسنان ثلاثية الأبعاد: University of Dundee, School of Dentistry (CC BY 4.0)».

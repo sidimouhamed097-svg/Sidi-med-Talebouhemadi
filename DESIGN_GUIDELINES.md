@@ -28,6 +28,41 @@ From Ep03 on, every episode defaults to this style unless the owner asks otherwi
 - **Brand:** "Dt Sidi — DENTAL EDUCATION" (`Brand03`). The owner's real portrait appears **only**
   in the outro, with the signature «لأنو من حقك تفهم علاجك».
 
+## 0b. Permanent 3D quality standard (owner-approved, Ep05)
+
+From Ep05 on, any anatomy on screen meets this bar. The owner approved it as the standard for **all** future
+episodes. It is built from the shared library `studio3d/` (README there), never rebuilt per episode.
+
+**Models**
+- Professionally sculpted, legally licensed models only (University of Dundee @DundeeDental, CC BY 4.0).
+- Credit them in the caption.
+- Procedural geometry only for what no licensed model covers (gum, bone, arches). It must reach the same realism.
+
+**Render**
+- Blender/Cycles plates: 64 samples, OIDN, AgX Medium High Contrast, full 1080×1920.
+- Remotion only composites them: HUD, subtitles, voice, SFX.
+
+**Materials**
+- Library materials: subsurface enamel with a wet clear-coat, stippled gum with subtle vessels, trabecular bone.
+- Cut faces are layer-coloured: enamel, DEJ, dentin, pulp, PDL, lamina dura, follicle, neurovascular canal.
+
+**Light and camera**
+- The soft studio rig: warm key, teal rim, cool fill.
+- Real depth of field.
+- Hero shots are lit from the buccal side.
+- Slow, motivated moves: orbit, push-in, macro occlusal.
+
+**Highlighting**
+- A fresnel glow shell: gold for the hero structure, teal for development.
+- Never a flat colour wash.
+
+**Text pinned to anatomy**
+- HUD pins use the same camera as the plates (`src/studio/cinema3d.ts` `project`), so leader lines land on the structure.
+
+**Approval gate**
+- Before a full render, send 3 full-resolution stills and a 5-second motion preview at final quality.
+- Wait for the owner's approval.
+
 ## 1. Format
 
 - 1080×1920 portrait, 30 fps, H.264 (yuv420p, CRF 18) + AAC 320 kbps, 48 kHz stereo.

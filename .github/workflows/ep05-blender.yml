@@ -82,7 +82,7 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -yq libxi6 libxkbcommon0 libsm6 libxrender1 libgl1 libegl1 >/dev/null
           pip install -q bpy==5.3.1 scipy
-          python scripts/ep05/prep_dundee.py assets/ep05/dundee meshes meshes_real 2>&1 | grep -E "wrote|grooves|Error|Traceback" || true
+          python scripts/ep05/prep_dundee.py studio3d/models/dundee meshes meshes_real 2>&1 | grep -E "wrote|grooves|Error|Traceback" || true
           test -f meshes_real/m6_1.30.ply
           python scripts/ep05/prep_section.py meshes_real 2>&1 | grep -E "wrote|Error|Traceback" || true
           test -f meshes_real/bonecap_1.ply

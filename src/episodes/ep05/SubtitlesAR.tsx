@@ -1,7 +1,8 @@
 import React from "react";
 import { Easing, interpolate } from "remotion";
-import { arabic, ramp } from "../../studio";
-import type { Word } from "../../studio";
+import { arabic } from "../../fonts";
+import { ramp } from "../ep01/timeline";
+import type { Word } from "../ep01/transcript";
 
 const GOLD = "#e2c27f";
 

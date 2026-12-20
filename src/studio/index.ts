@@ -34,3 +34,11 @@ export type { Pt } from "../episodes/ep01/geometry";
 export * as MolarSection from "../episodes/ep01/geometry";
 // Timing helpers: eased ramps, keyframes, windows
 export { kf, ramp, window01 } from "../episodes/ep01/timeline";
+
+// Cinematic 3D standard (since Ep05): Blender/Cycles plates + Remotion HUD.
+// Cameras shared by both halves (orbit, blendCam, project) and the HUD pinned to anatomy
+// (Kicker, Title, Pin, Note, palette C). The Blender side lives in studio3d/ (see its README).
+export * as Cinema3D from "./cinema3d";
+export * as Hud3D from "./hud3d";
+// Arabic word-by-word subtitles used over 3D plates
+export { SubtitlesAR } from "../episodes/ep05/SubtitlesAR";

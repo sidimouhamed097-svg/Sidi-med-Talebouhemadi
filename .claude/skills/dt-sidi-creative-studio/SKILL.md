@@ -97,6 +97,19 @@ Steps are numbered. Never skip 3, 8 or 10.
   - Add the id to the `render-video.yml` automatic matrix list.
 - Run `npx tsc --noEmit`.
 
+### 5b. Anatomy in 3D: the permanent standard (since Ep05)
+- Any tooth, jaw or tissue on screen follows DESIGN_GUIDELINES §0b and is built from **`studio3d/`**
+  (read `studio3d/README.md`): licensed models, Cycles plates, the approved materials, light rig and cameras.
+- **Reuse; never rebuild** shared pieces:
+  - Copy `scripts/ep05/*` and `ep05-blender.yml` to `epNN`, then change only the shot timeline and any
+    new anatomy.
+  - TypeScript: `Cinema3D` and `Hud3D` from `src/studio`.
+- A new model:
+  - search Sketchfab (CC BY or CC0, downloadable; the token is an environment network secret);
+  - add it to `studio3d/models/<source>/` with `ATTRIBUTION.md`;
+  - credit it in the caption.
+- **Approval gate:** 3 full-res stills + a 5-second preview at final quality (CI) → owner approval → full render.
+
 ### 6. Sync check
 - Every storyboard beat must land on its word, within ±1 frame.
 - Subtitles come from the reviewed word times.
