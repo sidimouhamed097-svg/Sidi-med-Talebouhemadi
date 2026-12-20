@@ -367,7 +367,7 @@ const Overlay: React.FC<{ t: number; st: State }> = ({ t, st }) => {
           </filter>
         </defs>
         {FISSURES.map((L, i) => {
-          const pts = L.map((p) => proj(st, [p[0], p[1] + 0.07, p[2]] as V));
+          const pts = L.map((p) => proj(st, [p[0], p[1] + 0.012, p[2]] as V));
           const n = Math.max(2, Math.round(pts.length * k));
           const d = pts.slice(0, n).map((p, j) => `${j ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
           return (
@@ -378,8 +378,8 @@ const Overlay: React.FC<{ t: number; st: State }> = ({ t, st }) => {
           );
         })}
       </svg>,
-      <Pin key="pf" t={t} from={B.grooves} to={B.exposed} at={proj(st, [PIT[0], PIT[1] + 0.07, PIT[2]])} text="شقوق وأخاديد عميقة" color={C.teal} up={330} />,
-      <Pin key="pp" t={t} from={B.exposed + 0.1} to={SC.cariesIn - 0.1} at={proj(st, [-0.2, FISSURES[0][2][1] + 0.08, 0.02])} text="تتراكم فيها البكتيريا (البلاك)" color={C.amber} up={330} />,
+      <Pin key="pf" t={t} from={B.grooves} to={B.exposed} at={proj(st, [PIT[0], PIT[1] + 0.012, PIT[2]])} text="شقوق وأخاديد عميقة" color={C.teal} up={330} />,
+      <Pin key="pp" t={t} from={B.exposed + 0.1} to={SC.cariesIn - 0.1} at={proj(st, [FISSURES[0][2][0], FISSURES[0][2][1] + 0.015, FISSURES[0][2][2]])} text="تتراكم فيها البكتيريا (البلاك)" color={C.amber} up={330} />,
     );
   }
   /* ---------- 5 · caries section ---------- */
@@ -387,16 +387,16 @@ const Overlay: React.FC<{ t: number; st: State }> = ({ t, st }) => {
     const P = (p: V) => proj(st, p);
     nodes.push(
       <Kicker key="k5" t={t} from={SC.cariesIn} to={SC.sealIn - 0.1} text="مقطع عبر الشق · تسوّس الشقوق" />,
-      <Pin key="en" t={t} from={SC.cariesIn + 0.3} to={SC.sealIn - 0.1} at={P([0.02, 0.6, -0.36])} text="المينا" color={C.ivory} up={90} size={24} />,
-      <Pin key="de" t={t} from={SC.cariesIn + 0.45} to={SC.sealIn - 0.1} at={P([0.02, 0.3, 0.3])} text="العاج" color={C.ivory} up={210} size={24} />,
-      <Pin key="pu" t={t} from={SC.cariesIn + 0.6} to={SC.sealIn - 0.1} at={P([0.02, 0.16, -0.05])} text="اللبّ" color={C.ivory} up={330} size={24} />,
-      <Pin key="ca" t={t} from={22.2} to={SC.sealIn - 0.1} at={P([0.02, PIT[1] - 0.12, PIT[2]])} text="يبدأ التسوّس من عمق الشق" color={C.amber} up={420} />,
+      <Pin key="en" t={t} from={SC.cariesIn + 0.3} to={SC.sealIn - 0.1} at={P([PIT[0] - 0.01, 0.58, -0.36])} text="المينا" color={C.ivory} up={90} size={24} />,
+      <Pin key="de" t={t} from={SC.cariesIn + 0.45} to={SC.sealIn - 0.1} at={P([PIT[0] - 0.01, 0.3, 0.28])} text="العاج" color={C.ivory} up={210} size={24} />,
+      <Pin key="pu" t={t} from={SC.cariesIn + 0.6} to={SC.sealIn - 0.1} at={P([PIT[0] - 0.01, 0.2, 0.0])} text="اللبّ" color={C.ivory} up={330} size={24} />,
+      <Pin key="ca" t={t} from={22.2} to={SC.sealIn - 0.1} at={P([PIT[0] - 0.01, PIT[1] - 0.1, PIT[2]])} text="يبدأ التسوّس من عمق الشق" color={C.amber} up={420} />,
       <Note key="n5" t={t} from={B.clean} to={SC.sealIn - 0.1} y={1340} color={C.amber} text="شعيرات الفرشاة لا تصل دائماً إلى عمق الشق" />,
     );
   }
   /* ---------- 6 · sealant ---------- */
   if (st.scene === "molar" && t >= SC.sealIn && t < SC.archIn) {
-    const pit = proj(st, [PIT[0], PIT[1] + 0.09, PIT[2]]);
+    const pit = proj(st, [PIT[0], PIT[1] + 0.03, PIT[2]]);
     nodes.push(
       <Kicker key="k6" t={t} from={SC.sealIn} to={SC.archIn - 0.1} text="العلاج الوقائي" />,
       <Title key="t6" t={t} from={B.sealant - 0.15} to={SC.archIn - 0.1} size={60} lines={[<span key="a">الفيشر سيلانت <span style={{ fontFamily: sans, fontSize: 34, color: C.ivoryDim }}>Fissure Sealant</span></span>]} />,

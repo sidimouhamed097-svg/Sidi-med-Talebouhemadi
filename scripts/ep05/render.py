@@ -196,14 +196,14 @@ def mat_gum():
     vn.inputs["Detail"].default_value = 6.0
     nt.links.new(mp.outputs[0], vn.inputs["Vector"])
     vr = nt.nodes.new("ShaderNodeValToRGB")
-    vr.color_ramp.elements[0].position = 0.47
-    vr.color_ramp.elements[0].color = (0.45, 0.05, 0.07, 1)
+    vr.color_ramp.elements[0].position = 0.485
+    vr.color_ramp.elements[0].color = (0.66, 0.2, 0.22, 1)
     vr.color_ramp.elements[1].position = 0.5
     vr.color_ramp.elements[1].color = (1, 1, 1, 1)
     nt.links.new(vn.outputs["Fac"], vr.inputs[0])
     att = nt.nodes.new("ShaderNodeMix")
     att.data_type = "RGBA"
-    att.inputs["A"].default_value = (0.78, 0.25, 0.27, 1)  # alveolar mucosa
+    att.inputs["A"].default_value = (0.84, 0.36, 0.37, 1)  # alveolar mucosa
     att.inputs["B"].default_value = (0.93, 0.55, 0.53, 1)  # attached gingiva (coral pink)
     nt.links.new(mgj.outputs[0], att.inputs["Factor"])
     ves = nt.nodes.new("ShaderNodeMix")
@@ -211,7 +211,7 @@ def mat_gum():
     ves.blend_type = "MULTIPLY"
     inv = nt.nodes.new("ShaderNodeMath")
     inv.operation = "SUBTRACT"
-    inv.inputs[0].default_value = 0.75
+    inv.inputs[0].default_value = 0.45
     nt.links.new(mgj.outputs[0], inv.inputs[1])
     nt.links.new(inv.outputs[0], ves.inputs["Factor"])
     nt.links.new(att.outputs["Result"], ves.inputs["A"])
