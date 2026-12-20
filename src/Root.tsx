@@ -8,6 +8,8 @@ import { DentalEp02, EP02_FRAMES } from "./episodes/ep02/DentalEp02";
 import { DentalEp03, EP03_FRAMES } from "./episodes/ep03/DentalEp03";
 import { Cover03 } from "./episodes/ep03/Cover03";
 import { DentalEp04, EP04_FRAMES } from "./episodes/ep04/DentalEp04";
+import { DentalEp05 } from "./episodes/ep05/DentalEp05";
+import { EP05_FRAMES } from "./episodes/ep05/frames";
 import { DtSidiOutro, OUTRO_SECONDS } from "./components/brand/DtSidiOutro";
 import { CHARACTER_SHEET_FRAMES, DtSidiCharacterSheet } from "./characters/dtsidi";
 import { CONCEPT_BOARD_FRAMES, ConceptBoard, ConceptHero } from "./characters/concepts";
@@ -62,6 +64,8 @@ export const RemotionRoot: React.FC = () => {
     {/* Ep03 with Turkish subtitles and on-screen text (Arabic voice unchanged) */}
     <Composition id="DentalEp03TR" component={DentalEp03} durationInFrames={EP03_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ lang: "tr" as const }} />
     <Composition id="DentalEp04" component={DentalEp04} durationInFrames={EP04_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="DentalEp05" component={DentalEp05} durationInFrames={EP05_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="DentalEp05Preview" component={DentalEp05} durationInFrames={150} fps={30} width={1080} height={1920} />
     {/* Ep03 Instagram cover (still) */}
     <Still id="Cover03" component={Cover03} width={1080} height={1920} />
     {/* Ep02 backup: the first version with the generic character (before the Dt Sidi cast) */}

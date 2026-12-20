@@ -1,0 +1,153 @@
+name: Ep05 Blender plates + compose
+
+# Hybrid pipeline for Episode 05: procedural anatomy meshes (scripts/ep05/export-meshes.ts) are
+# rendered with Blender/Cycles (free, `pip install bpy`) in parallel chunks, then Remotion composites
+# the transparent plates with typography, subtitles and the untouched voice.
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: "First frame (inclusive)"
+        default: "0"
+      to:
+        description: "Last frame (exclusive)"
+        default: "150"
+      chunk:
+        description: "Frames per parallel job"
+        default: "6"
+      samples:
+        description: "Cycles samples"
+        default: "64"
+      composition:
+        description: "Remotion composition to render after the plates (DentalEp05Preview or DentalEp05)"
+        default: "DentalEp05Preview"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ep05-blender-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  meshes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: plan
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json
+          a, b, c = int("${{ inputs.from }}"), int("${{ inputs.to }}"), int("${{ inputs.chunk }}")
+          print("matrix=" + json.dumps([f"{i}:{min(i + c, b)}" for i in range(a, b, c)]))
+          EOF
+      - name: Cache meshes
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: meshes
+          key: ep05-meshes-${{ hashFiles('src/episodes/ep05/arch3d.ts', 'scripts/ep05/export-meshes.ts') }}
+      - name: Export meshes
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          node_modules/.bin/esbuild scripts/ep05/export-meshes.ts --bundle --platform=node --format=cjs --outfile=exp.cjs
+          node --max-old-space-size=12000 exp.cjs meshes
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ep05-meshes
+          path: meshes
+          retention-days: 3
+
+  plates:
+    needs: meshes
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        range: ${{ fromJSON(needs.meshes.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Install Blender (bpy) and its runtime libraries
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq libxi6 libxkbcommon0 libsm6 libxrender1 libgl1 libegl1 >/dev/null
+          pip install -q bpy==5.3.1
+      - uses: actions/download-artifact@v7
+        with:
+          name: ep05-meshes
+          path: meshes
+      - name: Render plates
+        run: |
+          set -euo pipefail
+          R="${{ matrix.range }}"; A="${R%%:*}"; B="${R##*:}"
+          node_modules/.bin/esbuild scripts/ep05/make-shots.ts --bundle --platform=node --format=cjs --outfile=shots.cjs
+          node shots.cjs shots.json "$A" "$B"
+          python scripts/ep05/render.py meshes shots.json plates --res 1.0 --samples ${{ inputs.samples }} --frames "$A:$B"
+          ls plates | wc -l
+          echo "SAFE=${A}_${B}" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ep05-plates-${{ env.SAFE }}
+          path: plates
+          retention-days: 7
+
+  compose:
+    needs: plates
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: ep05-plates-*
+          path: public/episodes/ep05/frames
+          merge-multiple: true
+      - run: ls public/episodes/ep05/frames | wc -l
+      - run: npx remotion browser ensure
+      - name: Render MP4
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          FILE="out/${{ inputs.composition }}-run${{ github.run_number }}.mp4"
+          echo "FILE=$FILE" >> "$GITHUB_ENV"
+          npx remotion render src/index.ts "${{ inputs.composition }}" "$FILE"
+      - name: Verify output
+        run: |
+          npx remotion ffprobe -v error \
+            -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,nb_frames,sample_rate,channels \
+            -show_entries format=duration,size -of default=nw=1 "$FILE"
+      - name: Print MP4 into the log (for review where artifact storage is unreachable)
+        run: |
+          SIZE=$(stat -c %s "$FILE")
+          if [ "$SIZE" -lt 25000000 ]; then
+            echo "=====MP4-BEGIN $(basename "$FILE")====="
+            base64 -w 0 "$FILE"; echo
+            echo "=====MP4-END====="
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ env.FILE }}
+          archive: false
+          retention-days: 30
+          if-no-files-found: error
