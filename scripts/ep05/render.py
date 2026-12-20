@@ -296,6 +296,23 @@ def mat_bone():
     return m
 
 
+def mat_section(name, rough, sss):
+    """cut faces of tissue (vertex-coloured histology): matte, a faint wet sheen, a fine surface grain"""
+    m, nt, b = nodes_mat(name)
+    c = vcol(nt)
+    nt.links.new(c.outputs[0], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Coat Weight"].default_value = 0.15 + 0.4 * sss
+    b.inputs["Coat Roughness"].default_value = 0.2
+    if sss > 0:
+        b.inputs["Subsurface Weight"].default_value = sss
+        b.inputs["Subsurface Radius"].default_value = (1.0, 0.35, 0.25)
+        b.inputs["Subsurface Scale"].default_value = 0.02
+    n = noise(nt, 220.0, 6.0)
+    bump(nt, b, n.outputs["Fac"], 0.12, 0.003)
+    return m
+
+
 def mat_plaque():
     m, nt, b = nodes_mat("plaque")
     c = vcol(nt)
@@ -356,6 +373,8 @@ M_PERM = mat_enamel("enamelPerm", 0.4)
 M_GUM = mat_gum()
 M_BONE = mat_bone()
 M_PLAQUE = mat_plaque()
+M_SECTION = mat_section("section", 0.62, 0.0)
+M_SECTION_SOFT = mat_section("sectionSoft", 0.35, 0.12)
 M_SEAL = mat_sealant()
 M_GLOW = mat_glow((1.0, 0.72, 0.32, 1))
 M_GLOW_T = mat_glow((0.3, 0.9, 0.8, 1))
@@ -478,12 +497,23 @@ def build_section(st):
             place(f"germg{g['id']}", mesh(f"germ_{g['s']:.2f}"), M_GLOW_T, gl, rz, False, 1.06)
     set_glow(M_GLOW_T, 1.4 * gg)
     loc, rz = tooth_loc("6", rise)
-    place("cut6", mesh(f"m6cut_{root_key(root):.2f}"), M_PERM, loc, rz)
+    # the 6 moves through its crypt: nudge its cut face just in front of the static section sheets
+    fwd = 0.007
+    loc6 = (loc[0] + fwd * math.sin(rz), loc[1] - fwd * math.cos(rz), loc[2])
+    place("cut6", mesh(f"m6cut_{root_key(root):.2f}"), M_PERM, loc6, rz)
     if st.get("glow6", 0) > 0.01:
         place("cut6g", mesh(f"m6_{root_key(root):.2f}"), M_GLOW, loc, rz, False, 1.04)
         set_glow(M_GLOW, 1.4 * st["glow6"])
-    place("bone", mesh(f"bone_{1 if st.get('open', 0) > 0.5 else 0}"), M_BONE)
-    place("gumcut", mesh("gumcut"), M_GUM)
+    op = 1 if st.get("open", 0) > 0.5 else 0
+    back = (0.0, 0.0, 0.0)
+    if os.path.exists(os.path.join(MESH, f"bonecap_{op}.ply")):
+        place("bonecap", mesh(f"bonecap_{op}"), M_SECTION)
+        place("gumcap", mesh("gumcap"), M_SECTION_SOFT)
+        th = PLACES["E"]["rotY"]  # the solid shells step back behind the section sheets and the teeth
+        back = (-0.03 * math.sin(th), 0.03 * math.cos(th), 0.0)
+    place("bone", mesh(f"bone_{op}"), M_BONE, back)
+    if back == (0.0, 0.0, 0.0):  # without section sheets the procedural gingiva shows its own cut
+        place("gumcut", mesh("gumcut"), M_GUM)
 
 
 def build_molar(st):
