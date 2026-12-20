@@ -337,7 +337,11 @@ def mat_glow(color):
     pw = nt.nodes.new("ShaderNodeMath")
     pw.operation = "MULTIPLY"
     pw.inputs[1].default_value = 1.0
-    nt.links.new(lw.outputs["Facing"], pw.inputs[0])
+    sharp = nt.nodes.new("ShaderNodeMath")  # a thin rim, not a veil over the tooth
+    sharp.operation = "POWER"
+    sharp.inputs[1].default_value = 3.0
+    nt.links.new(lw.outputs["Facing"], sharp.inputs[0])
+    nt.links.new(sharp.outputs[0], pw.inputs[0])
     nt.links.new(pw.outputs[0], mx.inputs[0])
     nt.links.new(tr.outputs[0], mx.inputs[1])
     nt.links.new(em.outputs[0], mx.inputs[2])
@@ -376,7 +380,14 @@ def mesh(name):
 _objs = []
 
 
+_glowdata = {}
+
+
 def place(name, data, mat, loc=(0, 0, 0), rotz=0.0, mirror=False, scale=1.0, holdout=False):
+    if mat in (M_GLOW, M_GLOW_T):  # a separate copy: materials live on the mesh data
+        if data.name not in _glowdata:
+            _glowdata[data.name] = data.copy()
+        data = _glowdata[data.name]
     o = bpy.data.objects.new(name, data)
     scene.collection.objects.link(o)
     o.data.materials.clear()

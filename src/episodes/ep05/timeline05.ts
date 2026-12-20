@@ -110,6 +110,6 @@ export const stateAt = (t: number): State | null => {
   }
   // 8 · closing: the sealed permanent molar, a lifetime ahead
   const k = ss(SC.finalIn, SC.end, t);
-  const cam = orbit([0, -0.1, 0], 250 + 30 * k, 18 + 4 * k, 6.8 - 0.6 * k, 26, 1.4, [0, 0.4, -0.3]);
+  const cam = orbit([0, -0.1, 0], 62 + 26 * k, 18 + 4 * k, 6.8 - 0.6 * k, 26, 1.4, [0, 0.4, 0.3]);
   return { scene: "molar", rotY: 0.3 + 0.4 * k, plaque: 0, flow: 1, cure: 1, blue: 0, glow: 0.35 + 0.3 * ss(B.permanent, B.life, t), cam };
 };

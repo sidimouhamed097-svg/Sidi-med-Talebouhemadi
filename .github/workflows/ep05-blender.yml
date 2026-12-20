@@ -75,10 +75,19 @@ jobs:
         run: |
           node_modules/.bin/esbuild scripts/ep05/export-meshes.ts --bundle --platform=node --format=cjs --outfile=exp.cjs
           node --max-old-space-size=12000 exp.cjs meshes
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Prepare the licensed tooth models (University of Dundee, CC BY 4.0)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq libxi6 libxkbcommon0 libsm6 libxrender1 libgl1 libegl1 >/dev/null
+          pip install -q bpy==5.3.1 scipy
+          python scripts/ep05/prep_dundee.py assets/ep05/dundee meshes meshes_real 2>&1 | grep -E "wrote|grooves|Error|Traceback" || true
+          test -f meshes_real/m6_1.30.ply
       - uses: actions/upload-artifact@v7
         with:
           name: ep05-meshes
-          path: meshes
+          path: meshes_real
           retention-days: 3
 
   plates:

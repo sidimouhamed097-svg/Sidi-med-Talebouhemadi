@@ -3,7 +3,8 @@ import { AbsoluteFill, Audio, Easing, Img, Sequence, staticFile, useCurrentFrame
 import { arabic, arabicDisplay, DtSidiOutro, ramp, sans, window01 } from "../../studio";
 import { Brand03 } from "../ep03/Hud03";
 import { project3 } from "../ep03/Stage3D";
-import { FISSURES, GERMS, PIT, PLACES, STAGE6, toWorld, ToothId, V } from "./arch3d";
+import { GERMS, PLACES, STAGE6, toWorld, ToothId, V } from "./arch3d";
+import { REAL6 } from "./real6";
 import { EP05_FRAMES, PLATE_FRAMES } from "./frames";
 import { SubtitlesAR } from "./SubtitlesAR";
 import { Cam, SC, stateAt, State } from "./timeline05";
@@ -18,6 +19,9 @@ import { B, LINES, OUTRO_START, VOICE } from "./transcript";
  * no primary predecessor; premolars develop beneath the primary molars. Sealant: ADA/AAPD 2016.
  */
 const FPS = 30;
+// groove centre-lines and central pit of the licensed molar model (scripts/ep05/prep_dundee.py)
+const FISSURES = REAL6.fissures;
+const PIT = REAL6.pit;
 const C = {
   navy: "#060d1b",
   navy2: "#0c1a31",
