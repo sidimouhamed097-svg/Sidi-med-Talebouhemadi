@@ -21,6 +21,11 @@ on:
       composition:
         description: "Remotion composition to render after the plates (DentalEp05Preview or DentalEp05)"
         default: "DentalEp05Preview"
+  # A workflow that is not on the default branch cannot be dispatched: a push of the request file
+  # (scripts/ep05/request.json, same keys as the inputs) starts it from the episode branch.
+  push:
+    paths:
+      - "scripts/ep05/request.json"
 
 permissions:
   contents: read
@@ -35,6 +40,8 @@ jobs:
     timeout-minutes: 60
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
+      samples: ${{ steps.plan.outputs.samples }}
+      composition: ${{ steps.plan.outputs.composition }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -45,9 +52,17 @@ jobs:
       - id: plan
         run: |
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
-          import json
-          a, b, c = int("${{ inputs.from }}"), int("${{ inputs.to }}"), int("${{ inputs.chunk }}")
+          import json, os
+          d = {"from": 0, "to": 150, "chunk": 6, "samples": 64, "composition": "DentalEp05Preview"}
+          if os.path.exists("scripts/ep05/request.json"):
+              d.update(json.load(open("scripts/ep05/request.json")))
+          for k, v in {"from": "${{ inputs.from }}", "to": "${{ inputs.to }}", "chunk": "${{ inputs.chunk }}", "samples": "${{ inputs.samples }}", "composition": "${{ inputs.composition }}"}.items():
+              if v:
+                  d[k] = v
+          a, b, c = int(d["from"]), int(d["to"]), int(d["chunk"])
           print("matrix=" + json.dumps([f"{i}:{min(i + c, b)}" for i in range(a, b, c)]))
+          print(f"samples={int(d['samples'])}")
+          print(f"composition={d['composition']}")
           EOF
       - name: Cache meshes
         id: cache
@@ -98,7 +113,7 @@ jobs:
           R="${{ matrix.range }}"; A="${R%%:*}"; B="${R##*:}"
           node_modules/.bin/esbuild scripts/ep05/make-shots.ts --bundle --platform=node --format=cjs --outfile=shots.cjs
           node shots.cjs shots.json "$A" "$B"
-          python scripts/ep05/render.py meshes shots.json plates --res 1.0 --samples ${{ inputs.samples }} --frames "$A:$B"
+          python scripts/ep05/render.py meshes shots.json plates --res 1.0 --samples ${{ needs.meshes.outputs.samples }} --frames "$A:$B"
           ls plates | wc -l
           echo "SAFE=${A}_${B}" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v7
@@ -108,7 +123,7 @@ jobs:
           retention-days: 7
 
   compose:
-    needs: plates
+    needs: [meshes, plates]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -129,9 +144,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p out
-          FILE="out/${{ inputs.composition }}-run${{ github.run_number }}.mp4"
+          FILE="out/${{ needs.meshes.outputs.composition }}-run${{ github.run_number }}.mp4"
           echo "FILE=$FILE" >> "$GITHUB_ENV"
-          npx remotion render src/index.ts "${{ inputs.composition }}" "$FILE"
+          npx remotion render src/index.ts "${{ needs.meshes.outputs.composition }}" "$FILE"
       - name: Verify output
         run: |
           npx remotion ffprobe -v error \
