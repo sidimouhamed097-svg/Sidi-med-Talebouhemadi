@@ -84,6 +84,8 @@ jobs:
           pip install -q bpy==5.3.1 scipy
           python scripts/ep05/prep_dundee.py assets/ep05/dundee meshes meshes_real 2>&1 | grep -E "wrote|grooves|Error|Traceback" || true
           test -f meshes_real/m6_1.30.ply
+          python scripts/ep05/prep_section.py meshes_real 2>&1 | grep -E "wrote|Error|Traceback" || true
+          test -f meshes_real/bonecap_1.ply
       - uses: actions/upload-artifact@v7
         with:
           name: ep05-meshes

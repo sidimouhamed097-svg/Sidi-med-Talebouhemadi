@@ -74,9 +74,9 @@ def to_local(pid, X, Y, Z):
 
 
 def smax(a, b, k):
-    """smooth maximum (arch3d smax)"""
-    h = np.clip(0.5 - 0.5 * (b - a) / k, 0, 1)
-    return a * (1 - h) + b * h + k * h * (1 - h)
+    """smooth maximum (arch3d smax = -smin(-a, -b))"""
+    h = np.maximum(k - np.abs(a - b), 0) / k
+    return np.maximum(a, b) + h * h * k * 0.25
 
 
 def ell(px, py, pz, c, r):
@@ -271,12 +271,12 @@ def build(open_):
     # canal: neurovascular bundle cut lengthwise (fat, nerve, artery above, vein below)
     yc = YY + 1.72
     fasc = 0.5 + 0.5 * np.sin((yc + 0.003 * noise) / 0.009)
-    nerve = COL["nerve"] * (0.92 + 0.08 * fasc[..., None])
+    nerve = COL["nerve"] * (0.96 + 0.04 * fasc[..., None])
     cn = mix(COL["canalFat"] * (1 + 0.04 * noise[..., None]), nerve, sst(0.05, 0.03, np.abs(yc + 0.005)))
     tube = lambda c0, r: np.sqrt(np.clip(1 - ((yc - c0) / r) ** 2, 0, 1))  # cylinder shading
     cn = cn * (0.85 + 0.15 * tube(-0.005, 0.05)[..., None])
-    cn = mix(cn, COL["artery"] * (0.75 + 0.45 * tube(0.06, 0.014))[..., None], 0.9 * sst(0.014, 0.008, np.abs(yc - 0.06)))
-    cn = mix(cn, COL["vein"] * (0.75 + 0.45 * tube(-0.064, 0.018))[..., None], 0.85 * sst(0.018, 0.011, np.abs(yc + 0.064)))
+    cn = mix(cn, COL["artery"] * (0.75 + 0.45 * tube(0.06, 0.014))[..., None], 0.55 * sst(0.014, 0.008, np.abs(yc - 0.06)))
+    cn = mix(cn, COL["vein"] * (0.75 + 0.45 * tube(-0.064, 0.018))[..., None], 0.5 * sst(0.018, 0.011, np.abs(yc + 0.064)))
     cn = mix(cn, COL["laminaDura"], sst(0.088, 0.098, np.abs(yc)))
     in_canal = canal & outline
     col = np.where(in_canal[..., None], cn, col)
