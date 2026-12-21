@@ -13,7 +13,7 @@ _Last updated: 2026-12-20 (Ep05 «الضرس الدائم الأول بعمر ٦
 
 | Id | Status | Length | Notes |
 |---|---|---|---|
-| `DentalEp05` | ⏳ final render running (CI `ep05-blender.yml`) | 42.7 s / 1281 f | Arabic; first permanent molar at age six. Hybrid: Blender/Cycles plates (licensed Dundee teeth, realistic jaw section) + Remotion HUD. Plates are built in CI, so the composition needs `public/episodes/ep05/frames/` (git-ignored) to render locally |
+| `DentalEp05` | ✅ delivered (CI run 50678272748, artifact 17396039906; expires ≈ 2027-01-20) | 42.7 s / 1281 f | Arabic; first permanent molar at age six. Hybrid: Blender/Cycles plates (licensed Dundee teeth, realistic jaw section) + Remotion HUD. Plates are built in CI, so the composition needs `public/episodes/ep05/frames/` (git-ignored) to render locally |
 | `DentalEp05Preview` | ✅ approved direction | 5 s / 150 f | First 150 frames of Ep05; the approval preview (`docs/episodes/ep05/preview/`) |
 | `DentalEp04` | ✅ delivered (local render) | 46.06 s / 1382 f | Turkish episode «Röntgen Temiz, Peki Neden Ağrıyor?»: illustrative radiograph computed from the 3D molar (aligned overlay), radiograph→3D split, inflamed pulp, macro crack, clinical tests with SVG instruments, diagnosis synthesis. **Needs WebGL** (`--gl=swangle`) |
 | `DentalEp03TR` | ✅ delivered (local render) | 41.0 s / 1230 f | Ep03 with Turkish subtitles + on-screen text (`lang="tr"`, `src/episodes/ep03/strings.ts`); Arabic voice unchanged. Arabic `DentalEp03` verified pixel-identical after the refactor |
@@ -179,7 +179,7 @@ Reference episode scripts to copy and adapt:
 | 02 | `DentalEp02` | Pain gone ≠ healed (necrosis, apical periodontitis) | Approved; final MP4 rendered locally and sent as a file (approved character) |
 | 03 | `DentalEp03` | Why a crown after root canal treatment (structure loss, cusp fracture, ferrule, options) | Owner liked it; + Cover03 + Turkish `DentalEp03TR` delivered |
 | 04 | `DentalEp04` | Clean radiograph, but why does it hurt? (pulpitis, cracks, clinical tests) — Turkish voice | Rendered locally and sent as a file; awaiting feedback |
-| 05 | `DentalEp05` | The first permanent molar at age six (eruption without a predecessor, grooves, sealant) | Direction approved (stills + 5 s preview); final render in CI |
+| 05 | `DentalEp05` | The first permanent molar at age six (eruption without a predecessor, grooves, sealant) | Delivered (CI render, 1281 f, voice null test −20 dB) |
 
 **Next episode:** `ep06`. Use the default style (DESIGN_GUIDELINES §0) at the permanent 3D standard (§0b, `studio3d/`). Follow the skill `dt-sidi-creative-studio` when the owner uploads a
 voice.
