@@ -146,6 +146,11 @@ Read `studio3d/README.md` first. **Reuse; don't rebuild.**
 | `src/studio/cinema3d.ts` | `Cam`, `orbit`, `blendCam`, `project`. Exported as `Cinema3D`. |
 | `src/studio/hud3d.tsx` | Palette `C`, `Kicker`, `Title`, `Pin`, `Note`, `AR`. Exported as `Hud3D`. |
 | `SubtitlesAR` | Exported from `src/studio`. |
+| `studio3d/models/dundee/u26_mb2.glb` | Dundee maxillary first molar with MB2 (CC BY 4.0). Used by the endo atlas. |
+| `studio3d/models/gidptd/` | Universitat de València (GIDPTD) teeth with the canal space (CC BY 4.0): mandibular molar, mandibular and maxillary premolar, mandibular incisor. |
+| `studio3d/blender/voxel.py` | Mesh → voxels (ray parity), exact SDF (`sdf_from_mesh`), marching-cubes meshes (`sdf_mesh`, `to_mesh`), trilinear `sample`. |
+| `studio3d/blender/materials_clinical.py` | Cleared tooth (index-matched transmission), dyed pulp, cut tissue, steel, plastic, rubber. |
+| `studio3d/blender/instruments.py` | ISO 3630-1 K-files and NiTi rotary files swept along a canal path, handles, latch, rubber stop, `tube_sdf` (prepared canal). |
 
 Reference episode scripts to copy and adapt:
 - `scripts/ep05/prep_dundee.py`, `prep_section.py` (realistic jaw section), `render.py`, `make-shots.ts`;
@@ -170,6 +175,12 @@ Reference episode scripts to copy and adapt:
 - Before/after split component.
 - Myth ✕ stamp.
 - Step-diagram card.
+
+## Books (separate projects; never touch the video episodes)
+
+| Book | Folder | Status |
+|---|---|---|
+| Endodonti Görsel Klinik Atlası (Turkish, A4, 15 chapters) | `books/endo-atlas/` | 3 sample pages (Ch. 1 anatomy, Ch. 5 access, Ch. 8 preparation) waiting for the owner's design approval. See `books/endo-atlas/README.md`. |
 
 ## Episodes
 

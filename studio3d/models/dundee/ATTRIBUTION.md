@@ -26,3 +26,10 @@ https://creativecommons.org/licenses/by/4.0/. Commercial use is allowed with att
 Gingiva and bone are original procedural models. The models are not endorsed by the University of
 Dundee. Required credit, used in the episode caption: «نماذج الأسنان ثلاثية الأبعاد: University of
 Dundee, School of Dentistry (CC BY 4.0)».
+
+## Added for the Endodontic Atlas
+| File | Model | Source |
+|---|---|---|
+| u26_mb2.glb | Maxillary First Molar with Two Root Canals (left; the mesiobuccal root holds 2 canals) | https://sketchfab.com/3d-models/maxillary-first-molar-with-two-root-canals-9481d0b5150b44f2bfbbb53b688cdf87 |
+
+The model is sculpted in ZBrush; the crown, roots and pulp are separate meshes.
