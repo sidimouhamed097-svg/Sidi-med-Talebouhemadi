@@ -281,7 +281,7 @@ for i, (nm, t, cap) in enumerate(steps2, 1):
     rm = Js.get("removed_mm3")
     badge = ""
     if rm is not None and nm != "v3p2_s5":
-        badge = f'<span class="rm">{"plan " if nm == "v3p2_s1" else "−"}{fmt(rm)} mm³</span>'
+        badge = f'<span class="rm">{"plan " if nm == "v3p2_s1" else "−"}{fmt(rm)} mm³{" + pulpa" if nm == "v3p2_s4" else ""}</span>'
     cells.append(f'<div class="step"><div class="sh"><span class="sn">{i}</span>{t}{badge}</div>'
                  f'{fig(nm + ".jpg", sz, lbs, WC, 7.5, extra=extra, style="width:54mm;margin:0 auto")}<p>{cap}</p></div>')
 
