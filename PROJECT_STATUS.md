@@ -180,7 +180,7 @@ Reference episode scripts to copy and adapt:
 
 | Book | Folder | Status |
 |---|---|---|
-| ENDODONTİ KLİNİK ATLASI (Turkish, A4; authors Dt. Sidi Mohamed Taleb Bouhemadi, Dt. Muaz Alhomsi) | `books/endo-atlas/` | v3 sample pages (Ch. 1 anatomy, Ch. 5 access, Ch. 8 shaping): `build/Endodonti_Klinik_Atlasi_ornek_v3.pdf`. One real micro-CT specimen (Melbourne Dental School, CC BY 4.0) for all 3D figures, realistic tissue shading (`tissue3.py`), brushed-metal instruments, cyan removed-tissue ghosts with mm³ per step, more and larger licensed clinical images (Lin et al. 2021, CC BY 4.0), each licence verified (`sources/licensed/ATTRIBUTION.md`). v1 and v2 are kept as backups. Waiting for the owner's approval; the whole book is not produced before it. |
+| ENDODONTİ KLİNİK ATLASI (Turkish, A4; authors Dt. Sidi Mohamed Taleb Bouhemadi, Dt. Muaz Alhomsi) | `books/endo-atlas/` | **v3 approved by the owner as the minimum standard; full book in production, chapter by chapter.** Contents: `book/toc.py` → `TOC.md` (20 chapters, visual codes MCT/SIM/KLN/SEM). Batch 1 delivered: front matter + Ch. 1.1–1.6 + chapter references + licence archive, `build/Endodonti_Klinik_Atlasi_Bolum1_taslak_1-6.pdf` (pipeline: `prep_single.py` → `specimen.py` → `render_ch1.py` → `build_ch1.py`; specimens 11, 43, 34, Melbourne Dental School micro-CT, CC BY 4.0). References: `book/references.json` (PubMed-verified DOIs). Next: 1.7 maxillary molars/MB2, 1.8 radix and C-shaped, 1.9 caries reaching the pulp (carious molar specimen) and calcification. v3 sample PDF and v1/v2 kept as backups. |
 
 ## Episodes
 

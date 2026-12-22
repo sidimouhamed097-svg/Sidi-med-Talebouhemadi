@@ -328,7 +328,7 @@ def lic(fid, pg, code, file, src, lic_, change):
 # ---------------------------------------------------------------- 1.1 Pulpa–dentin kompleksi (tooth 11)
 pg = "1.1"
 W = 92
-sz, a, _ = plate("t11_bl", "c1_11_bl.jpg", W)
+sz, a, _ = plate("t11H_bl", "c1_11_bl.jpg", W)  # 1.8× render for the full-height plate
 lb = [("Mine", a["enamel"], "R"), ("Dentin", a["dentin"], "L"), ("Pulpa boynuzu", a["horn"], "L"),
       ("Kök kanalı (pulpa)", a["canal"], "L"), ("Mine–sement sınırı (MSS)", a["cej"], side(a["cej"], sz[0])),
       ("Sement", a["cem"], side(a["cem"], sz[0])), ("Anatomik apeks", a["apex"], "R")]
@@ -398,7 +398,7 @@ def vsvg():
     return f'<svg viewBox="0 0 {10 + 8 * (cw + 8)} {ch + 48}" class="sem">{"".join(out)}</svg>'
 
 
-licensed("ji2017_PMC5708093_fig1.gif", "c1_ji_fig1.jpg", 40)
+licensed("ji2017_PMC5708093_fig1.gif", "c1_ji_fig1.jpg", 39.5)
 f_ji = fig("c1_ji_fig1.jpg", Image.open(os.path.join(FIG, "c1_ji_fig1.jpg")).size, [], 40, "KLN",
            "<b>C</b> Şeffaflaştırılmış (boyalı) gerçek dişler ve aynı dişlerin KIBT kesitleri: Vertucci tip I–V. " + kln_cred(JI, "1", "değiştirilmedi"), dark=False)
 lic("1.2-C", pg, "KLN", "ji2017_PMC5708093_fig1.gif", kln_cred(JI, "1", "değiştirilmedi"), "CC BY 4.0", "yok")
@@ -457,7 +457,7 @@ def apsvg():
 </svg>"""
 
 
-licensed("ji2017_PMC5708093_fig4.gif", "c1_ji_fig4.jpg", 40)
+licensed("ji2017_PMC5708093_fig4.gif", "c1_ji_fig4.jpg", 39.5)
 f_ji4 = fig("c1_ji_fig4.jpg", Image.open(os.path.join(FIG, "c1_ji_fig4.jpg")).size, [], 40, "KLN",
             "<b>C</b> Apikal delta: şeffaflaştırılmış gerçek diş (a) ve KIBT (b, c). " + kln_cred(JI, "4", "değiştirilmedi"), dark=False)
 lic("1.3-C", pg, "KLN", "ji2017_PMC5708093_fig4.gif", kln_cred(JI, "4", "değiştirilmedi"), "CC BY 4.0", "yok")
@@ -494,13 +494,13 @@ def tooth_page(k, sec, title, intro, data_rows, clinical, kln=None, kln_side_txt
     sg, ag, _ = plate(f"t{k}_ghostL", f"c1_{k}_gL.jpg", WG, passes=[f"t{k}_ghostL_t", f"t{k}_ghostL_p"])
     sp, ap, _ = plate(f"t{k}_ghostP", f"c1_{k}_gP.jpg", WG, passes=[f"t{k}_ghostP_t", f"t{k}_ghostP_p"])
     smd, amd, _ = plate(f"t{k}_md", f"c1_{k}_md.jpg", WG)
-    sbl, abl, _ = plate(f"t{k}_bl", f"c1_{k}_bl.jpg", WG)
+    sbl, abl, _ = plate(f"t{k}_bl", f"c1_{k}_blS.jpg", WG)
     fg = [fig(f"c1_{k}_gL.jpg", sg, [("Pulpa odası", ag["chamber"], "L"), ("Foramen", ag["foramen"], "R")], WG, "MCT",
-              "<b>A</b> Labialden: kanal sistemi (diş yarı saydam)", 7.2),
-          fig(f"c1_{k}_gP.jpg", sp, [("Kanal", ap["mid"], "R")], WG, "MCT", "<b>B</b> Mezyalden", 7.2),
+              "<b>A</b> Labialden: kanal sistemi (diş yarı saydam)", 9.5),
+          fig(f"c1_{k}_gP.jpg", sp, [("Kanal", ap["mid"], "R")], WG, "MCT", "<b>B</b> Mezyalden", 9.5),
           fig(f"c1_{k}_md.jpg", smd, [("Boynuz", amd["horn"], "L"), ("MSS", amd["cej"], "R")], WG, "MCT",
-              "<b>C</b> Mezyo-distal kesit", 7.2, extra=letters(amd, smd[0], WG, [("-x", "D"), ("+x", "M")])),
-          fig(f"c1_{k}_bl.jpg", sbl, [("Kanal", abl["canal"], "L")], WG, "MCT", "<b>D</b> Labio-lingual kesit", 7.2,
+              "<b>C</b> Mezyo-distal kesit", 9.5, extra=letters(amd, smd[0], WG, [("-x", "D"), ("+x", "M")])),
+          fig(f"c1_{k}_blS.jpg", sbl, [("Kanal", abl["canal"], "L")], WG, "MCT", "<b>D</b> Labio-lingual kesit", 9.5,
               extra=letters(abl, sbl[0], WG, [("-y", "L"), ("+y", "Li")]))]
     lic(f"{sec}-A–D", pg, "MCT", f"c1_{k}_gL/gP/md/bl.jpg", mct_cred(k), "CC BY 4.0", "yeniden render")
     xs = []
