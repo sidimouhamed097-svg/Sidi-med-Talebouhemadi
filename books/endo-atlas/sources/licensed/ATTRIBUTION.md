@@ -8,3 +8,15 @@
 
 Licence checks were made on the article page (PMC licence block) and on the Commons file metadata
 (`LicenseShortName`, `Artist`). Each figure's credit and licence are printed on the page that uses it.
+
+## v3 additions (each licence checked separately, 2026-12-22)
+
+| File | Source | Licence check | Use in v3 |
+|---|---|---|---|
+| `lin2021_PMC8404290_fig1.jpg`, `lin2021_PMC8404290_fig2.jpg`, `lin2021_PMC8404290_fig4.jpg` | Figs. 1, 2 and 4 of Lin Y, Xiang Y, Chen X, Wang H, Cao N, Xu X, Zhang Y, Wu Z. "Multiple root canals in the maxillary molar: an unusual case report", *BMC Oral Health* 2021;21:423 (doi:10.1186/s12903-021-01771-1, PMC8404290). Full-size figures from the publisher's figure server (static-content.springer.com). | **CC BY 4.0**, read from the article's PMC OAI record (`<license>` element, creativecommons.org/licenses/by/4.0). The article states that written consent for publication was obtained from the patient. Commercial reuse with attribution is allowed. | Page 1: Fig. 4 (CBCT axial, three levels). Page 2: Fig. 1a (pre-operative intraoral view), Fig. 2g (access cavity with six orifices). Page 3: Fig. 2a (working-length radiograph), Fig. 2i (post-obturation radiograph). Panels are cropped; "değiştirildi: kırpıldı" is printed in each credit. |
+| 3D model "Left maxillary first permanent molar (FDI 26)", Melbourne Dental School (Sketchfab user Ritasodontology), micro-CT (Bruker SkyScan) | Sketchfab model page and API (`license: CC Attribution`) | **CC BY 4.0** | v3 pages 1–3: the single specimen used in every 3D figure, DRR and section. |
+
+**Rejected after the licence check (not used):** Liu et al. *BMC Oral Health* 2024 (PMC11575010, CC BY-NC-ND);
+*Exp Ther Med* PMC9748712 (CC BY-NC-ND); *Iran Endod J* PMC10988639 (CC BY-NC-SA). NC and ND licences do not allow a
+commercial, modified atlas. The second Melbourne micro-CT molar (CC BY) was rejected for scientific reasons: its pulp
+space is partly calcified, so it could not be segmented reliably.

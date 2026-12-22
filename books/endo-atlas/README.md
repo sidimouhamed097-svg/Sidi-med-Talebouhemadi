@@ -108,3 +108,65 @@ v2 lessons:
   around it. The publisher's figure server (`static-content.springer.com`) serves the full-size figure of a
   CC BY article. Wikimedia's robot policy needs a contact in the User-Agent, so fetch only a few
   thumbnails, slowly.
+
+
+## v3 sample pages: one micro-CT specimen, realistic tissues
+
+The v3 redesign answers the owner's v2 feedback: keep the academic layout, the clinical photos, the sources and
+the staged system, but remove the plastic, pale look of the 3D figures. v1 and v2 stay as backups.
+
+- **PDF:** `build/Endodonti_Klinik_Atlasi_ornek_v3.pdf`, built from `build/atlas_v3.html`. Figures are in `figures/v3/`.
+- **One specimen for all three pages:** "Left maxillary first permanent molar (FDI 26)", Melbourne Dental School,
+  micro-CT (Bruker SkyScan), CC BY 4.0 (Sketchfab uid `f4bfb39e47bd45448a8a26a4a9a8bbb1`; the 82 MB GLB is not
+  committed; download it from Sketchfab).
+  - Its MB canal is a **single ribbon canal**, with no separate MB2 (two lumens for at most 0.2 mm).
+  - The MB and DB orifices share one buccal groove.
+  - It is scaled to the textbook mean length of 20.5 mm.
+- **Tissues (`tissue3.py`):**
+  - The outer surface, pulp and canals come from the micro-CT.
+  - Enamel, the DEJ, the CEJ and cementum are modelled from mean thicknesses, and the pages say so.
+  - Cut faces show translucent blue-grey enamel with Hunter–Schreger bands, ochre dentin with tubule streaks and
+    predentin, and wet red pulp.
+  - The vertex alpha carries the tissue code, which drives roughness, subsurface scattering, coat and bump.
+- **Colour:** the Khronos PBR Neutral view transform replaces AgX, which washed the colours out. The studio world is
+  dark with softbox bands.
+- **Instruments (`mat_metal3`):** anisotropic brushed stainless steel, NiTi and tungsten carbide.
+- **Stage change (pages 2–3):** in every 3D step, the tissue removed *in that step* is a cyan Fresnel "ghost". Its
+  volume, computed from the specimen, is printed as a mm³ badge. Page 3 starts from page 2's access cavity
+  (`u26_as_l36.py … access_sdf.npz`), and the file's coronal path is chosen so that it leaves through the access
+  opening.
+- **Real clinical images:**
+  - Lin et al. 2021 (CC BY 4.0, patient consent stated): Figs 1a, 2a, 2g, 2i and 4.
+  - Kept from v2: the micro-CT figures (Soltaninejad 2025; Sivas Yılmaz 2026) and the Commons photo.
+  - Each licence was checked separately; see `sources/licensed/ATTRIBUTION.md`, which also lists the NC/ND sources
+    that were rejected.
+
+Rebuild:
+
+```bash
+S=<scratch dir>; B=books/endo-atlas/scripts
+bvenv/bin/python $B/mel_merge.py f4bfb39e….glb $S/mel26.npz
+python $B/mel_vox.py $S/mel26.npz $S/mel26vox.npz 1.25 0 && python $B/mel_pulp.py $S/mel26vox.npz $S/mel26sp.npz 5
+python $B/prep_mel26.py $S/mel26sp.npz $S/atlas06 && python $B/relabel_mel26.py $S/atlas06
+bvenv/bin/python $B/render3_p1.py $S/atlas06 $S/v3/p1 --samples 96
+bvenv/bin/python $B/render3_p2.py $S/atlas06 $S/v3/p2 --samples 96           # also writes access_sdf.npz
+python $B/u26_as_l36.py $S/atlas06 $S/l36u $S/v3/p2/access_sdf.npz            # page-3 canal model (opened tooth)
+V3_ATLAS=$S/atlas06 bvenv/bin/python $B/render3_p3.py $S/l36u $S/v3/p3 --samples 96
+bvenv/bin/python $B/render3_tools.py $S/v3/tools --samples 48
+python3 $B/build_pages3.py $S/v3 books/endo-atlas
+NODE_PATH=$(npm root -g) node $B/build_pdf.mjs books/endo-atlas/build/atlas_v3.html \
+  books/endo-atlas/build/Endodonti_Klinik_Atlasi_ornek_v3.pdf
+```
+
+v3 lessons:
+
+- **Pale or plastic look.** It came from three things: AgX's desaturation, a strong coat or specular veil on flat
+  cut faces, and grey "cusp" tints. The fix was PBR Neutral, a low coat on cut faces, and a warmer enamel white.
+- **Data checks.**
+  - Name the canals *below* the furcation; above it, the canals merge.
+  - Fix mesial by chirality and check it against the bucco-lingual root width.
+  - Voxelise micro-CT surfaces without dilation, or thin canals close up.
+- **SDF islands.** Stray 3D islands of a cutter SDF make pits in the surface. Keep only the main connected component
+  of `S < 0`, and rebuild the 2D outline distance from the main piece.
+- **Ribbon canals in cross-section.** A round file leaves about half of the ribbon wall untouched at the coronal
+  level (`v3p3_s5.json` → `untouched_wall`). This is the teaching point of page 3.

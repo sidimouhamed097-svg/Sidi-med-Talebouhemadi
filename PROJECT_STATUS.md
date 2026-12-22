@@ -180,7 +180,7 @@ Reference episode scripts to copy and adapt:
 
 | Book | Folder | Status |
 |---|---|---|
-| ENDODONTİ KLİNİK ATLASI (Turkish, A4; authors Dt. Sidi Mohamed Taleb Bouhemadi, Dt. Muaz Alhomsi) | `books/endo-atlas/` | v2 sample pages (Ch. 1 anatomy, Ch. 5 access, Ch. 8 shaping) sent: `build/Endodonti_Klinik_Atlasi_ornek_v2.pdf`, ≥300 dpi, with Blender Cycles renders, to-scale instruments, simulated radiographs and licensed real micro-CT and clinical photos (`sources/licensed/ATTRIBUTION.md`). v1 is kept as backup. Waiting for the owner's approval; the whole book is not produced before it. |
+| ENDODONTİ KLİNİK ATLASI (Turkish, A4; authors Dt. Sidi Mohamed Taleb Bouhemadi, Dt. Muaz Alhomsi) | `books/endo-atlas/` | v3 sample pages (Ch. 1 anatomy, Ch. 5 access, Ch. 8 shaping): `build/Endodonti_Klinik_Atlasi_ornek_v3.pdf`. One real micro-CT specimen (Melbourne Dental School, CC BY 4.0) for all 3D figures, realistic tissue shading (`tissue3.py`), brushed-metal instruments, cyan removed-tissue ghosts with mm³ per step, more and larger licensed clinical images (Lin et al. 2021, CC BY 4.0), each licence verified (`sources/licensed/ATTRIBUTION.md`). v1 and v2 are kept as backups. Waiting for the owner's approval; the whole book is not produced before it. |
 
 ## Episodes
 
