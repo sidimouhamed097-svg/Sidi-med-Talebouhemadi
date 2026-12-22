@@ -104,8 +104,10 @@ def to_mesh(name, vol, origin, step, colfn=None, smooth=1.0, level=0.5):
         p.use_smooth = True
     if colfn is not None:
         c = np.clip(colfn(verts), 0, 1)
+        if c.shape[1] == 3:  # RGB, or RGBA (alpha carries a per-vertex gloss for mat_surface)
+            c = np.concatenate([c, np.ones((len(c), 1))], 1)
         a = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
-        a.data.foreach_set("color", np.concatenate([c, np.ones((len(c), 1))], 1).ravel().astype(np.float32))
+        a.data.foreach_set("color", c.ravel().astype(np.float32))
     return me
 
 
@@ -151,6 +153,8 @@ def sdf_mesh(name, sdf, origin, step, colfn=None, level=0.0):
         p.use_smooth = True
     if colfn is not None:
         c = np.clip(colfn(verts), 0, 1)
+        if c.shape[1] == 3:  # RGB, or RGBA (alpha carries a per-vertex gloss for mat_surface)
+            c = np.concatenate([c, np.ones((len(c), 1))], 1)
         a = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
-        a.data.foreach_set("color", np.concatenate([c, np.ones((len(c), 1))], 1).ravel().astype(np.float32))
+        a.data.foreach_set("color", c.ravel().astype(np.float32))
     return me
