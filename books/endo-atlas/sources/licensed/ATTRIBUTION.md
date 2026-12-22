@@ -20,3 +20,19 @@ Licence checks were made on the article page (PMC licence block) and on the Comm
 *Exp Ther Med* PMC9748712 (CC BY-NC-ND); *Iran Endod J* PMC10988639 (CC BY-NC-SA). NC and ND licences do not allow a
 commercial, modified atlas. The second Melbourne micro-CT molar (CC BY) was rejected for scientific reasons: its pulp
 space is partly calcified, so it could not be segmented reliably.
+
+## Book, Chapter 1 (batch 1) additions
+
+Each licence was read from the article's PMC OAI record (`<license>`: Creative Commons Attribution 4.0). Figures were fetched from the publisher's figure server (static-content.springer.com). Only CC BY 4.0 was accepted; NC/ND figures were rejected (e.g. PMC11549781, PMC11954236, PMC11562787 are CC BY-NC-ND and are not used).
+
+| File | Source | Licence | Use |
+|---|---|---|---|
+| `tang2023_PMC9996864_fig3.png` | Fig. 3 of Tang Y et al. "A micro-computed tomographic analysis of the root canal systems in the permanent mandibular incisors in a Chinese population." *BMC Oral Health* 2023;23:129 (doi:10.1186/s12903-023-02830-5, PMC9996864) | **CC BY 4.0**; commercial reuse with attribution allowed | 1.5-G (mikro-BT, mandibular kesici konfigürasyonları) |
+| `zhang2020_PMC7488035_fig3.png` | Fig. 3 of Zhang M et al. "Mandibular first premolar with five root canals: a case report." *BMC Oral Health* 2020;20:253 (doi:10.1186/s12903-020-01241-0, PMC7488035) | **CC BY 4.0**; commercial reuse with attribution allowed | 1.6-G (beş kanallı premolar, KIBT 3B) |
+| `ji2017_PMC5708093_fig1.gif` | Fig. 1 of Ji Y et al. "Could cone-beam computed tomography demonstrate the lateral accessory canals?" *BMC Oral Health* 2017;17:142 (doi:10.1186/s12903-017-0430-1, PMC5708093) | **CC BY 4.0**; commercial reuse with attribution allowed | 1.2-C (şeffaflaştırılmış diş, Vertucci I–V) |
+| `ji2017_PMC5708093_fig4.gif` | Fig. 4 of Ji Y et al. "Could cone-beam computed tomography demonstrate the lateral accessory canals?" *BMC Oral Health* 2017;17:142 (doi:10.1186/s12903-017-0430-1, PMC5708093) | **CC BY 4.0**; commercial reuse with attribution allowed | 1.3-C (apikal delta) |
+| `saber2023_PMC10105946_fig4.png, saber2023_PMC10105946_fig6.png` | Fig. 4, 6 of Saber SM et al. "Root and canal morphology of mandibular second molars in an Egyptian subpopulation: a cone-beam computed tomography study." *BMC Oral Health* 2023;23:217 (doi:10.1186/s12903-023-02939-7, PMC10105946) | **CC BY 4.0**; commercial reuse with attribution allowed | 1.8 için ayrıldı (radix, C-şekilli; KIBT) |
+| `gomez2021_PMC8411505_fig4.jpg` | Fig. 4 of Gomez F et al. "Root canal morphology and variations in mandibular second molars: an in vivo cone-beam computed tomography analysis." *BMC Oral Health* 2021;21:424 (doi:10.1186/s12903-021-01787-7, PMC8411505) | **CC BY 4.0**; commercial reuse with attribution allowed | 1.8 için ayrıldı (C-şekilli kanal, KIBT aksiyal) |
+| `jiandong2022_PMC9380356_fig1.jpg, jiandong2022_PMC9380356_fig3.jpg` | Fig. 1, 3 of Jiandong B et al. "Generalized pulp canal obliteration in a patient on long-term glucocorticoids: a case report and literature review." *BMC Oral Health* 2022;22:352 (doi:10.1186/s12903-022-02387-9, PMC9380356) | **CC BY 4.0**; commercial reuse with attribution allowed | 1.9 için ayrıldı (pulpa kanal obliterasyonu) |
+
+Micro-CT specimens of the chapter (Melbourne Dental School, Sketchfab user Ritasodontology, CC BY 4.0): permanent central upper incisor `4db3d1aadbbd48578accb10324ebce4d`, right lower canine `71a97a793adc4656b86b690969a5842a`, human lower left first premolar `7e325316ef424bc6b71ee680528b6eeb`; molar with large cavity `2b1352afd8984716bf06497058e0846d` (for 1.9). The per-figure archive of the printed batch is `build/ch1_licences.json` and Ek A of the PDF.
