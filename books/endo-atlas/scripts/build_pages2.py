@@ -201,13 +201,33 @@ for deg, cap in ((0, "Ortoradyal"), (20, "20° mezyal açı")):
     drrs.append(fig(f"p1_drr{deg}.jpg", sz, [], wmm, extra=scalebar(sz[0], sz[1], 48, 2, pos=(0.1, 0.06), print_w_mm=wmm),
                     tag=f"<figcaption>{cap}</figcaption>"))
 
+# E · real micro-CT (Soltaninejad et al. 2025, CC BY 4.0): pre-instrumentation column only
+LIC = os.path.join(BOOK, "sources", "licensed")
+mct = Image.open(f"{LIC}/microct_mb_root_PMC11987477_fig2.png").convert("L")
+boxes = [(150, 200, 380, 560), (150, 600, 380, 920), (150, 990, 380, 1230)]
+tiles = [mct.crop(b) for b in boxes]
+strip = Image.new("L", (sum(t.width for t in tiles) + 40, max(t.height for t in tiles)), 0)
+x = 0
+for t in tiles:
+    strip.paste(t, (x, (strip.height - t.height) // 2))
+    x += t.width + 20
+WE = 58
+sz = write(strip.convert("RGB"), "p1_microct.jpg", print_w_mm=WE)
+fsE = 7 * 0.3528 / WE * sz[0]
+extraE = "".join(f'<text x="{x0 + 115:.0f}" y="{sz[1] - fsE * 0.4:.0f}" class="lvl" font-size="{fsE:.0f}" text-anchor="middle">{t}</text>'
+                 for x0, t in ((0, "koronal"), (250, "orta"), (500, "apikal")))
+f_mct = fig("p1_microct.jpg", sz, [("MB1", (108, 125), "L"), ("MB2", (111, 241), "L"), ("İstmus", (361, 175), "R")], WE, 7, extra=extraE, style="width:58mm",
+            tag="<figcaption>Preparasyon öncesi eksenel kesitler · Soltaninejad ve ark. 2025, CC BY 4.0</figcaption>")
+
 body1 = f"""
  <div class="p1">
   <div class="r1">{f_hero}{f_mes}</div>
   <div class="r2">
-   <div class="grp g3"><div class="gh"><b>C</b> Kök kesitleri · okluzalden <span>M mezyal · B bukkal</span></div><div class="row">{"".join(secs)}</div></div>
-   <div class="grp g2"><div class="gh"><b>D</b> Radyografik izdüşüm <span>simülasyon</span></div><div class="row">{"".join(drrs)}</div></div>
+   <div class="grp g3"><div class="gh"><b>C</b> Kök kesitleri · okluzalden <span>3B modelden sanal kesit · M mezyal · B bukkal</span></div><div class="row">{"".join(secs)}</div></div>
+   <div class="grp ge"><div class="gh"><b>D</b> Gerçek mikro-BT · MB kökü <span>ekstrakte diş</span></div>{f_mct}</div>
   </div>
+  <div class="r3">
+   <div class="grp g2"><div class="gh"><b>E</b> Radyografik izdüşüm <span>3B modelden simülasyon</span></div><div class="row">{"".join(drrs)}</div></div>
   <div class="facts">
    <div class="stat"><div class="num">%57</div><div>MB kökünde ikinci kanal<br/>(<b>MB2</b>) sıklığı<br/><span class="src">Cleghorn ve ark. 2006, ağırlıklı ortalama</span></div></div>
    <ul class="keys">
@@ -217,10 +237,11 @@ body1 = f"""
    </ul>
    <div class="tip"><div class="tt">Klinik ipucu</div>Ortoradyal filmde MB1 ve MB2 üst üste düşer. Tüp mezyale açılandığında palatinal kanal (MB2) <b>mezyale</b> kayar (SLOB kuralı).</div>
   </div>
+  </div>
  </div>"""
 pages.append(page(1, "1", "BÖLÜM 1 · KÖK KANAL ANATOMİSİ", "Maksiller birinci molar: kanal sistemi", body1,
                   "Vertucci FJ. Oral Surg Oral Med Oral Pathol 1984;58:589–599 · Cleghorn BM, Christie WH, Dong CCS. J Endod 2006;32:813–821 · Richards AG. J Tenn State Dent Assoc 1953;33:263–268 (bukkal obje kuralı) · AAE Glossary of Endodontic Terms, 10. baskı, 2020.",
-                  "3B model: “Maxillary First Molar with Two Root Canals”, University of Dundee, CC BY 4.0. A–C: Blender Cycles ile 3B render; D: aynı modelden hesaplanmış simülasyon radyografi. Hiçbiri hasta görüntüsü değildir."))
+                  "3B model: “Maxillary First Molar with Two Root Canals”, University of Dundee, CC BY 4.0. A–C: Blender Cycles ile 3B render; E: aynı modelden hesaplanmış simülasyon radyografi. D: Soltaninejad F ve ark. BMC Oral Health 2025;25:529, Şekil 2'den kırpılmıştır (doi:10.1186/s12903-025-05929-z), CC BY 4.0."))
 
 # ------------------------------------------------------------------ page 2
 p2 = os.path.join(R, "p2")
@@ -263,26 +284,28 @@ for i, (nm, t, cap) in enumerate(steps2, 1):
                  f'{fig(nm + ".jpg", sz, lbs, WC, 7.5, extra=extra)}<p>{cap}</p></div>')
 
 At = anchors(f"{T}/v2_tools_access.json")
-st_ = write(on_plate(f"{T}/v2_tools_access.png"), "tools_access.jpg", print_w_mm=128)
+st_ = write(on_plate(f"{T}/v2_tools_access.png"), "tools_access.jpg", print_w_mm=129)
 jt = json.load(open(f"{T}/v2_tools_access.json"))
 lbt = [("ISO 014 rond frez · Ø 1,4 mm", At["rb_head"], "L"), ("Güvenli uçlu konik frez · kesmeyen uç", At["sb_tip"], "L"),
        ("DG-16 tipi endodontik sond", At["ex_tip"], "L")]
 f_tools = fig("tools_access.jpg", st_, lbt, 128, 7.5, extra=scalebar(st_[0], st_[1], jt["px_per_mm"], 5, pos=(0.84, 0.9), print_w_mm=128))
 
+ph = Image.open(f"{LIC}/clinical_access_upper_molar_commons.jpg").convert("RGB")
+ph = ph.crop((180, 40, 900, 600))  # mirror view of the access cavity
+WPH = 56
+szp = write(ph, "p2_clinical.jpg", print_w_mm=WPH)
+f_ph = fig("p2_clinical.jpg", szp, [], WPH, tag='<figcaption>Rubber dam altında, ayna görüntüsü<br/>GiulioArnaboldi / Wikimedia Commons, CC BY-SA 4.0</figcaption>')
+
 body2 = f"""
  <div class="steps s6">{"".join(cells)}</div>
- <div class="band">
+ <div class="rules"><b>Krasner &amp; Rankow (2004):</b> taban MSB hizasında ve merkezde · taban duvarlardan koyu · girişler taban–duvar köşelerinde <span>Tabanı oymayın</span></div>
+ <div class="band b2">
+  <div class="tl"><div class="gh"><b>Klinik görünüm</b> <span>gerçek hasta fotoğrafı</span></div>{f_ph}</div>
   <div class="tl"><div class="gh"><b>Aletler</b> <span>gerçek ölçekte modellenmiştir</span></div>{f_tools}</div>
-  <div class="laws"><div class="tt">Krasner &amp; Rankow (2004)</div>
-   <ol><li><b>Merkezilik:</b> taban, MSB hizasında diş merkezinde</li>
-   <li><b>MSB:</b> odanın yeri için en tutarlı referans</li>
-   <li><b>Renk:</b> taban duvarlardan koyu</li>
-   <li><b>Girişler:</b> taban-duvar birleşim köşelerinde</li></ol>
-   <div class="warn">Tabanı oymayın · tavan artığı bırakmayın</div></div>
  </div>"""
 pages.append(page(2, "5", "BÖLÜM 5 · GİRİŞ KAVİTESİ", "Maksiller birinci molar: giriş kavitesi", body2,
                   "Krasner P, Rankow HJ. J Endod 2004;30:5–16 · Patel S, Rhodes J. Br Dent J 2007;203:133–140 · AAE. Endodontics: Colleagues for Excellence — Access Opening and Canal Location, 2010.",
-                  "3B model: University of Dundee, CC BY 4.0; kavite aşamaları modelden hesaplanmıştır. Frez ve sond katalog ölçülerine göre modellenmiştir. Görseller 3B render, hasta görüntüsü değildir."))
+                  "3B model: University of Dundee, CC BY 4.0; kavite aşamaları modelden hesaplanmıştır. Frez ve sond katalog ölçülerine göre modellenmiştir. 1–6 ve aletler 3B render; yalnızca “Klinik görünüm” gerçek hasta fotoğrafıdır (CC BY-SA 4.0, kırpılmıştır)."))
 
 # ------------------------------------------------------------------ page 3
 p3 = os.path.join(R, "p3")
@@ -345,6 +368,15 @@ sz = write(ghost3("v2p3_s6"), "p3_s6.jpg", print_w_mm=WP)
 cells.append(cell(6, "Hata: transportasyon", "Düz eğe eğriliği düzeltir: dış duvarda zip",
                   fig("p3_s6.jpg", sz, [("Orijinal foramen", A["foramen"], "R")], WP, 7.5), bad=True))
 
+mc = Image.open(f"{LIC}/microct_shaping_PMC13320086_fig1.png").convert("RGB").crop((20, 1726, 580, 2490))
+WM = 31
+szm = write(mc, "p3_microct.jpg", print_w_mm=WM)
+fsm = 6.8 * 0.3528 / WM * szm[0]
+extraM = "".join(f'<text x="{szm[0] - fsm * 0.3:.0f}" y="{y:.0f}" class="lvd" font-size="{fsm:.0f}" text-anchor="end">{t}</text>'
+                 for y, t in ((60, "F"), (360, "5"), (524, "3"), (692, "1 mm")))
+f_mc = fig("p3_microct.jpg", szm, [], WM, extra=extraM, dark=False, style="width:31mm",
+           tag='<figcaption><i class="dot g"></i>önce <i class="dot r"></i>sonra<br/>F furkasyon · apeksten mm<br/>Sivas Yılmaz ve ark. 2026<br/>CC BY 4.0</figcaption>')
+
 Ah = anchors(f"{T}/v2_tools_shape.json")
 jt = json.load(open(f"{T}/v2_tools_shape.json"))
 st_ = write(on_plate(f"{T}/v2_tools_shape.png"), "tools_shape.jpg", print_w_mm=128)
@@ -356,12 +388,11 @@ body3 = f"""
  <div class="steps s6">{"".join(cells)}</div>
  <div class="band">
   <div class="tl"><div class="gh"><b>Aletler</b> <span>ISO 3630-1 ölçülerinde: uç Ø (mm) = numara/100 · tutamak rengi = numara</span></div>{f_tools}</div>
-  <div class="laws"><div class="lg"><i style="background:#a80e14"></i>orijinal kanal</div><div class="lg"><i style="background:#165cdc"></i>prepare edilmiş kanal</div>
-   <div class="tt" style="margin-top:2mm">Sıra</div><div>Koronalden apikale (crown-down): önce koronal genişletme, sonra ÇB, kayma yolu ve şekillendirme.</div></div>
+  <div class="tl"><div class="gh"><b>Gerçek mikro-BT</b> <span>MB kökü</span></div>{f_mc}</div>
  </div>"""
 pages.append(page(3, "8", "BÖLÜM 8 · KANAL ŞEKİLLENDİRME", "Mandibular molar mezyobukkal kanal: şekillendirme", body3,
                   "Schilder H. Dent Clin North Am 1974;18:269–296 · Weine FS, Kelly RF, Lio PJ. J Endod 1975;1:255–262 · Ricucci D, Langeland K. Int Endod J 1998;31:394–409 · Peters OA. J Endod 2004;30:559–567 · ISO 3630-1:2019.",
-                  "3B model: GIDPTD, Universitat de València (Folguera, Melo, Llena, Forner), CC BY 4.0. 2: modelden hesaplanmış simülasyon radyografi; 5: 3B modelden sanal kesit. Görseller hasta görüntüsü değildir."))
+                  "3B model: GIDPTD, Universitat de València (Folguera, Melo, Llena, Forner), CC BY 4.0. 2: modelden hesaplanmış simülasyon radyografi; 5: 3B modelden sanal kesit. 1–6 hasta görüntüsü değildir; “Gerçek mikro-BT” ekstrakte dişten (Sivas Yılmaz ve ark. Odontology 2026;114:1769, Şekil 1B'den kırpılmıştır, CC BY 4.0)."))
 
 FONTS = "../../../public/fonts"
 
@@ -405,7 +436,17 @@ figcaption b,.gh b{color:#a8312a;font-weight:700}
 .r1{display:grid;grid-template-columns:104fr 80fr;gap:5mm;flex:1;min-height:0}
 .r1 .f{display:flex;flex-direction:column;min-height:0}
 .r1 .im{flex:1;min-height:0;aspect-ratio:auto!important}
-.r2{display:grid;grid-template-columns:117fr 69fr;gap:4mm}
+.r2{display:grid;grid-template-columns:1fr 58mm;gap:5mm;align-items:start}
+.r3{display:grid;grid-template-columns:70mm 1fr;gap:5mm;align-items:center}
+.r3 .facts{grid-template-columns:1fr;gap:2.4mm}
+.lc{display:flex;flex-direction:column;gap:2.4mm}
+.ge .f{width:100%}
+.rules{font-size:7.4pt;margin-top:2.6mm;background:#f2f4f7;border-radius:1.2mm;padding:1.6mm 2.4mm}
+.rules b{color:#14283d} .rules span{color:#a8312a;font-weight:500;margin-left:2mm}
+.band.b2{grid-template-columns:56mm 1fr}
+.lvd{font-family:Inter;font-weight:700;fill:#14283d}
+figcaption .dot{display:inline-block;width:2.4mm;height:2.4mm;border-radius:50%;vertical-align:-.3mm;margin:0 .8mm 0 0}
+.dot.g{background:#2fc23a} .dot.r{background:#e0231d}
 .row{display:flex;gap:2.2mm;align-items:flex-end}
 .row .f{flex:1}
 .g2 .row .f:first-child{flex:30} .g2 .row .f:last-child{flex:37}

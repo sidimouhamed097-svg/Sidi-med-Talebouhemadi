@@ -180,7 +180,7 @@ Reference episode scripts to copy and adapt:
 
 | Book | Folder | Status |
 |---|---|---|
-| Endodonti Görsel Klinik Atlası (Turkish, A4, 15 chapters) | `books/endo-atlas/` | 3 sample pages (Ch. 1 anatomy, Ch. 5 access, Ch. 8 preparation) waiting for the owner's design approval. See `books/endo-atlas/README.md`. |
+| ENDODONTİ KLİNİK ATLASI (Turkish, A4; authors Dt. Sidi Mohamed Taleb Bouhemadi, Dt. Muaz Alhomsi) | `books/endo-atlas/` | v2 sample pages (Ch. 1 anatomy, Ch. 5 access, Ch. 8 shaping) sent: `build/Endodonti_Klinik_Atlasi_ornek_v2.pdf`, ≥300 dpi, with Blender Cycles renders, to-scale instruments, simulated radiographs and licensed real micro-CT and clinical photos (`sources/licensed/ATTRIBUTION.md`). v1 is kept as backup. Waiting for the owner's approval; the whole book is not produced before it. |
 
 ## Episodes
 

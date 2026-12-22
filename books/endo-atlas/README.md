@@ -71,3 +71,40 @@ NODE_PATH=$(npm root -g) node books/endo-atlas/scripts/build_pdf.mjs \
   shape missed it. A translucent blue envelope reads as brown.
 - **Instruments:** a 21 mm hand file is 16 mm of blade plus about 5 mm of shank. Frame the
   whole file, from handle to apex.
+
+## v2 sample pages: ENDODONTİ KLİNİK ATLASI
+
+The v2 redesign follows the owner's feedback that v1 was academically good but not commercial quality.
+The v1 files are kept as the backup (`build/Endodonti_Atlasi_ornek.pdf`, `build_pages.py`, `render_p*.py`).
+
+- **Title and authors:** ENDODONTİ KLİNİK ATLASI · Dt. Sidi Mohamed Taleb Bouhemadi · Dt. Muaz Alhomsi
+- **PDF:** `build/Endodonti_Klinik_Atlasi_ornek_v2.pdf`, built from `build/atlas_v2.html`
+- **Figures:** `figures/v2/`. Each figure is written at its native resolution, and the build prints its
+  effective dpi at the printed size. All figures are at least 300 dpi; the lowest is 320.
+- **Licensed real images:** in `sources/licensed/`. Licences and credits are in `sources/licensed/ATTRIBUTION.md`.
+
+Rebuild:
+
+```bash
+S=<scratch dir>
+python books/endo-atlas/scripts/render2_p1.py $S/atlas05 $S/v2/p1   # u26: ghost views, sections, DRR
+python books/endo-atlas/scripts/render2_p2.py $S/atlas05 $S/v2/p2   # access steps with bur/explorer models
+python books/endo-atlas/scripts/render2_p3.py $S/l36 $S/v2/p3       # shaping: ghost close-ups, WL DRR, sections
+python books/endo-atlas/scripts/render2_tools.py $S/v2/tools          # instruments to scale
+python3 books/endo-atlas/scripts/build_pages2.py $S/v2 books/endo-atlas
+NODE_PATH=$(npm root -g) node books/endo-atlas/scripts/build_pdf.mjs \
+  books/endo-atlas/build/atlas_v2.html books/endo-atlas/build/Endodonti_Klinik_Atlasi_ornek_v2.pdf
+```
+
+v2 lessons:
+
+- **Ghost views.** A refractive "cleared" tooth goes black on a dark plate, and a light-box version
+  hides the canals. Render two passes from the same camera, the tooth surface and the dyed canal space,
+  and blend the tooth over the canal at about 30 % in the build. Use a third pass for instruments,
+  because a file inside the canal mesh is otherwise invisible.
+- **Simulated radiographs (`drr.py`).** These are a Beer–Lambert projection with a sensor look. Two
+  unsharp masks, at 1.2 mm and 0.35 mm, make the canals readable. They are always labelled as simulations.
+- **Real images.** PMC article pages may answer automated clients with reCAPTCHA, so do not try to get
+  around it. The publisher's figure server (`static-content.springer.com`) serves the full-size figure of a
+  CC BY article. Wikimedia's robot policy needs a contact in the User-Agent, so fetch only a few
+  thumbnails, slowly.
