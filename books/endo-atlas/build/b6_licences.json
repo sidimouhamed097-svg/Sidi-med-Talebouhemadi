@@ -1,0 +1,551 @@
+[
+ {
+  "figure": "1.1-A",
+  "page": "1.1",
+  "type": "MCT",
+  "file": "c1_11_bl.jpg",
+  "source": "Örnek: Maksiller santral kesici (11), Melbourne Dental School mikro-BT modeli (Sketchfab 4db3d1aa…), CC BY 4.0; yeniden işlendi: dokular ayrıldı, kesit ve render bu atlas için üretildi.",
+  "licence": "CC BY 4.0",
+  "change": "yeniden render"
+ },
+ {
+  "figure": "1.1-B",
+  "page": "1.1",
+  "type": "MCT",
+  "file": "c1_11_xs1–3.jpg",
+  "source": "Örnek: Maksiller santral kesici (11), Melbourne Dental School mikro-BT modeli (Sketchfab 4db3d1aa…), CC BY 4.0; yeniden işlendi: dokular ayrıldı, kesit ve render bu atlas için üretildi.",
+  "licence": "CC BY 4.0",
+  "change": "yeniden render"
+ },
+ {
+  "figure": "1.2-C",
+  "page": "1.2",
+  "type": "KLN",
+  "file": "ji2017_PMC5708093_fig1.gif",
+  "source": "Ji ve ark. 2017, BMC Oral Health 2017;17:142, Şekil 1. doi:10.1186/s12903-017-0430-1 · CC BY 4.0 · değiştirildi: değiştirilmedi.",
+  "licence": "CC BY 4.0",
+  "change": "yok"
+ },
+ {
+  "figure": "1.3-A",
+  "page": "1.3",
+  "type": "MCT",
+  "file": "c1_11/43/34_apex.jpg",
+  "source": "Melbourne Dental School mikro-BT modelleri (11, 43, 34), CC BY 4.0",
+  "licence": "CC BY 4.0",
+  "change": "yeniden render"
+ },
+ {
+  "figure": "1.3-C",
+  "page": "1.3",
+  "type": "KLN",
+  "file": "ji2017_PMC5708093_fig4.gif",
+  "source": "Ji ve ark. 2017, BMC Oral Health 2017;17:142, Şekil 4. doi:10.1186/s12903-017-0430-1 · CC BY 4.0 · değiştirildi: değiştirilmedi.",
+  "licence": "CC BY 4.0",
+  "change": "yok"
+ },
+ {
+  "figure": "1.4-A–D",
+  "page": "1.4",
+  "type": "MCT",
+  "file": "c1_11_gL/gP/md/bl.jpg",
+  "source": "Örnek: Maksiller santral kesici (11), Melbourne Dental School mikro-BT modeli (Sketchfab 4db3d1aa…), CC BY 4.0; yeniden işlendi: dokular ayrıldı, kesit ve render bu atlas için üretildi.",
+  "licence": "CC BY 4.0",
+  "change": "yeniden render"
+ },
+ {
+  "figure": "1.4-F",
+  "page": "1.4",
+  "type": "SIM",
+  "file": "c1_11_drr.jpg",
+  "source": "Simülasyon: Örnek: Maksiller santral kesici (11), Melbourne Dental School mikro-BT modeli (Sketchfab 4db3d1aa…), CC BY 4.0; yeniden işlendi: dokular ayrıldı, kesit ve render bu atlas için üretildi.",
+  "licence": "CC BY 4.0 (kaynak model)",
+  "change": "hesaplandı"
+ },
+ {
+  "figure": "1.5-A–D",
+  "page": "1.5",
+  "type": "MCT",
+  "file": "c1_43_gL/gP/md/bl.jpg",
+  "source": "Örnek: Mandibular kanin (43), Melbourne Dental School mikro-BT modeli (Sketchfab 71a97a79…), CC BY 4.0; yeniden işlendi: dokular ayrıldı, kesit ve render bu atlas için üretildi.",
+  "licence": "CC BY 4.0",
+  "change": "yeniden render"
+ },
+ {
+  "figure": "1.5-F",
+  "page": "1.5",
+  "type": "SIM",
+  "file": "c1_43_drr.jpg",
+  "source": "Simülasyon: Örnek: Mandibular kanin (43), Melbourne Dental School mikro-BT modeli (Sketchfab 71a97a79…), CC BY 4.0; yeniden işlendi: dokular ayrıldı, kesit ve render bu atlas için üretildi.",
+  "licence": "CC BY 4.0 (kaynak model)",
+  "change": "hesaplandı"
+ },
+ {
+  "figure": "1.5-G",
+  "page": "1.5",
+  "type": "KLN",
+  "file": "tang2023_PMC9996864_fig3.png",
+  "source": "Tang ve ark. 2023, BMC Oral Health 2023;23:129, Şekil 3. doi:10.1186/s12903-023-02830-5 · CC BY 4.0 · değiştirildi: değiştirilmedi.",
+  "licence": "CC BY 4.0",
+  "change": "yok"
+ },
+ {
+  "figure": "1.6-A–D",
+  "page": "1.6",
+  "type": "MCT",
+  "file": "c1_34_gL/gP/md/bl.jpg",
+  "source": "Örnek: Mandibular birinci premolar (34), Melbourne Dental School mikro-BT modeli (Sketchfab 7e325316…), CC BY 4.0; yeniden işlendi: dokular ayrıldı, kesit ve render bu atlas için üretildi.",
+  "licence": "CC BY 4.0",
+  "change": "yeniden render"
+ },
+ {
+  "figure": "1.6-F",
+  "page": "1.6",
+  "type": "SIM",
+  "file": "c1_34_drr.jpg",
+  "source": "Simülasyon: Örnek: Mandibular birinci premolar (34), Melbourne Dental School mikro-BT modeli (Sketchfab 7e325316…), CC BY 4.0; yeniden işlendi: dokular ayrıldı, kesit ve render bu atlas için üretildi.",
+  "licence": "CC BY 4.0 (kaynak model)",
+  "change": "hesaplandı"
+ },
+ {
+  "figure": "1.6-G",
+  "page": "1.6",
+  "type": "KLN",
+  "file": "zhang2020_PMC7488035_fig3.png",
+  "source": "Zhang ve ark. 2020, BMC Oral Health 2020;20:253, Şekil 3. doi:10.1186/s12903-020-01241-0 · CC BY 4.0 · değiştirildi: değiştirilmedi.",
+  "licence": "CC BY 4.0",
+  "change": "yok"
+ },
+ {
+  "figure": "1.7-A,B",
+  "page": "1.7",
+  "type": "MCT",
+  "file": "c17_gh/xs1-3.jpg",
+  "source": "Örnek: maksiller birinci molar (26), Melbourne Dental School mikro-BT modeli (Sketchfab: Ritasodontology), CC BY 4.0; yeniden işlendi: dokular ayrıldı, kesit ve render bu atlas için üretildi; boy 20,5 mm’ye ölçeklendi.",
+  "licence": "CC BY 4.0",
+  "change": "yeniden render"
+ },
+ {
+  "figure": "1.7-C,D",
+  "page": "1.7",
+  "type": "SIM",
+  "file": "c17_drr0/20.jpg",
+  "source": "Simülasyon: Örnek: maksiller birinci molar (26), Melbourne Dental School mikro-BT modeli (Sketchfab: Ritasodontology), CC BY 4.0; yeniden işlendi: dokular ayrıldı, kesit ve render bu atlas için üretildi; boy 20,5 mm’ye ölçeklendi.",
+  "licence": "CC BY 4.0 (kaynak model)",
+  "change": "hesaplandı"
+ },
+ {
+  "figure": "1.7b-A,B",
+  "page": "1.7",
+  "type": "MCT",
+  "file": "c17_floor/dg16.jpg",
+  "source": "Örnek: maksiller birinci molar (26), Melbourne Dental School mikro-BT modeli (Sketchfab: Ritasodontology), CC BY 4.0; yeniden işlendi: dokular ayrıldı, kesit ve render bu atlas için üretildi; boy 20,5 mm’ye ölçeklendi. Sond: katalog ölçülerine göre modellendi.",
+  "licence": "CC BY 4.0",
+  "change": "yeniden render"
+ },
+ {
+  "figure": "c17_lin_access.jpg",
+  "page": "1.7",
+  "type": "KLN",
+  "file": "lin2021_PMC8404290_fig2.jpg",
+  "source": "Lin ve ark. 2021, BMC Oral Health 2021;21:423, Şekil 2g. doi:10.1186/s12903-021-01771-1 · CC BY 4.0 · değiştirildi: kırpıldı.",
+  "licence": "CC BY 4.0",
+  "change": "kırpma"
+ },
+ {
+  "figure": "c17_lin_cbct.jpg",
+  "page": "1.7",
+  "type": "KLN",
+  "file": "lin2021_PMC8404290_fig4.jpg",
+  "source": "Lin ve ark. 2021, BMC Oral Health 2021;21:423, Şekil 4. doi:10.1186/s12903-021-01771-1 · CC BY 4.0 · değiştirildi: değiştirilmedi.",
+  "licence": "CC BY 4.0",
+  "change": "yok"
+ },
+ {
+  "figure": "c18_saber4.jpg",
+  "page": "1.8",
+  "type": "KLN",
+  "file": "saber2023_PMC10105946_fig4.png",
+  "source": "Saber ve ark. 2023, BMC Oral Health 2023;23:217, Şekil 4. doi:10.1186/s12903-023-02939-7 · CC BY 4.0 · değiştirildi: değiştirilmedi.",
+  "licence": "CC BY 4.0",
+  "change": "yok"
+ },
+ {
+  "figure": "c18_saber6.jpg",
+  "page": "1.8",
+  "type": "KLN",
+  "file": "saber2023_PMC10105946_fig6.png",
+  "source": "Saber ve ark. 2023, BMC Oral Health 2023;23:217, Şekil 6. doi:10.1186/s12903-023-02939-7 · CC BY 4.0 · değiştirildi: değiştirilmedi.",
+  "licence": "CC BY 4.0",
+  "change": "yok"
+ },
+ {
+  "figure": "c18_gomez4.jpg",
+  "page": "1.8",
+  "type": "KLN",
+  "file": "gomez2021_PMC8411505_fig4.jpg",
+  "source": "Gomez ve ark. 2021, BMC Oral Health 2021;21:424, Şekil 4. doi:10.1186/s12903-021-01787-7 · CC BY 4.0 · değiştirildi: değiştirilmedi.",
+  "licence": "CC BY 4.0",
+  "change": "yok"
+ },
+ {
+  "figure": "1.9-A",
+  "page": "1.9",
+  "type": "MCT",
+  "file": "c19_0.jpg",
+  "source": "Örnek: maksiller birinci molar (26), Melbourne Dental School mikro-BT modeli (Sketchfab: Ritasodontology), CC BY 4.0; yeniden işlendi: dokular ayrıldı, kesit ve render bu atlas için üretildi; boy 20,5 mm’ye ölçeklendi.",
+  "licence": "CC BY 4.0",
+  "change": "yeniden render"
+ },
+ {
+  "figure": "1.9-B,C,E",
+  "page": "1.9",
+  "type": "SIM",
+  "file": "c19_1/2.jpg, c19_drr.jpg",
+  "source": "Simülasyon (pulpa alanı hesapla daraltıldı): Örnek: maksiller birinci molar (26), Melbourne Dental School mikro-BT modeli (Sketchfab: Ritasodontology), CC BY 4.0; yeniden işlendi: dokular ayrıldı, kesit ve render bu atlas için üretildi; boy 20,5 mm’ye ölçeklendi.",
+  "licence": "CC BY 4.0 (kaynak model)",
+  "change": "hesaplandı"
+ },
+ {
+  "figure": "c19_jia3.jpg",
+  "page": "1.9",
+  "type": "KLN",
+  "file": "jiandong2022_PMC9380356_fig3.jpg",
+  "source": "Jiandong ve ark. 2022, BMC Oral Health 2022;22:352, Şekil 3. doi:10.1186/s12903-022-02387-9 · CC BY 4.0 · değiştirildi: değiştirilmedi.",
+  "licence": "CC BY 4.0",
+  "change": "yok"
+ },
+ {
+  "figure": "c19_jia1.jpg",
+  "page": "1.9",
+  "type": "KLN",
+  "file": "jiandong2022_PMC9380356_fig1.jpg",
+  "source": "Jiandong ve ark. 2022, BMC Oral Health 2022;22:352, Şekil 1. doi:10.1186/s12903-022-02387-9 · CC BY 4.0 · değiştirildi: değiştirilmedi.",
+  "licence": "CC BY 4.0",
+  "change": "yok"
+ },
+ {
+  "figure": "2.1-A",
+  "page": "2.1",
+  "type": "3B",
+  "file": "c2_bite.jpg",
+  "source": "Örnek: maksiller birinci molar (26), Melbourne Dental School mikro-BT modeli (Sketchfab: Ritasodontology), CC BY 4.0; yeniden işlendi: dokular ayrıldı, kesit ve render bu atlas için üretildi; boy 20,5 mm’ye ölçeklendi. Isırma çubuğu bu atlas için modellendi.",
+  "licence": "CC BY 4.0 (diş modeli)",
+  "change": "yeniden render"
+ },
+ {
+  "figure": "2.1-B",
+  "page": "2.1",
+  "type": "KLN",
+  "file": "sarraf2023_PMC10577159_fig6.jpg",
+  "source": "Sarraf ve ark. 2023, Clin Case Rep 2023;11:e8049, Şekil 6B. doi:10.1002/ccr3.8049 · CC BY 4.0 · değiştirildi: kırpıldı.",
+  "licence": "CC BY 4.0",
+  "change": "kırpma (yalnız yanak lezyonu)"
+ },
+ {
+  "figure": "2.1-D",
+  "page": "2.1",
+  "type": "KLN",
+  "file": "sarraf2023_PMC10577159_fig1.jpg",
+  "source": "Sarraf ve ark. 2023, Clin Case Rep 2023;11:e8049, Şekil 1. doi:10.1002/ccr3.8049 · CC BY 4.0 · değiştirildi: değiştirilmedi.",
+  "licence": "CC BY 4.0",
+  "change": "yok"
+ },
+ {
+  "figure": "2.2-A–C",
+  "page": "2.2",
+  "type": "3B",
+  "file": "c2_cold_ok/cold_bad/ept.jpg",
+  "source": "Diş: maksiller santral kesici (11), Melbourne Dental School mikro-BT modeli (Sketchfab 4db3d1aa…), CC BY 4.0; pamuk pelet, pens, EPT probu ve diş eti bu atlas için modellendi.",
+  "licence": "CC BY 4.0 (diş modeli)",
+  "change": "yeniden render"
+ },
+ {
+  "figure": "5.1-A",
+  "page": "5.1",
+  "type": "SEM",
+  "file": "(SVG)",
+  "source": "Özgün şema; ölçüler Deutsch ve Musikant 2004 ortalamaları",
+  "licence": "özgün",
+  "change": "–"
+ },
+ {
+  "figure": "5.2-A–C",
+  "page": "5.2",
+  "type": "3B",
+  "file": "c5_n1/n2/n3.jpg",
+  "source": "Diş: maksiller birinci molar (26), Melbourne Dental School mikro-BT modeli (Sketchfab: Ritasodontology), CC BY 4.0; kesit, frez ve render bu atlas için üretildi. Kalsifiye oda (D–E) simülasyondur.",
+  "licence": "CC BY 4.0 (diş modeli)",
+  "change": "yeniden render, kesit"
+ },
+ {
+  "figure": "5.4-D–E",
+  "page": "5.4",
+  "type": "SIM",
+  "file": "c5_c1/c2.jpg",
+  "source": "Diş: maksiller birinci molar (26), Melbourne Dental School mikro-BT modeli (Sketchfab: Ritasodontology), CC BY 4.0; kesit, frez ve render bu atlas için üretildi. Kalsifiye oda (D–E) simülasyondur.",
+  "licence": "CC BY 4.0 (diş modeli)",
+  "change": "simülasyon, kesit"
+ },
+ {
+  "figure": "5.4-F",
+  "page": "5.4",
+  "type": "KLN",
+  "file": "krug2020_PMC7672920_fig6.jpg",
+  "source": "Krug ve ark. 2020, Head Face Med 2020;16:27, Şekil 6. doi:10.1186/s13005-020-00240-4 · CC BY 4.0 · değiştirildi: değiştirilmedi.",
+  "licence": "CC BY 4.0",
+  "change": "yok"
+ },
+ {
+  "figure": "5.4-G",
+  "page": "5.4",
+  "type": "KLN",
+  "file": "krug2020_PMC7672920_fig4.jpg",
+  "source": "Krug ve ark. 2020, Head Face Med 2020;16:27, Şekil 4. doi:10.1186/s13005-020-00240-4 · CC BY 4.0 · değiştirildi: değiştirilmedi.",
+  "licence": "CC BY 4.0",
+  "change": "yok"
+ },
+ {
+  "figure": "5.5-A",
+  "page": "5.5",
+  "type": "MCT",
+  "file": "c55_floor.jpg",
+  "source": "Örnek: maksiller birinci molar (26), Melbourne Dental School mikro-BT modeli (Sketchfab: Ritasodontology), CC BY 4.0; yeniden işlendi: dokular ayrıldı, kesit ve render bu atlas için üretildi; boy 20,5 mm’ye ölçeklendi.",
+  "licence": "CC BY 4.0",
+  "change": "yeniden render (v3)"
+ },
+ {
+  "figure": "5.8-A",
+  "page": "5.8",
+  "type": "SEM",
+  "file": "(SVG)",
+  "source": "Özgün şema",
+  "licence": "özgün",
+  "change": "–"
+ },
+ {
+  "figure": "9-A",
+  "page": "9.1",
+  "type": "3B",
+  "file": "lg_1.jpg",
+  "source": "Özgün 3B model (bu atlas için üretildi)",
+  "licence": "—",
+  "change": "—"
+ },
+ {
+  "figure": "9-B",
+  "page": "9.1",
+  "type": "3B",
+  "file": "lg_2.jpg",
+  "source": "Özgün 3B model (bu atlas için üretildi)",
+  "licence": "—",
+  "change": "—"
+ },
+ {
+  "figure": "9-C",
+  "page": "9.1",
+  "type": "3B",
+  "file": "lg_3.jpg",
+  "source": "Özgün 3B model (bu atlas için üretildi)",
+  "licence": "—",
+  "change": "—"
+ },
+ {
+  "figure": "9-D",
+  "page": "9.2",
+  "type": "3B",
+  "file": "lg_4.jpg",
+  "source": "Özgün 3B model (bu atlas için üretildi)",
+  "licence": "—",
+  "change": "—"
+ },
+ {
+  "figure": "9-E",
+  "page": "9.2",
+  "type": "VIT",
+  "file": "berutti2022_PMC9650826_fig1.jpg",
+  "source": "Berutti ve ark. 2022, BMC Oral Health 2022;22:482, Şekil 1. doi:10.1186/s12903-022-02531-5 · CC BY 4.0 · değiştirildi: değiştirilmedi.",
+  "licence": "CC BY 4.0",
+  "change": "yok"
+ },
+ {
+  "figure": "9-F",
+  "page": "9.4",
+  "type": "3B",
+  "file": "lg_5.jpg",
+  "source": "Özgün 3B model (bu atlas için üretildi)",
+  "licence": "—",
+  "change": "—"
+ },
+ {
+  "figure": "9-G",
+  "page": "9.4",
+  "type": "3B",
+  "file": "lg_w.jpg",
+  "source": "Özgün 3B model (bu atlas için üretildi)",
+  "licence": "—",
+  "change": "—"
+ },
+ {
+  "figure": "9-H",
+  "page": "9.4",
+  "type": "3B",
+  "file": "lg_6.jpg",
+  "source": "Özgün 3B model (bu atlas için üretildi)",
+  "licence": "—",
+  "change": "—"
+ },
+ {
+  "figure": "c23_mat.jpg",
+  "page": "23.1",
+  "type": "3B",
+  "file": "c23_mat.jpg",
+  "source": "Özgün 3B model (bu atlas için üretildi)",
+  "licence": "—",
+  "change": "—"
+ },
+ {
+  "figure": "c23_p1.jpg",
+  "page": "23.1",
+  "type": "3B",
+  "file": "c23_p1.jpg",
+  "source": "Özgün 3B model (bu atlas için üretildi)",
+  "licence": "—",
+  "change": "—"
+ },
+ {
+  "figure": "c23_p2.jpg",
+  "page": "23.1",
+  "type": "3B",
+  "file": "c23_p2.jpg",
+  "source": "Özgün 3B model (bu atlas için üretildi)",
+  "licence": "—",
+  "change": "—"
+ },
+ {
+  "figure": "c23_p3.jpg",
+  "page": "23.1",
+  "type": "3B",
+  "file": "c23_p3.jpg",
+  "source": "Özgün 3B model (bu atlas için üretildi)",
+  "licence": "—",
+  "change": "—"
+ },
+ {
+  "figure": "c23_p4.jpg",
+  "page": "23.1",
+  "type": "3B",
+  "file": "c23_p4.jpg",
+  "source": "Özgün 3B model (bu atlas için üretildi)",
+  "licence": "—",
+  "change": "—"
+ },
+ {
+  "figure": "c23_open.jpg",
+  "page": "23.1",
+  "type": "3B",
+  "file": "c23_open.jpg",
+  "source": "Özgün 3B model (bu atlas için üretildi)",
+  "licence": "—",
+  "change": "—"
+ },
+ {
+  "figure": "c23_tight.jpg",
+  "page": "23.1",
+  "type": "3B",
+  "file": "c23_tight.jpg",
+  "source": "Özgün 3B model (bu atlas için üretildi)",
+  "licence": "—",
+  "change": "—"
+ },
+ {
+  "figure": "c23_blk_s1.jpg",
+  "page": "23.1",
+  "type": "3B",
+  "file": "c23_blk_s1.jpg",
+  "source": "Özgün 3B model (bu atlas için üretildi)",
+  "licence": "—",
+  "change": "—"
+ },
+ {
+  "figure": "c23_blk_s2.jpg",
+  "page": "23.1",
+  "type": "3B",
+  "file": "c23_blk_s2.jpg",
+  "source": "Özgün 3B model (bu atlas için üretildi)",
+  "licence": "—",
+  "change": "—"
+ },
+ {
+  "figure": "c23_blk_s3.jpg",
+  "page": "23.1",
+  "type": "3B",
+  "file": "c23_blk_s3.jpg",
+  "source": "Özgün 3B model (bu atlas için üretildi)",
+  "licence": "—",
+  "change": "—"
+ },
+ {
+  "figure": "c23_blk_s4.jpg",
+  "page": "23.1",
+  "type": "3B",
+  "file": "c23_blk_s4.jpg",
+  "source": "Özgün 3B model (bu atlas için üretildi)",
+  "licence": "—",
+  "change": "—"
+ },
+ {
+  "figure": "c23_blk_s5.jpg",
+  "page": "23.1",
+  "type": "3B",
+  "file": "c23_blk_s5.jpg",
+  "source": "Özgün 3B model (bu atlas için üretildi)",
+  "licence": "—",
+  "change": "—"
+ },
+ {
+  "figure": "c23_moh1.jpg",
+  "page": "23.1",
+  "type": "KLN",
+  "file": "mohamed2026_PMC13822279_fig1.png",
+  "source": "Mohamed ve ark. 2026, BMC Oral Health 2026;26:2452, Şekil 1. doi:10.1186/s12903-026-10208-6 · CC BY 4.0 · değiştirildi: değiştirilmedi.",
+  "licence": "CC BY 4.0",
+  "change": "—"
+ },
+ {
+  "figure": "c23_moh4.jpg",
+  "page": "23.1",
+  "type": "KLN",
+  "file": "mohamed2026_PMC13822279_fig4.png",
+  "source": "Mohamed ve ark. 2026, BMC Oral Health 2026;26:2452, Şekil 4. doi:10.1186/s12903-026-10208-6 · CC BY 4.0 · değiştirildi: değiştirilmedi.",
+  "licence": "CC BY 4.0",
+  "change": "—"
+ },
+ {
+  "figure": "c23_blk_f1.jpg",
+  "page": "23.1",
+  "type": "3B",
+  "file": "c23_blk_f1.jpg",
+  "source": "Özgün 3B model (bu atlas için üretildi)",
+  "licence": "—",
+  "change": "—"
+ },
+ {
+  "figure": "c23_blk_f2.jpg",
+  "page": "23.1",
+  "type": "3B",
+  "file": "c23_blk_f2.jpg",
+  "source": "Özgün 3B model (bu atlas için üretildi)",
+  "licence": "—",
+  "change": "—"
+ },
+ {
+  "figure": "c23_blk_f3.jpg",
+  "page": "23.1",
+  "type": "3B",
+  "file": "c23_blk_f3.jpg",
+  "source": "Özgün 3B model (bu atlas için üretildi)",
+  "licence": "—",
+  "change": "—"
+ }
+]

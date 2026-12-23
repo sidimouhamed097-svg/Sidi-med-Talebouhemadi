@@ -60,3 +60,24 @@ Licence read from the PMC OAI record (PMC10577159: Creative Commons Attribution 
 | sarraf2023_PMC10577159_fig1.jpg | same article, Fig. 1 | CC BY 4.0 | unchanged (post-op, 4- and 12-month recall) |
 
 Chapter 2 plates c2_cold_ok, c2_cold_bad, c2_ept, c2_bite (render_ch2.py) are original 3D scenes on the Melbourne Dental School micro-CT teeth (CC BY 4.0); pellet, pliers, EPT probe, gingiva and bite stick are modelled for this book.
+
+## Book, batch 5 additions (Chapter 5)
+
+Licence read from the PMC OAI record (PMC7672920: Creative Commons Attribution 4.0 International). Published patient case report.
+
+| File | Source | Licence | Use |
+|---|---|---|---|
+| krug2020_PMC7672920_fig6.jpg | Krug R, Volland J, Reich S, Soliman S, Connert T, Krastl G. Head Face Med 2020;16:27, Fig. 6. doi:10.1186/s13005-020-00240-4 | CC BY 4.0 | unchanged (guided access, step by step) |
+| krug2020_PMC7672920_fig4.jpg | same article, Fig. 4 | CC BY 4.0 | unchanged (virtual drill-path planning) |
+
+Chapter 5 plates c5_n1–c5_n3 and c5_c1–c5_c2 (render_ch5.py) are original 3D cut-away sections of the Melbourne Dental School micro-CT maxillary first molar (CC BY 4.0); the calcified chamber in c5_c1/c5_c2 is a simulation.
+
+## Book, batch 6 additions (Chapter 9)
+
+Licence read from the PMC article page (PMC9650826: Creative Commons Attribution 4.0 International). Ex vivo laboratory study (ledges created on purpose in extracted teeth), not a patient case.
+
+| File | Source | Licence | Use |
+|---|---|---|---|
+| berutti2022_PMC9650826_fig1.jpg | Berutti E, Alovisi M, Moccia E, Carossa M, De Caro G, Roccuzzo A, Pasqualini D, Scotti N. BMC Oral Health 2022;22:482, Fig. 1. doi:10.1186/s12903-022-02531-5 | CC BY 4.0 | unchanged (micro-CT, ledge on the outer side of the curve) |
+
+Chapter 9 plates lg_1–lg_6 and lg_w (render_ch9.py) are original 3D scenes of a transparent resin training block with a dye-filled curved canal, K-files and a ledge modelled for this book.
