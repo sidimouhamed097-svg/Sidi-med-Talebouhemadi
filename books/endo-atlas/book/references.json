@@ -1070,5 +1070,66 @@
   "issue": "1 Suppl",
   "pages": "S17-31",
   "verified": "PubMed 2026-12-23"
+ },
+ {
+  "doi": "10.1002/ccr3.8049",
+  "pmid": "37850063",
+  "authors": [
+   "Sarraf P",
+   "Khoshkhounejad M",
+   "Babaahmadi M"
+  ],
+  "title": "An odontogenic cutaneous sinus tract in an unusual site with multiple misdiagnoses.",
+  "journal": "Clin Case Rep",
+  "year": "2023",
+  "volume": "11",
+  "issue": "10",
+  "pages": "e8049",
+  "verified": "PubMed 2026-12-23"
+ },
+ {
+  "doi": "10.3390/ijerph19159599",
+  "pmid": "35954958",
+  "authors": [
+   "Patro S",
+   "Meto A",
+   "Mohanty A",
+   "Chopra V",
+   "Miglani S",
+   "Das A",
+   "Luke AM",
+   "Hadi DA",
+   "Meto A",
+   "Fiorillo L",
+   "Karobari MI",
+   "Wahjuningrum DA",
+   "Pawar AM"
+  ],
+  "title": "Diagnostic Accuracy of Pulp Vitality Tests and Pulp Sensibility Tests for Assessing Pulpal Health in Permanent Teeth: A Systematic Review and Meta-Analysis.",
+  "journal": "Int J Environ Res Public Health",
+  "year": "2022",
+  "volume": "19",
+  "issue": "15",
+  "pages": "9599",
+  "verified": "PubMed 2026-12-23"
+ },
+ {
+  "doi": "10.1016/j.joen.2010.06.020",
+  "pmid": "20728716",
+  "authors": [
+   "Nixdorf DR",
+   "Moana-Filho EJ",
+   "Law AS",
+   "McGuire LA",
+   "Hodges JS",
+   "John MT"
+  ],
+  "title": "Frequency of nonodontogenic pain after endodontic therapy: a systematic review and meta-analysis.",
+  "journal": "J Endod",
+  "year": "2010",
+  "volume": "36",
+  "issue": "9",
+  "pages": "1494-8",
+  "verified": "PubMed 2026-12-23"
  }
 ]

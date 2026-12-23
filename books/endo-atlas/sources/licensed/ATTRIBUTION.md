@@ -48,3 +48,15 @@ Licence read from the PMC OAI record (PMC13822279: Creative Commons Attribution 
 | mohamed2026_PMC13822279_fig4.png | same article, Fig. 4 | CC BY 4.0 | 360° troughing and loop (LeoPen) around the fragment head, unchanged |
 
 The manual-loop plates in Chapter 23.1 (render_loop.py) are original 3D models made for this book. The lecture-slide photo the owner shared as a reference is third-party content: it is not reproduced or committed.
+
+## Book, batch 4 additions (Chapter 2)
+
+Licence read from the PMC OAI record (PMC10577159: Creative Commons Attribution 4.0). Published patient case; the face photo is used only as a tight crop of the cheek lesion (eyes are not shown).
+
+| File | Source | Licence | Use |
+|---|---|---|---|
+| sarraf2023_PMC10577159_fig6.jpg | Sarraf P, Khoshkhounejad M, Babaahmadi M. Clin Case Rep 2023;11:e8049, Fig. 6. doi:10.1002/ccr3.8049 | CC BY 4.0 | panel B cropped (cheek nodule) |
+| sarraf2023_PMC10577159_fig4.jpg | same article, Fig. 4 | CC BY 4.0 | panel B cropped (diagnostic periapical radiograph) |
+| sarraf2023_PMC10577159_fig1.jpg | same article, Fig. 1 | CC BY 4.0 | unchanged (post-op, 4- and 12-month recall) |
+
+Chapter 2 plates c2_cold_ok, c2_cold_bad, c2_ept, c2_bite (render_ch2.py) are original 3D scenes on the Melbourne Dental School micro-CT teeth (CC BY 4.0); pellet, pliers, EPT probe, gingiva and bite stick are modelled for this book.
