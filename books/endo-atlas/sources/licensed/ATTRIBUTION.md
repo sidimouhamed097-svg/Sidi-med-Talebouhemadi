@@ -36,3 +36,15 @@ Each licence was read from the article's PMC OAI record (`<license>`: Creative C
 | `jiandong2022_PMC9380356_fig1.jpg, jiandong2022_PMC9380356_fig3.jpg` | Fig. 1, 3 of Jiandong B et al. "Generalized pulp canal obliteration in a patient on long-term glucocorticoids: a case report and literature review." *BMC Oral Health* 2022;22:352 (doi:10.1186/s12903-022-02387-9, PMC9380356) | **CC BY 4.0**; commercial reuse with attribution allowed | 1.9 için ayrıldı (pulpa kanal obliterasyonu) |
 
 Micro-CT specimens of the chapter (Melbourne Dental School, Sketchfab user Ritasodontology, CC BY 4.0): permanent central upper incisor `4db3d1aadbbd48578accb10324ebce4d`, right lower canine `71a97a793adc4656b86b690969a5842a`, human lower left first premolar `7e325316ef424bc6b71ee680528b6eeb`; molar with large cavity `2b1352afd8984716bf06497058e0846d` (for 1.9). The per-figure archive of the printed batch is `build/ch1_licences.json` and Ek A of the PDF.
+
+## Book, batch 2 additions (Chapter 23.1, manual loop technique)
+
+Licence read from the PMC OAI record (PMC13822279: Creative Commons Attribution 4.0). In vitro study on extracted teeth (training/laboratory context, not patient images).
+
+| File | Source | Licence | Use |
+|---|---|---|---|
+| mohamed2026_PMC13822279_fig1.png | Mohamed MA, Nabil Roshdy N, Hassan N. BMC Oral Health 2026;26:2452, Fig. 1. doi:10.1186/s12903-026-10208-6 | CC BY 4.0 | staging platform before/after, unchanged |
+| mohamed2026_PMC13822279_fig2.png | same article, Fig. 2 | CC BY 4.0 | ultrasonic troughing, unchanged |
+| mohamed2026_PMC13822279_fig4.png | same article, Fig. 4 | CC BY 4.0 | 360° troughing and loop (LeoPen) around the fragment head, unchanged |
+
+The manual-loop plates in Chapter 23.1 (render_loop.py) are original 3D models made for this book. The lecture-slide photo the owner shared as a reference is third-party content: it is not reproduced or committed.
