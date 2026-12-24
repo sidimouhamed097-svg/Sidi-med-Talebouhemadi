@@ -83,9 +83,11 @@ C.push(
   new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Hazırlayan", font: F, size: 24 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 500 }, children: [new TextRun({ text: "Muaz ALHOMSİ", bold: true, font: F, size: 24 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Danışman", font: F, size: 24 })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 1600 }, children: [new TextRun({ text: "[Unvan, Ad SOYAD]", bold: true, font: F, size: 24 })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 500 }, children: [new TextRun({ text: "[Unvan, Ad SOYAD]", bold: true, font: F, size: 24 })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Bilimsel katkı ve kaynak doğrulama", font: F, size: 22 })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 1000 }, children: [new TextRun({ text: "Dt. Sidi Mohamed TALEB BOUHEMADİ", bold: true, font: F, size: 22 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "BOLU – 2027", bold: true, font: F, size: 24 })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 600 }, children: [new TextRun({ text: "Sürüm 1.0 · 24.12.2026 · Durum: danışman onayı bekleniyor", font: F, size: 18, color: "55606B", italics: true })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 600 }, children: [new TextRun({ text: "Sürüm 1.1 · 24.12.2026 · Durum: danışman onayı bekleniyor", font: F, size: 18, color: "55606B", italics: true })] }),
   BR(),
 );
 C.push(new Paragraph({ children: [new TextRun({ text: "İÇİNDEKİLER", bold: true, font: F, size: 26 })], alignment: AlignmentType.CENTER, spacing: { after: 200 } }),
@@ -219,7 +221,7 @@ C.push(H1("11. Etik Kurul Onayı Gerektiren Özgün Çalışma Önerileri"),
 
 // 12
 C.push(H1("12. Görsel Planı ve Lisans Politikası"),
-  B("**Gerçek klinik ve histopatoloji görselleri:** Yalnızca CC BY 4.0 (veya daha serbest) lisanslı açık erişimli yayınlardan, kaynak ve lisans bilgisiyle alınacaktır. CC BY-NC-ND lisanslı görseller yeniden üretilmeyecek, yalnızca kaynak olarak gösterilecektir. Aday örnek: Zhang ve ark. 2024 (PVL; CC BY 4.0) " + cite(ZHA24) + "; görsel indirme bu aşamada teknik engel nedeniyle tamamlanamamıştır."),
+  B("**Gerçek klinik ve histopatoloji görselleri:** Yalnızca CC BY 4.0 (veya daha serbest) lisanslı açık erişimli yayınlardan, kaynak ve lisans bilgisiyle alınacaktır. CC BY-NC-ND lisanslı görseller yeniden üretilmeyecek, yalnızca kaynak olarak gösterilecektir. Bu aşamada PMC açık erişim veri kümesinden üç lisanslı görsel 300 ppi çözünürlükte alınmış ve örnek sayfalarda kullanılmıştır: Zhang ve ark. 2024, PVL klinik ve histopatoloji görüntüleri " + cite(ZHA24) + "; Mahmood ve ark. 2026, displazi özelliklerinin H&E görüntüleri " + cite("41450095") + " (her ikisi CC BY 4.0)."),
   B("**Özgün 3B eğitim modelleri:** Normal epitelden hafif, orta ve ağır displaziye, karsinoma in situ ve invaziv karsinoma uzanan seri; Blender ile özgün olarak üretilecek ve her şekilde “Eğitim modeli – gerçek doku değildir” etiketi bulunacaktır."),
   B("**Özgün şemalar ve grafikler:** Lezyon yerleşim haritaları, klinik-histoloji karşılaştırma panoları, ayırıcı tanı tabloları, kaynaklı malign dönüşüm grafikleri, erken tanı / biyopsi / sevk algoritmaları. Grafiklerdeki her sayı kaynak gösterilerek kullanılacaktır."),
   B("**Lisans kaydı:** Her görsel için kaynak, DOI, lisans, değişiklikler ve izin durumu bir lisans tablosunda (Ek C) tutulacaktır."),
@@ -263,14 +265,15 @@ C.push(H1("15. Çalışma Sistemi ve Muaz Alhomsi’nin Rolü"),
   B("**Kaynak doğrulama:** Her kaynağın DOI ve PMID’si PubMed ve yayıncı sayfasından kontrol edilir; doğrulama tarihi kaynak arşivine işlenir."),
   B("**Haftalık görevler:** Her hafta bir okuma listesi, iki okuma kartı ve bir bölüm alt başlığının taslağı; haftalık kısa danışman raporu."),
   B("**Sayı kontrolü:** Teze giren her yüzde, oran ve güven aralığı, Muaz tarafından kaynak metinle karşılaştırılarak işaretlenir."),
-  B("**Savunma hazırlığı:** Her bölüm için olası jüri soruları ve yanıtları birlikte hazırlanır."));
+  B("**Savunma hazırlığı:** Her bölüm için olası jüri soruları ve yanıtları birlikte hazırlanır."),
+  B("**Bilimsel katkı:** Dt. Sidi Mohamed Taleb Bouhemadi; kaynak doğrulama, görsel lisans kontrolü ve bilimsel içerik desteği. Tezin yazarı ve sorumlusu Muaz Alhomsi’dir; katkı, Teşekkür bölümünde ve fakülte kurallarının izin verdiği biçimde belirtilecektir."));
 
 // 16 limits
 C.push(H1("16. Sınırlılıklar ve Açık Konular"),
   B("**BAİBÜ resmî kılavuzları:** Bitirme Tezi Usul ve Esasları ile Tez Yazım Kılavuzu bu ortamdan indirilemedi. Kapak, kenar boşlukları, yazı tipi, kaynak gösterim biçimi ve bölüm numaralandırması kılavuzun PDF’i sağlandıktan sonra kesinleştirilecektir."),
   B("**Danışman ve anabilim dalı:** Belirlenince kapak ve onay sayfasına işlenecektir."),
   B("**Scopus / WoS:** Bölüm 7.1’de açıklandığı gibi henüz aranmamıştır."),
-  B("**Lisanslı görseller:** Aday CC BY görseller belirlenmiş; indirme ve lisans doğrulaması bir sonraki aşamada tamamlanacaktır."),
+  B("**Lisanslı görseller:** İlk üç CC BY 4.0 görsel alındı (Bölüm 12). Lökoplaki, eritroplaki, OSF, OLP ve aktinik keilit için ek görseller bölüm yazımı sırasında aynı yolla bulunacaktır."),
   B("**Neville’s ve DSÖ kitabı:** Baskı ve sayfa bilgisi kütüphane kopyasından doğrulanacaktır."));
 
 // 17 reference archive

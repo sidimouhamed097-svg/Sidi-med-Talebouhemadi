@@ -694,5 +694,46 @@
   "issue": "4",
   "pages": "388-396",
   "verified": "PubMed 2026-12-24"
+ },
+ {
+  "doi": "10.1111/odi.13993",
+  "pmid": "34418233",
+  "authors": [
+   "Odell E",
+   "Kujan O",
+   "Warnakulasuriya S",
+   "Sloan P"
+  ],
+  "title": "Oral epithelial dysplasia: Recognition, grading and clinical significance.",
+  "journal": "Oral Dis",
+  "year": "2021",
+  "volume": "27",
+  "issue": "8",
+  "pages": "1947-1976",
+  "verified": "PubMed 2026-12-24"
+ },
+ {
+  "doi": "10.1111/odi.70173",
+  "pmid": "41450095",
+  "authors": [
+   "Mahmood H",
+   "Bradburn M",
+   "Islam NM",
+   "Kujan O",
+   "Rajpoot N",
+   "Santos-Silva AR",
+   "Vargas PA",
+   "James J",
+   "Nankivell P",
+   "Mehanna H",
+   "Khurram SA"
+  ],
+  "title": "Independent Multicentre Validation of the 'Six-Point' Model for Malignant Transformation Risk in Oral Epithelial Dysplasia.",
+  "journal": "Oral Dis",
+  "year": "2026",
+  "volume": "32",
+  "issue": "5",
+  "pages": "1273-1282",
+  "verified": "PubMed 2026-12-24"
  }
 ]
