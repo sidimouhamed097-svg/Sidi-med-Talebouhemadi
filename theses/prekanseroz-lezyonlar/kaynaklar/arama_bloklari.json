@@ -1,0 +1,6 @@
+{
+ "opmd": "(\"oral potentially malignant disorder*\"[tiab] OR \"potentially malignant disorder*\"[tiab] OR \"oral precancer*\"[tiab] OR ((\"precancerous lesion*\"[tiab] OR \"Precancerous Conditions\"[Mesh]) AND (oral[tiab] OR \"Mouth Diseases\"[Mesh])) OR leukoplakia[tiab] OR \"Leukoplakia, Oral\"[Mesh] OR erythroplakia[tiab] OR \"oral lichen planus\"[tiab] OR \"submucous fibrosis\"[tiab] OR \"actinic cheilitis\"[tiab] OR \"oral epithelial dysplasia\"[tiab])",
+ "ca": "(\"oral cancer\"[tiab] OR \"oral squamous cell carcinoma\"[tiab] OR \"Mouth Neoplasms\"[Mesh])",
+ "ai": "(\"artificial intelligence\"[tiab] OR \"Artificial Intelligence\"[Mesh] OR \"deep learning\"[tiab] OR \"Deep Learning\"[Mesh] OR \"machine learning\"[tiab] OR \"convolutional neural network*\"[tiab])",
+ "img": "(photograph*[tiab] OR \"clinical image*\"[tiab] OR \"intraoral image*\"[tiab] OR smartphone[tiab] OR \"oral image*\"[tiab] OR \"Photography, Dental\"[Mesh])"
+}
