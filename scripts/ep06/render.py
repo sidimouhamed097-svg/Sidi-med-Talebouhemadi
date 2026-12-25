@@ -681,4 +681,26 @@ lo, hi = 0, None
 if FRAMES:
     a, b = FRAMES.split(":")
     lo, hi = int(a), int(b)
-render_shots(scene, shots, OUT, apply_state, lo, hi, force="--force" in args)
+# Identical consecutive states (holds) are rendered once and copied: the scene is a pure function of the
+# state and Cycles' seed is fixed, so the copy is the frame Blender would have produced. A hold that starts
+# before this chunk is rendered once here too (plan_chunks.py keeps holds inside one chunk anyway).
+import shutil  # noqa: E402
+
+os.makedirs(OUT, exist_ok=True)
+hi = len(shots) if hi is None else min(hi, len(shots))
+prev_key, prev_fn, copied = None, None, 0
+for i in range(lo, hi):
+    st = shots[i]
+    if st is None:
+        prev_key = None
+        continue
+    fn = os.path.join(OUT, st.get("name", f"f{i:04d}") + ".png")
+    key = json.dumps({k: v for k, v in st.items() if k != "name"}, sort_keys=True)
+    if key == prev_key and prev_fn and os.path.exists(prev_fn):
+        shutil.copyfile(prev_fn, fn)
+        copied += 1
+        print("copied", fn, "<-", os.path.basename(prev_fn), flush=True)
+    else:
+        render_shots(scene, shots, OUT, apply_state, i, i + 1, force="--force" in args)
+    prev_key, prev_fn = key, fn
+print(f"held frames copied: {copied}", flush=True)
