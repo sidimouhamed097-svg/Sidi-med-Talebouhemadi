@@ -33,3 +33,17 @@ Dundee, School of Dentistry (CC BY 4.0)».
 | u26_mb2.glb | Maxillary First Molar with Two Root Canals (left; the mesiobuccal root holds 2 canals) | https://sketchfab.com/3d-models/maxillary-first-molar-with-two-root-canals-9481d0b5150b44f2bfbbb53b688cdf87 |
 
 The model is sculpted in ZBrush; the crown, roots and pulp are separate meshes.
+
+## Added for Ep06 «الألم المُحال»
+| File | Model | Source |
+|---|---|---|
+| perm_dentition.glb | Permanent Dentition (all 32 permanent teeth in occlusion) | https://sketchfab.com/3d-models/permanent-dentition-2f69d7b59c3e4a6a8bcae041bd8e591b |
+
+Author: DundeeDental (University of Dundee, School of Dentistry), CC Attribution 4.0.
+
+**Changes made** (scripts/ep06/prep_ep06.py):
+- scaled (1 unit = 11 mm) and subdivided;
+- vertex-coloured;
+- the first molars 26 and 36 replaced by the higher-resolution u26_mb2.glb and t36.glb, fitted to them;
+- a root-canal filling derived from the 36 root centre lines;
+- schematic trigeminal nerve pathways (V2, V3, ganglion, sensory root) added; they are original.

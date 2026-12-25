@@ -10,6 +10,9 @@ import { Cover03 } from "./episodes/ep03/Cover03";
 import { DentalEp04, EP04_FRAMES } from "./episodes/ep04/DentalEp04";
 import { DentalEp05 } from "./episodes/ep05/DentalEp05";
 import { EP05_FRAMES } from "./episodes/ep05/frames";
+import { DentalEp06 } from "./episodes/ep06/DentalEp06";
+import { Cover06 } from "./episodes/ep06/Cover06";
+import { EP06_FRAMES } from "./episodes/ep06/frames";
 import { DtSidiOutro, OUTRO_SECONDS } from "./components/brand/DtSidiOutro";
 import { CHARACTER_SHEET_FRAMES, DtSidiCharacterSheet } from "./characters/dtsidi";
 import { CONCEPT_BOARD_FRAMES, ConceptBoard, ConceptHero } from "./characters/concepts";
@@ -66,6 +69,10 @@ export const RemotionRoot: React.FC = () => {
     <Composition id="DentalEp04" component={DentalEp04} durationInFrames={EP04_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="DentalEp05" component={DentalEp05} durationInFrames={EP05_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="DentalEp05Preview" component={DentalEp05} durationInFrames={150} fps={30} width={1080} height={1920} />
+    {/* Ep06 «الألم المُحال» (Blender plates: .github/workflows/ep06-blender.yml) */}
+    <Composition id="DentalEp06" component={DentalEp06} durationInFrames={EP06_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="DentalEp06Preview" component={DentalEp06} durationInFrames={150} fps={30} width={1080} height={1920} />
+    <Still id="Cover06" component={Cover06} width={1080} height={1920} />
     {/* Ep03 Instagram cover (still) */}
     <Still id="Cover03" component={Cover03} width={1080} height={1920} />
     {/* Ep02 backup: the first version with the generic character (before the Dt Sidi cast) */}
