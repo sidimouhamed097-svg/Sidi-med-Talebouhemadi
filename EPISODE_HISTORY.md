@@ -403,3 +403,5 @@ nothing is rebuilt per episode. That library is `studio3d/` (README there; DESIG
   1. "Too repetitive and static": diversify the shots and tissues.
   2. "Significantly better": the final pass covered the hook showing source vs perceived, replacing the face, simplified nerves, larger subtitles (`Subtitles06`, 60 px), fewer labels, and strongest emphasis on the final line.
 - **Transcript corrections:** السنة→السن; الاتهاب→الالتهاب; لهي→لهيك; بيع→بأي; عليها→عليه; «برضو» (uncertain).
+
+**Delivery (round 3):** run 51837376870 (#2), MP4 artifact 17878984630 (h264 1080×1920 30/1, 1204 frames, AAC 48 kHz stereo, 40.15 s, 19.1 MB), cover artifact 17879009033. 142 plate jobs, none failed. Lessons: a fixed 8-frame chunk ranged from 1 to 75 min per job; 60 frames were exact holds. Both are now handled (held-frame copy, cost-balanced chunks).
