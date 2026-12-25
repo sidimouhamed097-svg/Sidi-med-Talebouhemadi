@@ -1,6 +1,6 @@
 # Project Status: Dt Sidi Studio
 
-_Last updated: 2026-12-20 (Ep05 «الضرس الدائم الأول بعمر ٦ سنين»: hybrid Blender/Cycles + Remotion pipeline, licensed models, `studio3d` library = permanent standard)._
+_Last updated: 2026-12-25 (Ep06 «الألم المُحال»: referred pain; skull + gingiva/bone + procedural histology sections; CI pipeline `ep06-blender.yml`)._
 
 > **Summary in Arabic:**
 > - The studio is ready to make new episodes: the owner uploads a voice recording and asks for
@@ -15,6 +15,9 @@ _Last updated: 2026-12-20 (Ep05 «الضرس الدائم الأول بعمر ٦
 |---|---|---|---|
 | `DentalEp05` | ✅ delivered (CI run 50678272748, artifact 17396039906; expires ≈ 2027-01-20) | 42.7 s / 1281 f | Arabic; first permanent molar at age six. Hybrid: Blender/Cycles plates (licensed Dundee teeth, realistic jaw section) + Remotion HUD. Plates are built in CI, so the composition needs `public/episodes/ep05/frames/` (git-ignored) to render locally |
 | `DentalEp05Preview` | ✅ approved direction | 5 s / 150 f | First 150 frames of Ep05; the approval preview (`docs/episodes/ep05/preview/`) |
+| `DentalEp06` | 🔄 rendering in CI (`ep06-blender.yml`, triggered by `scripts/ep06/request.json`) | 40.1 s / 1204 f | Arabic; referred pain (felt in 36, source 26). Blender plates: Dundee teeth, CC BY skull (Ruslan Gadzhiev), procedural gingiva/bone/sections. Plates are built in CI (`public/episodes/ep06/frames/` is git-ignored) |
+| `DentalEp06Preview` | helper | 5 s / 150 f | First 150 frames of Ep06 |
+| `Cover06` | still | 1080×1920 | Instagram cover; needs `public/episodes/ep06/cover_plate.png` (CI) |
 | `DentalEp04` | ✅ delivered (local render) | 46.06 s / 1382 f | Turkish episode «Röntgen Temiz, Peki Neden Ağrıyor?»: illustrative radiograph computed from the 3D molar (aligned overlay), radiograph→3D split, inflamed pulp, macro crack, clinical tests with SVG instruments, diagnosis synthesis. **Needs WebGL** (`--gl=swangle`) |
 | `DentalEp03TR` | ✅ delivered (local render) | 41.0 s / 1230 f | Ep03 with Turkish subtitles + on-screen text (`lang="tr"`, `src/episodes/ep03/strings.ts`); Arabic voice unchanged. Arabic `DentalEp03` verified pixel-identical after the refactor |
 | `Cover03` | ✅ delivered | still | Ep03 Instagram cover (3D crown above the prepared tooth); render with `npx remotion still Cover03 out/Cover03.png --gl=swangle` |
@@ -191,6 +194,7 @@ Reference episode scripts to copy and adapt:
 | 03 | `DentalEp03` | Why a crown after root canal treatment (structure loss, cusp fracture, ferrule, options) | Owner liked it; + Cover03 + Turkish `DentalEp03TR` delivered |
 | 04 | `DentalEp04` | Clean radiograph, but why does it hurt? (pulpitis, cracks, clinical tests) — Turkish voice | Rendered locally and sent as a file; awaiting feedback |
 | 05 | `DentalEp05` | The first permanent molar at age six (eruption without a predecessor, grooves, sealant) | Delivered (CI render, 1281 f, voice null test −20 dB) |
+| 06 | `DentalEp06` | Referred pain «الألم المُحال» (felt in the treated 36, source = inflamed 26; trigeminal convergence; exam before treatment) | CI render; voice null test gain 1.0, lag 0, SFX −32 dB |
 
 **Next episode:** `ep06`. Use the default style (DESIGN_GUIDELINES §0) at the permanent 3D standard (§0b, `studio3d/`). Follow the skill `dt-sidi-creative-studio` when the owner uploads a
 voice.

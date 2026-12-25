@@ -360,3 +360,46 @@ nothing is rebuilt per episode. That library is `studio3d/` (README there; DESIG
 - Cancel the PR "Render video" runs that the push also triggers.
 
 **Credit (caption):** «نماذج الأسنان ثلاثية الأبعاد: University of Dundee, School of Dentistry (CC BY 4.0)».
+
+
+## Ep06 · `DentalEp06` · «الألم المُحال» (referred pain)
+- **Voice:** `public/episodes/ep06/voice_enhanced_2.m4a`, 38.6 s, byte-for-byte (the owner's upload was already enhanced).
+- **Concept:** where it hurts is not always the source. A real (CC BY) skull opens on frame 0, with the source (the glowing inflamed pulp of 26, seen through translucent enamel) and the perceived site (a hollow ring on 36) in one image.
+- **Story beats:**
+  - a continuous dive into a section of the treated 36 (gutta-percha, core, trabecular bone, IAN canal);
+  - a pull-back and tilt to 26, then its section with the inflamed pulp;
+  - clean trigeminal pathways, with V2 to the ganglion and the brain;
+  - an intraoral map with rings on 27, then 36;
+  - convergence on shared neurons;
+  - the skull, "where the patient points";
+  - an illustrative radiograph;
+  - the exam (mouth mirror, cold pellet with vapour, percussion taps, results table);
+  - a gold 26 finale on «أيّ سن».
+- **New techniques (reusable):**
+  - `scripts/ep06/prep_context.py`:
+    - skull/head fitted by anatomical landmarks (ICP failed: the skull's teeth are oversized);
+    - SDF gingiva and alveolar bone hugging the roots (smin of an inflated-teeth field with a narrow core);
+    - one section plane per arch;
+    - a procedural histology sheet: enamel gradient, dentin mantle and grain, odontoblast line, PDL, cortical lamellae, a trabecular network from band-pass noise ridges, sinus floor, IAN nerve/artery/vein, anti-aliased.
+  - `render.py`:
+    - clean rim-only glass (no refraction noise);
+    - translucent enamel veil to show a pulp;
+    - per-material `fade` mixes;
+    - mouth mirror aimed between the camera and the teeth;
+    - spherical-falloff refrigerant vapour.
+  - HUD `Ring`: the perceived site is always a hollow ring, never linked to the source.
+- **Accuracy rules learnt:**
+  - Never draw pain travelling tooth to tooth.
+  - Show the source in the pulp, show the perceived site as a ring, and show convergence in the nucleus.
+  - Percussion after irreversible pulpitis: "قد يكون مؤلماً", not always painful.
+  - A root-filled tooth does not respond to cold.
+- **Mistakes found in QC (don't repeat):**
+  - slab-shaped gum/bone looked like a denture;
+  - a transmissive glass skull gave noisy shards (use a low-opacity bone, or none);
+  - a generic base-mesh face reads artificial (the owner rejected it, so prefer real anatomy);
+  - a flat SVG hand clashed with the 3D;
+  - too many pins duplicated the subtitles.
+- **Owner feedback:**
+  1. "Too repetitive and static": diversify the shots and tissues.
+  2. "Significantly better": the final pass covered the hook showing source vs perceived, replacing the face, simplified nerves, larger subtitles (`Subtitles06`, 60 px), fewer labels, and strongest emphasis on the final line.
+- **Transcript corrections:** السنة→السن; الاتهاب→الالتهاب; لهي→لهيك; بيع→بأي; عليها→عليه; «برضو» (uncertain).
