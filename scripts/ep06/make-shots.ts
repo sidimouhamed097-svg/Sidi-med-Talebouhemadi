@@ -8,7 +8,6 @@ import { stateAt } from "../../src/episodes/ep06/timeline06";
 import { PLATE_FRAMES } from "../../src/episodes/ep06/frames";
 import { orbit } from "../../src/studio/cinema3d";
 import { A } from "../../src/episodes/ep06/anchors06";
-import { B } from "../../src/episodes/ep06/transcript";
 
 const out = process.argv[2] ?? "shots.json";
 const from = Number(process.argv[3] ?? 0);
@@ -21,7 +20,10 @@ for (let f = 0; f < PLATE_FRAMES; f++) {
   shots.push(st ? { name: `f${String(f).padStart(4, "0")}`, ...st } : null);
 }
 fs.writeFileSync(out, JSON.stringify(shots));
-// the Instagram cover plate (Cover06): both first molars, the source 26 glowing, the treated 36 in pain
-const cv = stateAt(B.source + 0.6)!;
-fs.writeFileSync(out.replace(/\.json$/, "") + ".cover.json", JSON.stringify([{ ...cv, name: "cover_plate", cam: orbit([0.02, -0.05, -0.05], 4, 2, 6.4, 36, 4.0, A.c26), secU: 1, secL: 1, pulpGlow: 1 }]));
+// the Instagram cover plate (Cover06), from the hook: the real skull, the translucent 26 with its inflamed
+// pulp glowing mid-frame (between the title and the pill), the treated 36 below it. (v1, a close-up of the
+// two section sheets, read cluttered at full size.)
+const cv = stateAt(1.2)!;
+const coverTarget: [number, number, number] = [(A.c26[0] + A.c36[0]) / 2, (A.c26[1] + A.c36[1]) / 2 + 1.25, (A.c26[2] + A.c36[2]) / 2 - 0.2];
+fs.writeFileSync(out.replace(/\.json$/, "") + ".cover.json", JSON.stringify([{ ...cv, name: "cover_plate", cam: orbit(coverTarget, 28, 8, 14, 32, 5.0, A.c26), skull: 1, gum: 0, ghost26: 1, pulpGlow: 1 }]));
 console.log("shots", shots.filter(Boolean).length, "of", PLATE_FRAMES);
