@@ -1,0 +1,76 @@
+name: Transcribe narration
+
+# Free speech-to-text (faster-whisper, open-source) for episode voice tracks.
+# The transcript is printed in the log and uploaded as an artifact; it is
+# reviewed by hand before it drives subtitles and animation timing.
+on:
+  workflow_dispatch:
+    inputs:
+      audio:
+        description: "Audio file path in the repo"
+        required: true
+        default: "public/episodes/ep01/Dt_Sidi_Voice_Clean_Fast.m4a"
+      extra_clips:
+        description: 'Optional focused passes, e.g. "37.8-39.9" (seconds)'
+        required: false
+        default: ""
+      language:
+        description: 'Spoken language code (default "ar"; "tr" for Turkish)'
+        required: false
+        default: "ar"
+  push:
+    paths:
+      - "public/episodes/**/*.m4a"
+      - "scripts/transcribe.py"
+      - ".github/workflows/transcribe.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EXTRA_CLIPS: ${{ inputs.extra_clips }}
+      AUDIO_INPUT: ${{ inputs.audio }}
+      TRANSCRIBE_LANG: ${{ inputs.language }}
+      BEFORE: ${{ github.event.before }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Install faster-whisper
+        run: pip install faster-whisper==1.2.1
+      - name: Transcribe
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          # Manual run: the given file. Push: every narration file the push changed.
+          if [ -n "${AUDIO_INPUT}" ]; then
+            FILES="${AUDIO_INPUT}"
+          else
+            FILES=$(git diff --name-only "${BEFORE}" "${GITHUB_SHA}" -- 'public/episodes/**/*.m4a' || true)
+          fi
+          if [ -z "${FILES}" ]; then
+            # e.g. only this workflow changed: use the most recently added narration
+            FILES=$(git log -1 --diff-filter=A --name-only --format= -- 'public/episodes/**/*.m4a')
+          fi
+          if [ -z "${FILES}" ]; then echo "No narration file found"; exit 0; fi
+          for f in ${FILES}; do
+            [ -f "$f" ] || continue
+            name=$(basename "$f" .m4a)
+            echo "=====TRANSCRIPT-BEGIN ${f}====="
+            python scripts/transcribe.py "$f" "out/${name}.transcript.json"
+            echo "=====TRANSCRIPT-END====="
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: transcripts
+          path: out/*.transcript.json
+          if-no-files-found: ignore

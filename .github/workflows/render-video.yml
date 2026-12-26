@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       composition:
-        description: "Composition ID to render"
+        description: "Composition ID to render (StudioIntro, DentalEp01) or 'all'"
         required: true
-        default: "StudioIntro"
+        default: "DentalEp01"
       props:
         description: 'Optional JSON props, e.g. {"title":"MY BRAND","tagline":"Hello"}'
         required: false
@@ -35,15 +35,21 @@ permissions:
   contents: read
 
 concurrency:
-  group: render-${{ github.ref }}
+  group: render-${{ github.ref }}-${{ inputs.composition || 'all' }}
   cancel-in-progress: true
 
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      # Automatic runs render every composition in parallel; a manual run
+      # renders the one chosen (or all of them).
+      matrix:
+        composition: ${{ fromJSON((inputs.composition && inputs.composition != 'all') && format('["{0}"]', inputs.composition) || '["StudioIntro","DentalEp01","DentalEp02V1"]') }}
     env:
-      COMPOSITION: ${{ inputs.composition || 'StudioIntro' }}
+      COMPOSITION: ${{ matrix.composition }}
       PROPS: ${{ inputs.props }}
     steps:
       - name: Check out repository
@@ -80,16 +86,20 @@ jobs:
           echo "THUMB=$THUMB" >> "$GITHUB_ENV"
           ARGS=()
           if [ -n "${PROPS}" ]; then ARGS+=(--props="${PROPS}"); fi
-          npx remotion still src/index.ts "$COMPOSITION" "$THUMB" --frame=150 "${ARGS[@]}"
+          case "$COMPOSITION" in
+            DentalEp01) FRAME=45 ;;  # opening hook
+            *) FRAME=150 ;;
+          esac
+          npx remotion still src/index.ts "$COMPOSITION" "$THUMB" --frame=$FRAME "${ARGS[@]}"
 
       - name: Verify output
         run: |
           set -euo pipefail
           npx remotion ffprobe -v error \
-            -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames \
+            -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,nb_frames,sample_rate,channels \
             -show_entries format=duration,size -of default=nw=1 "$FILE" | tee probe.txt
           {
-            echo "## 🎬 Video rendered"
+            echo "## 🎬 ${COMPOSITION} rendered"
             echo ""
             echo "| Property | Value |"
             echo "|---|---|"

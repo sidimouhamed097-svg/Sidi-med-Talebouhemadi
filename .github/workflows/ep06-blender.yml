@@ -1,0 +1,204 @@
+name: Ep06 Blender plates + compose
+
+# Hybrid pipeline for Episode 06 «الألم المُحال»: the licensed Dundee anatomy (scripts/ep06/prep_ep06.py)
+# is rendered with Blender/Cycles (free, `pip install bpy`) in parallel chunks, then Remotion composites
+# the transparent plates with typography, subtitles and the untouched voice, and renders the cover still.
+# Copied from ep05-blender.yml (which is unchanged).
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: "First frame (inclusive)"
+        default: "0"
+      to:
+        description: "Last frame (exclusive)"
+        default: "1129"
+      chunk:
+        description: "Frames per parallel job"
+        default: "6"
+      samples:
+        description: "Cycles samples"
+        default: "64"
+      composition:
+        description: "Remotion composition to render after the plates (DentalEp06Preview or DentalEp06)"
+        default: "DentalEp06Preview"
+  # A workflow that is not on the default branch cannot be dispatched: a push of the request file
+  # (scripts/ep06/request.json, same keys as the inputs) starts it from the episode branch.
+  push:
+    paths:
+      - "scripts/ep06/request.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ep06-blender-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  meshes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      matrix: ${{ steps.chunks.outputs.matrix }}
+      samples: ${{ steps.plan.outputs.samples }}
+      composition: ${{ steps.plan.outputs.composition }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: plan
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, os
+          d = {"from": 0, "to": 150, "chunk": 6, "samples": 64, "composition": "DentalEp06Preview"}
+          if os.path.exists("scripts/ep06/request.json"):
+              d.update(json.load(open("scripts/ep06/request.json")))
+          for k, v in {"from": "${{ inputs.from }}", "to": "${{ inputs.to }}", "chunk": "${{ inputs.chunk }}", "samples": "${{ inputs.samples }}", "composition": "${{ inputs.composition }}"}.items():
+              if v:
+                  d[k] = v
+          a, b, c = int(d["from"]), int(d["to"]), int(d["chunk"])
+          print(f"from={a}")
+          print(f"to={b}")
+          print(f"chunk={c}")
+          print(f"samples={int(d['samples'])}")
+          print(f"composition={d['composition']}")
+          EOF
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Prepare the licensed anatomy (University of Dundee, CC BY 4.0) and render the cover plate
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q && sudo apt-get install -yq libxi6 libxkbcommon0 libsm6 libxrender1 libgl1 libegl1 >/dev/null
+          pip install -q bpy==5.3.1 scipy scikit-image
+          python scripts/ep06/prep_ep06.py studio3d/models/dundee meshes 2>&1 | grep -E "wrote|fit err|Error|Traceback" || true
+          test -f meshes/hero26.ply && test -f meshes/nerve_v2.ply
+          # context anatomy: skull (CC BY, Ruslan Gadzhiev), head base mesh (CC BY, DEGUIDER), gingiva, bone, sections
+          python scripts/ep06/prep_context.py studio3d/models/dundee studio3d/models/ep06/skull.glb studio3d/models/ep06/headbase.glb meshes 2>&1 | grep -E "wrote|Error|Traceback|done" || true
+          test -f meshes/gum_u.ply && test -f meshes/sec_sheet_l.ply && test -f meshes/head.ply
+          node_modules/.bin/esbuild scripts/ep06/make-shots.ts --bundle --platform=node --format=cjs --outfile=shots.cjs
+          node shots.cjs shots.json 0 0
+          python scripts/ep06/render.py meshes shots.cover.json cover --res 1.0 --samples 96
+          test -f cover/cover_plate.png
+      - id: chunks
+        name: Plan cost-balanced plate chunks (holds copied, not re-rendered)
+        run: |
+          set -euo pipefail
+          node shots.cjs shots_all.json 0 ${{ steps.plan.outputs.to }}
+          PROF=""; [ -f scripts/ep06/cost_profile.json ] && PROF=scripts/ep06/cost_profile.json
+          M=$(python3 scripts/ep06/plan_chunks.py shots_all.json ${{ steps.plan.outputs.from }} ${{ steps.plan.outputs.to }} ${{ steps.plan.outputs.chunk }} $PROF)
+          echo "plate jobs: $(echo "$M" | python3 -c 'import json,sys;print(len(json.load(sys.stdin)))')"
+          echo "matrix=$M" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ep06-cover-plate
+          path: cover
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ep06-meshes
+          path: meshes
+          retention-days: 3
+
+  plates:
+    needs: meshes
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        range: ${{ fromJSON(needs.meshes.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Install Blender (bpy) and its runtime libraries
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq libxi6 libxkbcommon0 libsm6 libxrender1 libgl1 libegl1 >/dev/null
+          pip install -q bpy==5.3.1
+      - uses: actions/download-artifact@v7
+        with:
+          name: ep06-meshes
+          path: meshes
+      - name: Render plates
+        run: |
+          set -euo pipefail
+          R="${{ matrix.range }}"; A="${R%%:*}"; B="${R##*:}"
+          node_modules/.bin/esbuild scripts/ep06/make-shots.ts --bundle --platform=node --format=cjs --outfile=shots.cjs
+          node shots.cjs shots.json "$A" "$B"
+          python scripts/ep06/render.py meshes shots.json plates --res 1.0 --samples ${{ needs.meshes.outputs.samples }} --frames "$A:$B"
+          ls plates | wc -l
+          echo "SAFE=${A}_${B}" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ep06-plates-${{ env.SAFE }}
+          path: plates
+          retention-days: 7
+
+  compose:
+    needs: [meshes, plates]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: ep06-plates-*
+          path: public/episodes/ep06/frames
+          merge-multiple: true
+      - run: ls public/episodes/ep06/frames | wc -l
+      - uses: actions/download-artifact@v7
+        with:
+          name: ep06-cover-plate
+          path: public/episodes/ep06
+      - run: npx remotion browser ensure
+      - name: Render the Instagram cover (Cover06)
+        run: |
+          mkdir -p out
+          npx remotion still src/index.ts Cover06 out/Cover06-run${{ github.run_number }}.png
+      - uses: actions/upload-artifact@v7
+        with:
+          path: out/Cover06-run${{ github.run_number }}.png
+          archive: false
+          retention-days: 30
+      - name: Render MP4
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          FILE="out/${{ needs.meshes.outputs.composition }}-run${{ github.run_number }}.mp4"
+          echo "FILE=$FILE" >> "$GITHUB_ENV"
+          npx remotion render src/index.ts "${{ needs.meshes.outputs.composition }}" "$FILE"
+      - name: Verify output
+        run: |
+          npx remotion ffprobe -v error \
+            -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,nb_frames,sample_rate,channels \
+            -show_entries format=duration,size -of default=nw=1 "$FILE"
+      - name: Print MP4 into the log (for review where artifact storage is unreachable)
+        run: |
+          SIZE=$(stat -c %s "$FILE")
+          if [ "$SIZE" -lt 25000000 ]; then
+            echo "=====MP4-BEGIN $(basename "$FILE")====="
+            base64 -w 0 "$FILE"; echo
+            echo "=====MP4-END====="
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ env.FILE }}
+          archive: false
+          retention-days: 30
+          if-no-files-found: error
