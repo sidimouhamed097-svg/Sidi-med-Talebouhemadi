@@ -13,6 +13,7 @@ import { EP05_FRAMES } from "./episodes/ep05/frames";
 import { DentalEp06 } from "./episodes/ep06/DentalEp06";
 import { DentalEp07, EP07_FRAMES } from "./episodes/ep07/DentalEp07";
 import { Cover06 } from "./episodes/ep06/Cover06";
+import { Cover07 } from "./episodes/ep07/Cover07";
 import { EP06_FRAMES } from "./episodes/ep06/frames";
 import { DtSidiOutro, OUTRO_SECONDS } from "./components/brand/DtSidiOutro";
 import { CHARACTER_SHEET_FRAMES, DtSidiCharacterSheet } from "./characters/dtsidi";
@@ -75,6 +76,7 @@ export const RemotionRoot: React.FC = () => {
     <Composition id="DentalEp06Preview" component={DentalEp06} durationInFrames={150} fps={30} width={1080} height={1920} />
     <Composition id="DentalEp07" component={DentalEp07} durationInFrames={EP07_FRAMES} fps={30} width={1080} height={1920} />
     <Still id="Cover06" component={Cover06} width={1080} height={1920} />
+    <Still id="Cover07" component={Cover07} width={1080} height={1920} />
     {/* Ep03 Instagram cover (still) */}
     <Still id="Cover03" component={Cover03} width={1080} height={1920} />
     {/* Ep02 backup: the first version with the generic character (before the Dt Sidi cast) */}

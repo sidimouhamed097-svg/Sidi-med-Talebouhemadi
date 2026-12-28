@@ -19,7 +19,7 @@ export const FPS = 30;
 export const EP07_FRAMES = Math.round((OUTRO_START + 3) * FPS);
 
 // ---------------------------------------------------------------- palette (light)
-const C = {
+export const C = {
   bg0: "#fbfcfe",
   bg1: "#e8eff7",
   ink: "#0d1d36",
@@ -88,7 +88,7 @@ const gapAt = (t: number) => (t < B.how ? 1 : t < B.time ? 1 - ss(t, B.how, B.ho
 const lesionTone = (t: number) => (t < B.how ? 1 : t < B.time ? 1 : ss(t, B.newCaries + 0.3, B.newCaries + 1.4));
 
 // ---------------------------------------------------------------- shared SVG defs
-const Defs: React.FC = () => (
+export const Defs: React.FC = () => (
   <defs>
     <linearGradient id="e7Enamel" x1="0" y1="180" x2="0" y2="700" gradientUnits="userSpaceOnUse">
       <stop offset="0" stopColor="#ffffff" />
@@ -146,7 +146,7 @@ const Defs: React.FC = () => (
 );
 
 // ---------------------------------------------------------------- the section
-const Section: React.FC<{ t: number }> = ({ t }) => {
+export const Section: React.FC<{ t: number }> = ({ t }) => {
   const les = lesionAt(t);
   const gap = lerpPts(GAP_CLOSED, GAP_OPEN, gapAt(t));
   const tone = lesionTone(t);
@@ -189,7 +189,7 @@ const Section: React.FC<{ t: number }> = ({ t }) => {
 };
 
 // ---------------------------------------------------------------- the outside view
-const Outside: React.FC<{ t: number; rim?: number }> = ({ t, rim = 0 }) => {
+export const Outside: React.FC<{ t: number; rim?: number }> = ({ t, rim = 0 }) => {
   const sweep = ss(t, B.intact - 0.1, B.intact + 1.1);
   return (
     <g>
