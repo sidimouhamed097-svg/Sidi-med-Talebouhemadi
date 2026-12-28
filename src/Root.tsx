@@ -11,6 +11,7 @@ import { DentalEp04, EP04_FRAMES } from "./episodes/ep04/DentalEp04";
 import { DentalEp05 } from "./episodes/ep05/DentalEp05";
 import { EP05_FRAMES } from "./episodes/ep05/frames";
 import { DentalEp06 } from "./episodes/ep06/DentalEp06";
+import { DentalEp07, EP07_FRAMES } from "./episodes/ep07/DentalEp07";
 import { Cover06 } from "./episodes/ep06/Cover06";
 import { EP06_FRAMES } from "./episodes/ep06/frames";
 import { DtSidiOutro, OUTRO_SECONDS } from "./components/brand/DtSidiOutro";
@@ -72,6 +73,7 @@ export const RemotionRoot: React.FC = () => {
     {/* Ep06 «الألم المُحال» (Blender plates: .github/workflows/ep06-blender.yml) */}
     <Composition id="DentalEp06" component={DentalEp06} durationInFrames={EP06_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="DentalEp06Preview" component={DentalEp06} durationInFrames={150} fps={30} width={1080} height={1920} />
+    <Composition id="DentalEp07" component={DentalEp07} durationInFrames={EP07_FRAMES} fps={30} width={1080} height={1920} />
     <Still id="Cover06" component={Cover06} width={1080} height={1920} />
     {/* Ep03 Instagram cover (still) */}
     <Still id="Cover03" component={Cover03} width={1080} height={1920} />
