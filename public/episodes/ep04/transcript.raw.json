@@ -1,0 +1,658 @@
+{
+ "language": "tr",
+ "duration": 44.3733125,
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 4.44,
+   "text": "Dişiniz geceleri uyutmayacak kadar ağrıyor ama röntgeninizde hiçbir problem görünmüyor.",
+   "words": [
+    {
+     "w": "Dişiniz",
+     "start": 0.0,
+     "end": 0.46,
+     "p": 0.987
+    },
+    {
+     "w": "geceleri",
+     "start": 0.46,
+     "end": 1.06,
+     "p": 0.996
+    },
+    {
+     "w": "uyutmayacak",
+     "start": 1.06,
+     "end": 1.56,
+     "p": 0.994
+    },
+    {
+     "w": "kadar",
+     "start": 1.56,
+     "end": 1.76,
+     "p": 1.0
+    },
+    {
+     "w": "ağrıyor",
+     "start": 1.76,
+     "end": 2.22,
+     "p": 0.998
+    },
+    {
+     "w": "ama",
+     "start": 2.22,
+     "end": 2.62,
+     "p": 0.912
+    },
+    {
+     "w": "röntgeninizde",
+     "start": 2.62,
+     "end": 3.26,
+     "p": 0.999
+    },
+    {
+     "w": "hiçbir",
+     "start": 3.26,
+     "end": 3.52,
+     "p": 0.939
+    },
+    {
+     "w": "problem",
+     "start": 3.52,
+     "end": 3.96,
+     "p": 0.998
+    },
+    {
+     "w": "görünmüyor.",
+     "start": 3.96,
+     "end": 4.44,
+     "p": 0.985
+    }
+   ]
+  },
+  {
+   "start": 4.6,
+   "end": 6.28,
+   "text": "Peki bu nasıl mümkün olabilir?",
+   "words": [
+    {
+     "w": "Peki",
+     "start": 4.6,
+     "end": 5.02,
+     "p": 0.999
+    },
+    {
+     "w": "bu",
+     "start": 5.02,
+     "end": 5.38,
+     "p": 0.978
+    },
+    {
+     "w": "nasıl",
+     "start": 5.38,
+     "end": 5.68,
+     "p": 1.0
+    },
+    {
+     "w": "mümkün",
+     "start": 5.68,
+     "end": 6.06,
+     "p": 0.999
+    },
+    {
+     "w": "olabilir?",
+     "start": 6.06,
+     "end": 6.28,
+     "p": 1.0
+    }
+   ]
+  },
+  {
+   "start": 7.2,
+   "end": 10.04,
+   "text": "Çünkü her diş problemi röntgende görünmek zorunda değildir.",
+   "words": [
+    {
+     "w": "Çünkü",
+     "start": 6.94,
+     "end": 7.32,
+     "p": 0.999
+    },
+    {
+     "w": "her",
+     "start": 7.32,
+     "end": 7.56,
+     "p": 0.999
+    },
+    {
+     "w": "diş",
+     "start": 7.56,
+     "end": 7.78,
+     "p": 0.999
+    },
+    {
+     "w": "problemi",
+     "start": 7.78,
+     "end": 8.3,
+     "p": 1.0
+    },
+    {
+     "w": "röntgende",
+     "start": 8.3,
+     "end": 8.78,
+     "p": 0.995
+    },
+    {
+     "w": "görünmek",
+     "start": 8.78,
+     "end": 9.24,
+     "p": 0.962
+    },
+    {
+     "w": "zorunda",
+     "start": 9.24,
+     "end": 9.54,
+     "p": 1.0
+    },
+    {
+     "w": "değildir.",
+     "start": 9.54,
+     "end": 10.04,
+     "p": 1.0
+    }
+   ]
+  },
+  {
+   "start": 10.18,
+   "end": 15.1,
+   "text": "Örneğin dişin içindeki canlı doku yani pulpa ciddi şekilde iltihaplanmış olabilir.",
+   "words": [
+    {
+     "w": "Örneğin",
+     "start": 10.18,
+     "end": 10.82,
+     "p": 1.0
+    },
+    {
+     "w": "dişin",
+     "start": 10.82,
+     "end": 11.34,
+     "p": 0.965
+    },
+    {
+     "w": "içindeki",
+     "start": 11.34,
+     "end": 11.8,
+     "p": 1.0
+    },
+    {
+     "w": "canlı",
+     "start": 11.8,
+     "end": 12.12,
+     "p": 1.0
+    },
+    {
+     "w": "doku",
+     "start": 12.12,
+     "end": 12.4,
+     "p": 0.999
+    },
+    {
+     "w": "yani",
+     "start": 12.4,
+     "end": 12.66,
+     "p": 0.966
+    },
+    {
+     "w": "pulpa",
+     "start": 12.66,
+     "end": 13.2,
+     "p": 0.994
+    },
+    {
+     "w": "ciddi",
+     "start": 13.2,
+     "end": 13.82,
+     "p": 0.922
+    },
+    {
+     "w": "şekilde",
+     "start": 13.82,
+     "end": 14.04,
+     "p": 1.0
+    },
+    {
+     "w": "iltihaplanmış",
+     "start": 14.04,
+     "end": 14.8,
+     "p": 0.906
+    },
+    {
+     "w": "olabilir.",
+     "start": 14.8,
+     "end": 15.1,
+     "p": 1.0
+    }
+   ]
+  },
+  {
+   "start": 15.26,
+   "end": 18.32,
+   "text": "Buna rağmen röntgende henüz belirgin bir değişiklik görülmeyebilir.",
+   "words": [
+    {
+     "w": "Buna",
+     "start": 15.26,
+     "end": 15.62,
+     "p": 0.997
+    },
+    {
+     "w": "rağmen",
+     "start": 15.62,
+     "end": 16.02,
+     "p": 1.0
+    },
+    {
+     "w": "röntgende",
+     "start": 16.02,
+     "end": 16.52,
+     "p": 0.999
+    },
+    {
+     "w": "henüz",
+     "start": 16.52,
+     "end": 16.86,
+     "p": 1.0
+    },
+    {
+     "w": "belirgin",
+     "start": 16.86,
+     "end": 17.24,
+     "p": 1.0
+    },
+    {
+     "w": "bir",
+     "start": 17.24,
+     "end": 17.36,
+     "p": 1.0
+    },
+    {
+     "w": "değişiklik",
+     "start": 17.36,
+     "end": 17.74,
+     "p": 0.981
+    },
+    {
+     "w": "görülmeyebilir.",
+     "start": 17.74,
+     "end": 18.32,
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "start": 19.04,
+   "end": 22.82,
+   "text": "Benzer şekilde dişteki ince bir çatlak da şiddetli ağrıya neden olabilir.",
+   "words": [
+    {
+     "w": "Benzer",
+     "start": 18.88,
+     "end": 19.26,
+     "p": 0.999
+    },
+    {
+     "w": "şekilde",
+     "start": 19.26,
+     "end": 19.52,
+     "p": 1.0
+    },
+    {
+     "w": "dişteki",
+     "start": 19.52,
+     "end": 20.16,
+     "p": 1.0
+    },
+    {
+     "w": "ince",
+     "start": 20.16,
+     "end": 20.56,
+     "p": 1.0
+    },
+    {
+     "w": "bir",
+     "start": 20.56,
+     "end": 20.68,
+     "p": 1.0
+    },
+    {
+     "w": "çatlak",
+     "start": 20.68,
+     "end": 21.1,
+     "p": 0.999
+    },
+    {
+     "w": "da",
+     "start": 21.1,
+     "end": 21.24,
+     "p": 0.964
+    },
+    {
+     "w": "şiddetli",
+     "start": 21.24,
+     "end": 22.02,
+     "p": 1.0
+    },
+    {
+     "w": "ağrıya",
+     "start": 22.02,
+     "end": 22.32,
+     "p": 1.0
+    },
+    {
+     "w": "neden",
+     "start": 22.32,
+     "end": 22.48,
+     "p": 1.0
+    },
+    {
+     "w": "olabilir.",
+     "start": 22.48,
+     "end": 22.82,
+     "p": 1.0
+    }
+   ]
+  },
+  {
+   "start": 23.16,
+   "end": 25.76,
+   "text": "İşte bu noktada klinik muayene devreye girer.",
+   "words": [
+    {
+     "w": "İşte",
+     "start": 23.16,
+     "end": 23.52,
+     "p": 0.999
+    },
+    {
+     "w": "bu",
+     "start": 23.52,
+     "end": 23.74,
+     "p": 1.0
+    },
+    {
+     "w": "noktada",
+     "start": 23.74,
+     "end": 24.12,
+     "p": 1.0
+    },
+    {
+     "w": "klinik",
+     "start": 24.12,
+     "end": 24.76,
+     "p": 0.999
+    },
+    {
+     "w": "muayene",
+     "start": 24.76,
+     "end": 25.06,
+     "p": 1.0
+    },
+    {
+     "w": "devreye",
+     "start": 25.06,
+     "end": 25.46,
+     "p": 1.0
+    },
+    {
+     "w": "girer.",
+     "start": 25.46,
+     "end": 25.76,
+     "p": 1.0
+    }
+   ]
+  },
+  {
+   "start": 25.76,
+   "end": 32.6,
+   "text": "Ağrının süresi, sıcak ve soğuğa verilen tepki, perkisyon ve ısırma testleri bize önemli ipuçlar verir.",
+   "words": [
+    {
+     "w": "Ağrının",
+     "start": 25.76,
+     "end": 27.04,
+     "p": 0.806
+    },
+    {
+     "w": "süresi,",
+     "start": 27.04,
+     "end": 27.6,
+     "p": 0.998
+    },
+    {
+     "w": "sıcak",
+     "start": 27.6,
+     "end": 28.06,
+     "p": 0.998
+    },
+    {
+     "w": "ve",
+     "start": 28.06,
+     "end": 28.2,
+     "p": 0.999
+    },
+    {
+     "w": "soğuğa",
+     "start": 28.2,
+     "end": 28.6,
+     "p": 0.986
+    },
+    {
+     "w": "verilen",
+     "start": 28.6,
+     "end": 28.96,
+     "p": 1.0
+    },
+    {
+     "w": "tepki,",
+     "start": 28.96,
+     "end": 29.28,
+     "p": 1.0
+    },
+    {
+     "w": "perkisyon",
+     "start": 29.42,
+     "end": 30.06,
+     "p": 0.939
+    },
+    {
+     "w": "ve",
+     "start": 30.06,
+     "end": 30.12,
+     "p": 1.0
+    },
+    {
+     "w": "ısırma",
+     "start": 30.12,
+     "end": 30.46,
+     "p": 1.0
+    },
+    {
+     "w": "testleri",
+     "start": 30.46,
+     "end": 30.88,
+     "p": 1.0
+    },
+    {
+     "w": "bize",
+     "start": 30.88,
+     "end": 31.3,
+     "p": 0.994
+    },
+    {
+     "w": "önemli",
+     "start": 31.3,
+     "end": 31.74,
+     "p": 1.0
+    },
+    {
+     "w": "ipuçlar",
+     "start": 31.74,
+     "end": 32.26,
+     "p": 0.999
+    },
+    {
+     "w": "verir.",
+     "start": 32.26,
+     "end": 32.6,
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "start": 32.64,
+   "end": 38.62,
+   "text": "Çünkü röntgen bize dişin görüntüsünü sunar ancak tek başına tüm hikayeyi anlatmaz.",
+   "words": [
+    {
+     "w": "Çünkü",
+     "start": 32.64,
+     "end": 33.2,
+     "p": 0.997
+    },
+    {
+     "w": "röntgen",
+     "start": 33.2,
+     "end": 33.64,
+     "p": 0.986
+    },
+    {
+     "w": "bize",
+     "start": 33.64,
+     "end": 34.16,
+     "p": 0.976
+    },
+    {
+     "w": "dişin",
+     "start": 34.16,
+     "end": 34.54,
+     "p": 1.0
+    },
+    {
+     "w": "görüntüsünü",
+     "start": 34.54,
+     "end": 35.12,
+     "p": 1.0
+    },
+    {
+     "w": "sunar",
+     "start": 35.12,
+     "end": 35.58,
+     "p": 1.0
+    },
+    {
+     "w": "ancak",
+     "start": 35.58,
+     "end": 36.22,
+     "p": 0.977
+    },
+    {
+     "w": "tek",
+     "start": 36.22,
+     "end": 36.42,
+     "p": 1.0
+    },
+    {
+     "w": "başına",
+     "start": 36.42,
+     "end": 36.84,
+     "p": 1.0
+    },
+    {
+     "w": "tüm",
+     "start": 36.84,
+     "end": 37.34,
+     "p": 1.0
+    },
+    {
+     "w": "hikayeyi",
+     "start": 37.34,
+     "end": 37.92,
+     "p": 1.0
+    },
+    {
+     "w": "anlatmaz.",
+     "start": 37.92,
+     "end": 38.62,
+     "p": 1.0
+    }
+   ]
+  },
+  {
+   "start": 39.18,
+   "end": 43.96,
+   "text": "Unutmayın diş hekimliğinde başarılı bir tedavinin ilk adımı doğru tanıdır.",
+   "words": [
+    {
+     "w": "Unutmayın",
+     "start": 39.18,
+     "end": 40.06,
+     "p": 1.0
+    },
+    {
+     "w": "diş",
+     "start": 40.06,
+     "end": 40.68,
+     "p": 0.908
+    },
+    {
+     "w": "hekimliğinde",
+     "start": 40.68,
+     "end": 41.12,
+     "p": 0.989
+    },
+    {
+     "w": "başarılı",
+     "start": 41.12,
+     "end": 41.62,
+     "p": 1.0
+    },
+    {
+     "w": "bir",
+     "start": 41.62,
+     "end": 41.8,
+     "p": 1.0
+    },
+    {
+     "w": "tedavinin",
+     "start": 41.8,
+     "end": 42.24,
+     "p": 0.999
+    },
+    {
+     "w": "ilk",
+     "start": 42.24,
+     "end": 42.68,
+     "p": 1.0
+    },
+    {
+     "w": "adımı",
+     "start": 42.68,
+     "end": 43.06,
+     "p": 0.907
+    },
+    {
+     "w": "doğru",
+     "start": 43.06,
+     "end": 43.56,
+     "p": 0.978
+    },
+    {
+     "w": "tanıdır.",
+     "start": 43.56,
+     "end": 43.96,
+     "p": 0.991
+    }
+   ]
+  }
+ ]
+}

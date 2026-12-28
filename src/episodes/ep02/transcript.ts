@@ -1,0 +1,96 @@
+// Ep02 narration: public/episodes/ep02/Dt_Sidi_Episode02_Voice_Pro.m4a (41.1 s).
+// From transcript.raw.json (faster-whisper large-v3), reviewed by hand.
+// Fixes: يجعك→يوجعك, للوب→للبّ, الالتهاب شديد→التهاب شديد, يختفى→يختفي, للأنسج→للأنسجة,
+// مدلل→مو دليل (two words), الصرخ→يصرّخ, تعجه→تعالجه, أن→إنّ (dialect).
+// Words after a pause are snapped to the end of the silence (ffmpeg silencedetect -38 dB):
+// whisper attaches pauses to the next word.
+import type { Word } from "../../studio";
+
+export const LINES: Word[][] = [
+  [{ w: "تخيّل", start: 0.7, end: 1.06 }, { w: "إنّ", start: 1.06, end: 1.22 }, { w: "سنّك", start: 1.22, end: 1.64, hl: true }, { w: "كان", start: 1.64, end: 1.82 }, { w: "يوجعك", start: 1.82, end: 2.22, hl: true }],
+  [{ w: "لدرجة", start: 2.22, end: 2.66 }, { w: "إنك", start: 2.66, end: 2.92 }, { w: "ما", start: 2.92, end: 3.04 }, { w: "تقدر", start: 3.04, end: 3.32 }, { w: "تنام", start: 3.32, end: 3.6, hl: true }, { w: "بالليل", start: 3.6, end: 3.96 }],
+  [{ w: "وفجأة…", start: 4.51, end: 5.12 }, { w: "اختفى", start: 5.45, end: 5.76, hl: true }, { w: "الألم", start: 5.76, end: 6.06 }],
+  [{ w: "بتقول", start: 6.49, end: 6.9 }, { w: "لحالك", start: 6.9, end: 7.3 }, { w: "الحمد", start: 7.3, end: 7.6 }, { w: "لله", start: 7.6, end: 7.8 }],
+  [{ w: "راحت", start: 7.8, end: 8.0 }, { w: "المشكلة", start: 8.0, end: 8.48, hl: true }],
+  [{ w: "بس", start: 9.04, end: 9.3 }, { w: "المفاجأة", start: 9.3, end: 9.84, hl: true }],
+  [{ w: "إنّ", start: 9.84, end: 10.18 }, { w: "اختفاء", start: 10.18, end: 10.64 }, { w: "الألم", start: 10.64, end: 10.9 }, { w: "أحياناً", start: 10.9, end: 11.38, hl: true }],
+  [{ w: "يكون", start: 11.38, end: 11.76 }, { w: "علامة", start: 11.76, end: 12.1 }, { w: "على", start: 12.1, end: 12.22 }, { w: "تطوّر", start: 12.22, end: 12.62, hl: true }, { w: "المشكلة", start: 12.62, end: 13.16 }],
+  [{ w: "مو", start: 13.57, end: 13.66 }, { w: "على", start: 13.66, end: 13.74 }, { w: "الشفاء", start: 13.74, end: 14.16, hl: true }],
+  [{ w: "لمّا", start: 14.61, end: 15.0 }, { w: "التسوّس", start: 15.0, end: 15.36, hl: true }, { w: "يتعمّق", start: 15.36, end: 15.94 }],
+  [{ w: "ويوصل", start: 15.94, end: 16.2 }, { w: "للبّ", start: 16.2, end: 16.48, hl: true }, { w: "السن", start: 16.48, end: 16.72 }],
+  [{ w: "ممكن", start: 16.72, end: 17.12 }, { w: "يسبّب", start: 17.12, end: 17.64 }, { w: "التهاب", start: 17.64, end: 18.1, hl: true }, { w: "شديد", start: 18.1, end: 18.45 }],
+  [{ w: "ومع", start: 18.75, end: 19.0 }, { w: "استمرار", start: 19.0, end: 19.38 }, { w: "الالتهاب", start: 19.38, end: 20.1 }],
+  [{ w: "ممكن", start: 20.47, end: 20.62 }, { w: "تموت", start: 20.62, end: 20.96, hl: true }, { w: "الأنسجة", start: 20.96, end: 21.4 }, { w: "والأعصاب", start: 21.4, end: 21.98, hl: true }],
+  [{ w: "الموجودة", start: 21.98, end: 22.46 }, { w: "داخل", start: 22.46, end: 22.82 }, { w: "السن", start: 22.82, end: 23.18 }],
+  [{ w: "وهون", start: 23.7, end: 24.0 }, { w: "ممكن", start: 24.0, end: 24.48 }, { w: "يختفي", start: 24.48, end: 24.82, hl: true }, { w: "الألم", start: 24.82, end: 25.15 }],
+  [{ w: "بس", start: 25.45, end: 25.8 }, { w: "البكتيريا", start: 25.8, end: 26.2, hl: true }, { w: "لسّه", start: 26.2, end: 26.4 }, { w: "موجودة", start: 26.4, end: 26.91, hl: true }],
+  [{ w: "وممكن", start: 27.55, end: 27.78 }, { w: "تنتشر", start: 27.78, end: 28.18, hl: true }, { w: "عبر", start: 28.18, end: 28.42 }, { w: "قنوات", start: 28.42, end: 28.86 }, { w: "الجذر", start: 28.86, end: 29.28, hl: true }],
+  [{ w: "وتوصل", start: 29.28, end: 29.7 }, { w: "للأنسجة", start: 29.7, end: 30.18 }, { w: "المحيطة", start: 30.18, end: 30.64 }, { w: "بالسن", start: 30.64, end: 31.03 }],
+  [{ w: "وتسبّب", start: 31.38, end: 31.74 }, { w: "التهاب", start: 31.74, end: 32.34, hl: true }, { w: "أو", start: 32.34, end: 32.42 }, { w: "خُراج", start: 32.42, end: 32.94, hl: true }],
+  [{ w: "لهيك", start: 33.68, end: 34.2 }, { w: "تذكّر", start: 34.2, end: 34.82 }, { w: "دايماً", start: 34.82, end: 35.2 }],
+  [{ w: "إنّ", start: 35.2, end: 35.48 }, { w: "اختفاء", start: 35.48, end: 35.98 }, { w: "الألم", start: 35.98, end: 36.26, hl: true }],
+  [{ w: "مو", start: 36.26, end: 36.46 }, { w: "دليل", start: 36.46, end: 36.68 }, { w: "على", start: 36.68, end: 36.76 }, { w: "الشفاء", start: 36.76, end: 37.35, hl: true }],
+  [{ w: "لا", start: 37.9, end: 38.05 }, { w: "تنتظر", start: 38.05, end: 38.32, hl: true }, { w: "سنّك", start: 38.32, end: 38.52 }, { w: "يصرّخ", start: 38.52, end: 39.23, hl: true }],
+  [{ w: "مرّة", start: 39.44, end: 39.64 }, { w: "ثانية", start: 39.64, end: 40.04 }, { w: "حتى", start: 40.04, end: 40.28 }, { w: "تعالجه", start: 40.28, end: 40.83, hl: true }],
+];
+
+/** Story beats (narration seconds): every scene change is anchored to a spoken word. */
+export const B = {
+  imagine: 0.7,
+  tooth: 1.22,
+  hurts: 1.82,
+  sleep: 3.32,
+  night: 3.6,
+  suddenly: 4.51,
+  vanished: 5.45,
+  youSay: 6.49,
+  thanks: 7.3,
+  problemGone: 7.8,
+  but: 9.04,
+  surprise: 9.3,
+  disappear: 10.18,
+  sometimes: 10.9,
+  sign: 11.76,
+  progress: 12.22,
+  notHealing: 13.57,
+  healing: 13.74,
+  when: 14.61,
+  caries: 15.0,
+  deepens: 15.36,
+  reaches: 15.94,
+  pulp: 16.2,
+  causes: 17.12,
+  inflam: 17.64,
+  continued: 18.75,
+  die: 20.62,
+  tissues: 20.96,
+  nerves: 21.4,
+  inside: 22.46,
+  here: 23.7,
+  vanish2: 24.48,
+  bacteria: 25.8,
+  stillThere: 26.2,
+  spread: 27.78,
+  canals: 28.42,
+  root: 28.86,
+  reach: 29.28,
+  surrounding: 29.7,
+  cause: 31.38,
+  inflam2: 31.74,
+  abscess: 32.42,
+  therefore: 33.68,
+  remember: 34.2,
+  painGone: 35.48,
+  notProof: 36.26,
+  healing2: 36.76,
+  dont: 37.9,
+  scream: 38.52,
+  again: 39.44,
+  treat: 40.28,
+  voiceEnd: 40.83,
+};
+
+export const VOICE = "episodes/ep02/Dt_Sidi_Episode02_Voice_Pro.m4a";
+export const VOICE_SECONDS = 41.1;
+/** The outro enters on the final words «مرّة ثانية حتى تعالجه». */
+export const OUTRO_START = B.again;

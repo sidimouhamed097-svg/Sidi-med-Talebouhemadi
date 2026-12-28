@@ -4,3 +4,7 @@ dist/
 .DS_Store
 *.log
 .env
+public/episodes/ep05/frames/
+__pycache__/
+public/episodes/ep06/frames/
+public/episodes/ep06/cover_plate.png
