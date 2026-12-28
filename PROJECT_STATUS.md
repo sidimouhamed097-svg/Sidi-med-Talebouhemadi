@@ -1,6 +1,6 @@
 # Project Status: Dt Sidi Studio
 
-_Last updated: 2026-12-25 (Ep06 «الألم المُحال»: referred pain; skull + gingiva/bone + procedural histology sections; CI pipeline `ep06-blender.yml`)._
+_Last updated: 2026-12-28 (Ep07 «التسوّس تحت الحشوة», light 2D)._ _Previous: 2026-12-25 (Ep06 «الألم المُحال»: referred pain; skull + gingiva/bone + procedural histology sections; CI pipeline `ep06-blender.yml`)._
 
 > **Summary in Arabic:**
 > - The studio is ready to make new episodes: the owner uploads a voice recording and asks for
@@ -16,6 +16,7 @@ _Last updated: 2026-12-25 (Ep06 «الألم المُحال»: referred pain; sk
 | `DentalEp05` | ✅ delivered (CI run 50678272748, artifact 17396039906; expires ≈ 2027-01-20) | 42.7 s / 1281 f | Arabic; first permanent molar at age six. Hybrid: Blender/Cycles plates (licensed Dundee teeth, realistic jaw section) + Remotion HUD. Plates are built in CI, so the composition needs `public/episodes/ep05/frames/` (git-ignored) to render locally |
 | `DentalEp05Preview` | ✅ approved direction | 5 s / 150 f | First 150 frames of Ep05; the approval preview (`docs/episodes/ep05/preview/`) |
 | `DentalEp06` | ✅ delivered: run 51837376870, MP4 artifact 17878984630, cover artifact 17879009033 (`ep06-blender.yml`, triggered by `scripts/ep06/request.json`) | 40.1 s / 1204 f | Arabic; referred pain (felt in 36, source 26). Blender plates: Dundee teeth, CC BY skull (Ruslan Gadzhiev), procedural gingiva/bone/sections. Plates are built in CI (`public/episodes/ep06/frames/` is git-ignored) |
+| `DentalEp07` | 🔄 cloud render (`render-video.yml`) | 38.1 s / 1143 f | Arabic; secondary caries under a filling «التسوّس تحت الحشوة». Owner-directed light 2D medical illustration (no 3D, no dark backgrounds): MO-composite molar section, outside→section scan cut, morphing gap/biofilm/lesion, simulated bitewing, light outro copy `OutroLight07` |
 | `DentalEp06Preview` | helper | 5 s / 150 f | First 150 frames of Ep06 |
 | `Cover06` | still | 1080×1920 | Instagram cover; needs `public/episodes/ep06/cover_plate.png` (CI). Run 51837376870 artifact 17879009033 is cover v1 (section close-up, superseded); cover v2 (hook framing, `make-shots.ts`) was rendered locally at 96 samples and delivered in chat |
 
