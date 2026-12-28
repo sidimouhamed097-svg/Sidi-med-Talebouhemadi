@@ -198,8 +198,9 @@ Reference episode scripts to copy and adapt:
 | 04 | `DentalEp04` | Clean radiograph, but why does it hurt? (pulpitis, cracks, clinical tests) — Turkish voice | Rendered locally and sent as a file; awaiting feedback |
 | 05 | `DentalEp05` | The first permanent molar at age six (eruption without a predecessor, grooves, sealant) | Delivered (CI render, 1281 f, voice null test −20 dB) |
 | 06 | `DentalEp06` | Referred pain «الألم المُحال» (felt in the treated 36, source = inflamed 26; trigeminal convergence; exam before treatment) | CI render; voice null test gain 1.0, lag 0, SFX −32 dB |
+| 07 | `DentalEp07` | Secondary caries under a filling «التسوّس تحت الحشوة» (looks sound outside; caries at the gingival margin, painless; periodic exams and bitewings) | Voice null test lag 0, gain 1.0, SFX −27.6 dB |
 
-**Next episode:** `ep06`. Use the default style (DESIGN_GUIDELINES §0) at the permanent 3D standard (§0b, `studio3d/`). Follow the skill `dt-sidi-creative-studio` when the owner uploads a
+**Next episode:** `ep08`. Use the default style (DESIGN_GUIDELINES §0) at the permanent 3D standard (§0b, `studio3d/`). Follow the skill `dt-sidi-creative-studio` when the owner uploads a
 voice.
 
 ## Open items

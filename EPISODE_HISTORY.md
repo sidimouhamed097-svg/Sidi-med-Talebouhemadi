@@ -405,3 +405,36 @@ nothing is rebuilt per episode. That library is `studio3d/` (README there; DESIG
 - **Transcript corrections:** السنة→السن; الاتهاب→الالتهاب; لهي→لهيك; بيع→بأي; عليها→عليه; «برضو» (uncertain).
 
 **Delivery (round 3):** run 51837376870 (#2), MP4 artifact 17878984630 (h264 1080×1920 30/1, 1204 frames, AAC 48 kHz stereo, 40.15 s, 19.1 MB), cover artifact 17879009033 (v1; replaced by cover v2, the hook framing with the glowing 26 pulp mid-frame, because the section close-up read cluttered at full size). 142 plate jobs, none failed. Lessons: a fixed 8-frame chunk ranged from 1 to 75 min per job; 60 frames were exact holds. Both are now handled (held-frame copy, cost-balanced chunks).
+
+## Ep07 · `DentalEp07` · «التسوّس تحت الحشوة» (secondary caries)
+
+- **Owner direction (explicit, this episode):**
+  - Light 2D medical illustration in the style of a reference reel the owner shared (style only;
+    not committed, topic and author not copied).
+  - No 3D models, no cartoon characters, no dark backgrounds.
+  - The drawings themselves animate in sync with the words.
+- **Concept:** one original mesio-distal section of a lower molar with an MO composite, on one camera.
+  - Hook: the polished outside view. A teal scan line then cuts it into the section, where the
+    hidden lesion waits under the gingival margin.
+  - «كيف» rewinds to a healthy margin. Then the time ticks, the marginal gap opens (morph), and
+    bacteria arrive and settle as biofilm.
+  - Acid follows, then the outer and wall lesion, then the spread in dentin; the pulp stays calm
+    (flat trace «لا ألم»).
+  - Verdict cards: «لا ألم ≠ سن سليم» and «حشوة ≠ حماية للأبد».
+  - Explorer and mirror at the margin, then a simulated bitewing card (labelled) with a target ring
+    and «اكتشاف مبكر».
+  - Finale: the outside view with a gold rim and prevention chips, then the light outro.
+- **Voice:**
+  - Unchanged and whole. The owner asked to remove long pauses, but the longest pause is 0.64 s, so
+    none was removed.
+  - Transcript fixes: تحزب→تحسّ, مدليل→مو دليل (clip pass), والأشياء→والأشعة,
+    مجرد علاجة→بمجرد علاجها.
+- **Brand on light:** a navy "Dt Sidi" corner mark with a gold DENTAL EDUCATION line, and
+  `OutroLight07`, a light copy of the approved outro. `DtSidiOutro` itself is unchanged.
+- **QC fixes:**
+  - The gap had a dark blob outside the tooth (now clipped to the tooth).
+  - Bacteria showed behind the outside view (now hidden).
+  - The radiograph crown was cropped (reframed).
+  - The no-pain pill wrapped (now on one line).
+  - The biofilm looked rectangular (now a rounded blob).
+  - The final tooth touched the headline (camera lowered).
